@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "einstellungen": {
+    "basisUrl": "https://cknorre.github.io/Digitale-Ferienwohnungsmappe/",
+    "standardSprache": "de",
+    "sprachen": [
+      "de",
+      "en"
+    ],
+    "impressumUrl": "",
+    "datenschutzUrl": "",
+    "github": {
+      "owner": "CKnorre",
+      "repo": "Digitale-Ferienwohnungsmappe",
+      "branch": "main"
+    }
+  },
+  "unterkuenfte": [
+    {
+      "id": "landglueck",
+      "name": "Landglück",
+      "adresse": "Westenborkener Straße 24, 46325 Borken",
+      "gastgeber": "Peter",
+      "bild": "img/landglueck.jpg",
+      "lat": "51.8436",
+      "lon": "6.8578",
+      "beschreibung": {
+        "de": "Ferienwohnung im roten Klinkerhaus am Rand von Borken, mit Garten und Blick ins Münsterland.",
+        "en": "Holiday flat in a red-brick house on the edge of Borken, with a garden and views over the Münsterland."
+      },
+      "begruessung": {
+        "de": "Schön, dass Sie da sind! Hier finden Sie alles, was früher in der Mappe auf dem Tisch stand. Bei Fragen erreichen Sie uns jederzeit über „Kontakt“.",
+        "en": "Lovely to have you here! Everything that used to be in the folder on the table is now on this page. If you have any questions, you can reach us any time via “Contact”."
+      },
+      "widgets": [
+        {
+          "id": "wlan",
+          "typ": "wlan",
+          "daten": {
+            "netz": "Landglueck-Gast",
+            "passwort": "bitte-eintragen",
+            "verschluesselung": "WPA",
+            "hinweis": {
+              "de": "Der Router steht im Flur neben der Garderobe.",
+              "en": "The router is in the hallway next to the coat rack."
+            }
+          },
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          }
+        },
+        {
+          "id": "checkin",
+          "typ": "checkin",
+          "daten": {
+            "checkinVon": "16:00",
+            "checkinBis": "20:00",
+            "checkout": "10:00",
+            "hinweis": {
+              "de": "Bitte beim Abreisen die Fenster schließen, das Licht ausmachen und den Schlüssel zurück in den Schlüsseltresor legen.",
+              "en": "When you leave, please close the windows, switch off the lights and put the key back into the key safe."
+            }
+          },
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          }
+        },
+        {
+          "id": "anreise",
+          "typ": "anreise",
+          "daten": {
+            "beschreibung": {
+              "de": "Das Haus liegt an der Westenborkener Straße am westlichen Stadtrand von Borken. Die Einfahrt ist rechts neben der Garage.",
+              "en": "The house is on Westenborkener Straße on the western edge of Borken. The driveway is to the right of the garage."
+            }
+          },
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          }
+        },
+        {
+          "id": "wetter",
+          "typ": "wetter",
+          "daten": {},
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          }
+        },
+        {
+          "id": "tresor",
+          "typ": "tresor",
+          "daten": {
+            "ort": {
+              "de": "Der Schlüsseltresor hängt links neben der Haustür.",
+              "en": "The key safe is to the left of the front door."
+            },
+            "code": "0000",
+            "anleitung": {
+              "de": "Zahlen einstellen, Hebel nach unten drücken, Schlüssel entnehmen. Danach die Zahlen bitte wieder verdrehen.",
+              "en": "Set the numbers, push the lever down and take the key. Please scramble the numbers afterwards."
+            }
+          },
+          "sichtbar": {
+            "qr": false,
+            "link": true
+          }
+        },
+        {
+          "id": "kontakt",
+          "typ": "kontakt",
+          "daten": {
+            "name": "Peter",
+            "telefon": "",
+            "email": "",
+            "whatsapp": "",
+            "erreichbarVon": "08:00",
+            "erreichbarBis": "20:00"
+          },
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          }
+        },
+        {
+          "id": "hausregeln",
+          "typ": "hausregeln",
+          "daten": {
+            "regeln": [
+              {
+                "de": "Nachtruhe von 22 bis 7 Uhr.",
+                "en": "Quiet hours from 10 pm to 7 am."
+              },
+              {
+                "de": "Haustiere bitte nur nach Absprache.",
+                "en": "Pets only by prior arrangement."
+              },
+              {
+                "de": "Bitte keine Schuhe in den Schlafzimmern.",
+                "en": "Please no shoes in the bedrooms."
+              }
+            ]
+          },
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          }
+        },
+        {
+          "id": "rauch",
+          "typ": "rauchverbot",
+          "daten": {
+            "text": {
+              "de": "In der gesamten Wohnung gilt Rauchverbot. Draußen auf der Terrasse steht ein Aschenbecher bereit.",
+              "en": "Smoking is not allowed anywhere in the flat. There is an ashtray outside on the terrace."
+            }
+          },
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          }
+        },
+        {
+          "id": "parken",
+          "typ": "parken",
+          "daten": {
+            "beschreibung": {
+              "de": "Sie können direkt vor dem Haus auf der Einfahrt parken.",
+              "en": "You can park directly in front of the house on the driveway."
+            }
+          },
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          }
+        },
+        {
+          "id": "muell",
+          "typ": "muell",
+          "daten": {
+            "tonnen": [
+              {
+                "farbe": "#2b2b2b",
+                "name": {
+                  "de": "Restmüll",
+                  "en": "General waste"
+                },
+                "inhalt": {
+                  "de": "Hygieneartikel, Windeln, Asche, Staubsaugerbeutel",
+                  "en": "Hygiene products, nappies, ash, vacuum bags"
+                },
+                "methode": "tonne"
+              },
+              {
+                "farbe": "#7a4a22",
+                "name": {
+                  "de": "Biomüll",
+                  "en": "Organic waste"
+                },
+                "inhalt": {
+                  "de": "Obst- und Gemüsereste, Kaffeesatz, Teebeutel",
+                  "en": "Fruit and vegetable scraps, coffee grounds, tea bags"
+                },
+                "methode": "tonne"
+              },
+              {
+                "farbe": "#f2d22e",
+                "name": {
+                  "de": "Verpackungen",
+                  "en": "Packaging"
+                },
+                "inhalt": {
+                  "de": "Plastik, Dosen, Getränkekartons, Alufolie",
+                  "en": "Plastic, cans, drink cartons, foil"
+                },
+                "methode": "tonne"
+              },
+              {
+                "farbe": "#2f55d4",
+                "name": {
+                  "de": "Papier",
+                  "en": "Paper"
+                },
+                "inhalt": {
+                  "de": "Zeitungen, Kartons, Papiertüten",
+                  "en": "Newspapers, cardboard, paper bags"
+                },
+                "methode": "tonne"
+              },
+              {
+                "name": {
+                  "de": "Glas",
+                  "en": "Glass"
+                },
+                "farbe": "#3bab4a",
+                "methode": "container",
+                "inhalt": {
+                  "de": "Flaschen und Gläser, nach Farben getrennt",
+                  "en": "Bottles and jars, sorted by colour"
+                }
+              }
+            ],
+            "abholung": {
+              "de": "Die Tonnen stehen neben der Garage. Glas bitte in die Container an der Straße bringen.",
+              "en": "The bins are next to the garage. Please take glass to the bottle banks by the road."
+            }
+          },
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          }
+        },
+        {
+          "id": "notfall",
+          "typ": "notfall",
+          "daten": {
+            "notruf": "112",
+            "rettung": "112",
+            "feuerwehr": "112",
+            "polizei": "110",
+            "weitere": [
+              {
+                "name": {
+                  "de": "Ärztlicher Bereitschaftsdienst",
+                  "en": "Out-of-hours doctor"
+                },
+                "nummer": "116117"
+              },
+              {
+                "name": {
+                  "de": "Giftnotruf NRW",
+                  "en": "Poison control (NRW)"
+                },
+                "nummer": "0228 19240"
+              }
+            ]
+          },
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          }
+        },
+        {
+          "id": "navigation",
+          "typ": "navigation",
+          "daten": {
+            "ziele": []
+          },
+          "sichtbar": {
+            "qr": false,
+            "link": false
+          }
+        },
+        {
+          "id": "restaurants",
+          "typ": "restaurants",
+          "daten": {
+            "orte": []
+          },
+          "sichtbar": {
+            "qr": false,
+            "link": false
+          }
+        },
+        {
+          "id": "sehens",
+          "typ": "sehenswuerdigkeiten",
+          "daten": {
+            "orte": []
+          },
+          "sichtbar": {
+            "qr": false,
+            "link": false
+          }
+        }
+      ]
+    }
+  ]
+}
