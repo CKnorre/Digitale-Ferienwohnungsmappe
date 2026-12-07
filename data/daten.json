@@ -5,7 +5,11 @@
     "standardSprache": "de",
     "sprachen": [
       "de",
-      "en"
+      "en",
+      "pl",
+      "ru",
+      "uk",
+      "lt"
     ],
     "impressumUrl": "",
     "datenschutzUrl": "",

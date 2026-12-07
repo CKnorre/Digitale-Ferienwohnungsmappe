@@ -15,7 +15,7 @@ window.tx = v => {
   if (v == null) return '';
   if (typeof v !== 'object') return String(v);
   const std = S.daten?.einstellungen?.standardSprache || 'de';
-  return v[S.sprache] || v[std] || Object.values(v).find(Boolean) || '';
+  return v[S.sprache] || v[std] || Object.entries(v).find(([k, x]) => k[0] !== '_' && x)?.[1] || '';
 };
 window.sprachen = () => (S.daten?.einstellungen?.sprachen || ['de']).filter(c => S.texte[c]);
 window.ladeSprachen = async codes => {
@@ -71,7 +71,8 @@ async function ladeDaten() {
   S.veroeffentlicht = pub || ent;
   S.daten = structuredClone(ent || pub);
   S.daten.einstellungen ||= {}; S.daten.unterkuenfte ||= [];
-  S.entwurf = !!ent && JSON.stringify(ent) !== JSON.stringify(pub);
+  if (ent && pub) { const e = S.daten.einstellungen, l = e.sprachen ||= []; for (const c of pub.einstellungen?.sprachen || []) if (!l.includes(c)) l.push(c); } /* neue Sprachen aus der veröffentlichten Fassung übernehmen */
+  S.entwurf = !!ent && JSON.stringify(S.daten) !== JSON.stringify(pub);
 }
 
 /* ---------- Hilfen ---------- */
@@ -90,7 +91,8 @@ document.addEventListener('click', e => { const c = e.target.closest('[data-copy
 
 /* ---------- Gästeansicht ---------- */
 const sprachWahl = () => sprachen().length > 1 ? `<nav class="langs" aria-label="${t('ui.sprache')}">${sprachen().map(c =>
-  `<button class="lang${c === S.sprache ? ' on' : ''}" data-lang="${c}" aria-pressed="${c === S.sprache}" title="${esc(S.texte[c]._name)}">${c.toUpperCase()}</button>`).join('')}</nav>` : '';
+  `<button class="lang${c === S.sprache ? ' on' : ''}" data-lang="${c}" aria-pressed="${c === S.sprache}" title="${esc(S.texte[c]._name)}" aria-label="${esc(S.texte[c]._name)}">${flagge(c)}<span>${c.toUpperCase()}</span></button>`).join('')}</nav>` : '';
+window.flagge = c => { const f = S.texte[c]?._flagge; return f ? `<svg class="flag" viewBox="${f.vb || '0 0 3 2'}" preserveAspectRatio="none" aria-hidden="true">${f.svg}</svg>` : ''; };
 
 async function gast(u0, tok, wid) {
   const u = structuredClone(u0);

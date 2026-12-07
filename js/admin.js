@@ -13,13 +13,50 @@ const getP = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
 function setP(o, p, v, trans) {
   const ks = p.split('.'), last = ks.pop();
   const ziel = ks.reduce((a, k, i) => a[k] ??= (/^\d+$/.test(ks[i + 1] ?? last) ? [] : {}), o);
-  if (trans) { let cur = ziel[last]; if (!cur || typeof cur !== 'object') cur = cur ? { [std()]: cur } : {}; if (v) cur[A.inhalt] = v; else delete cur[A.inhalt]; ziel[last] = cur; }
+  if (trans) { let cur = ziel[last]; if (!cur || typeof cur !== 'object') cur = cur ? { [std()]: cur } : {}; if (v) cur[A.inhalt] = v; else delete cur[A.inhalt];
+    if (A.inhalt !== std()) { const m = new Set(cur._m || []); v ? m.add(A.inhalt) : m.delete(A.inhalt); if (m.size) cur._m = [...m]; else delete cur._m; } /* von Hand übersetzt: nicht mehr automatisch überschreiben */
+    ziel[last] = cur; }
   else ziel[last] = v;
 }
 const geaendert = () => { speichereEntwurf(); status(); };
 const ghBereit = () => { const g = S.daten.einstellungen.github || {}; return g.owner && g.repo && ls.get('gm-gh-token'); };
 const aktiveLinks = u => (u.links || []).filter(l => l.bis >= heute());
 const datum = iso => new Date(iso + 'T12:00').toLocaleDateString(t('_locale'), { day: 'numeric', month: 'long', year: 'numeric' });
+
+/* ---------- Automatische Übersetzung (kostenlose Web-Übersetzung, ohne Schlüssel) ---------- */
+const UCACHE = new Map();
+async function uebersetzeText(text, nach) {
+  const von = std(), key = von + nach + text; if (UCACHE.has(key)) return UCACHE.get(key);
+  let out = '';
+  try { const j = await (await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${von}&tl=${nach}&dt=t&q=${encodeURIComponent(text)}`)).json(); out = j[0].map(x => x[0]).join(''); }
+  catch { const j = await (await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${von}|${nach}`)).json(); out = j.responseData?.translatedText || ''; }
+  if (!out) throw new Error('leer');
+  UCACHE.set(key, out); return out;
+}
+async function uebersetzeHtml(html, nach) {
+  const d = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html'), w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT), nodes = [];
+  while (w.nextNode()) if (w.currentNode.nodeValue.trim()) nodes.push(w.currentNode);
+  for (const n of nodes) { const lead = n.nodeValue.match(/^\s*/)[0], trail = n.nodeValue.match(/\s*$/)[0]; n.nodeValue = lead + await uebersetzeText(n.nodeValue.trim(), nach) + trail; }
+  return d.body.firstChild.innerHTML;
+}
+const istTr = o => o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).length && Object.keys(o).every(k => k[0] === '_' || /^[a-z]{2,3}(-[a-z]{2})?$/.test(k));
+/* Geht alle übersetzbaren Texte durch und füllt fehlende oder veraltete Sprachen. Von Hand übersetzte Sprachen (_m) bleiben unberührt. */
+window.autoUebersetzen = async (wurzel, fortschritt) => {
+  if (S.daten.einstellungen.autoUebersetzen === false) return 0;
+  const ziele = sprachen().filter(c => c !== std()), jobs = [], alle = [];
+  const geh = o => { if (!o || typeof o !== 'object') return; if (istTr(o)) { const q = o[std()]; if (typeof q !== 'string' || !q.trim()) return; alle.push([o, q]);
+      for (const c of ziele) if (!(o._m || []).includes(c) && (!o[c] || (o._q !== undefined && o._q !== q))) jobs.push([o, c, q]); return; }
+    for (const v of Object.values(o)) geh(v); };
+  geh(wurzel);
+  let n = 0, fehler = 0;
+  for (const [o, c, q] of jobs) {
+    try { o[c] = /<[a-z][\s\S]*>/i.test(q) ? sauber(await uebersetzeHtml(q, c)) : await uebersetzeText(q, c); n++; } catch { fehler++; }
+    fortschritt?.(n, jobs.length);
+  }
+  for (const [o, q] of alle) if (ziele.every(c => o[c])) o._q = q;
+  if (fehler) toast(t('admin.uebersetzFehler', { n: fehler }));
+  return n;
+};
 
 /* ---------- Kopf mit Veröffentlichen ---------- */
 function kopf(titel, zurueck) {
@@ -245,6 +282,8 @@ function einstellungen() {
       <div class="fld"><label for="s-std">${t('admin.standardSprache')}</label><select id="s-std" data-s="standardSprache">${sprachen().map(c => `<option value="${c}"${c === std() ? ' selected' : ''}>${esc(S.texte[c]._name)}</option>`).join('')}</select></div>
       <div class="fld"><span class="lbl">${t('admin.spracheAktiv')}</span><div class="checks">${Object.keys(S.texte).map(c => `<label><input type="checkbox" data-a="lang-an" value="${c}"${(e.sprachen || []).includes(c) ? ' checked' : ''}${c === std() ? ' disabled' : ''}> ${esc(S.texte[c]._name)} (${c})</label>`).join('')}</div></div>
       <div class="fld"><label for="s-neu">${t('admin.weitereSprache')}</label><div class="inline"><input id="s-neu" maxlength="5" placeholder="nl"><button class="btn ghost sm" data-a="lang-neu" aria-label="${t('admin.hinzufuegen')}">${icon('plus')}</button></div></div>
+      <div class="fld full"><label class="chk"><input type="checkbox" data-a="auto-an"${S.daten.einstellungen.autoUebersetzen !== false ? ' checked' : ''}><span><b>${t('admin.autoUeb')}</b><small>${t('admin.autoUebText')}</small></span></label></div>
+      <div class="full row-btns"><button class="btn ghost sm" data-a="alles-uebersetzen">${icon('languages')}<span>${t('admin.allesUebersetzen')}</span></button></div>
       <p class="muted small full">${t('admin.sprachHinweis')}</p>
     </div></section>
     <section class="panel"><h2>${t('admin.github')}</h2><p class="muted small">${t('admin.githubHinweis')}</p><div class="grid">
@@ -319,6 +358,7 @@ async function ghSchreiben(pfad, inhaltB64, nachricht) {
 const b64 = s => { const by = typeof s === 'string' ? new TextEncoder().encode(s) : s; let bin = ''; for (let i = 0; i < by.length; i += 0x8000) bin += String.fromCharCode(...by.subarray(i, i + 0x8000)); return btoa(bin); };
 async function veroeffentlichen(leise) {
   if (!ghBereit()) { toast(t('admin.ghFehlt')); if (!leise) location.hash = 'einstellungen'; return false; }
+  await autoUebersetzen(S.daten, (n, g) => toast(t('admin.uebersetze', { n, g })));
   toast(t('admin.veroeffentlichenLaeuft'));
   try {
     await ghSchreiben('data/daten.json', b64(await fuerVeroeffentlichung()), 'Gästemappe aktualisiert');
@@ -420,6 +460,8 @@ function binden() {
     }
     if (a === 'lang-an') { const l = S.daten.einstellungen.sprachen ||= [std()]; el.checked ? l.push(el.value) : l.splice(l.indexOf(el.value), 1); geaendert(); render(); }
     if (el.dataset.s === 'standardSprache') { const l = S.daten.einstellungen.sprachen ||= []; if (!l.includes(el.value)) l.unshift(el.value); geaendert(); render(); }
+    if (el.dataset.tr && !el.closest('#wdlg') && A.inhalt === std() && u) { if (await autoUebersetzen(u)) geaendert(); }
+    if (a === 'auto-an') { S.daten.einstellungen.autoUebersetzen = el.checked; geaendert(); }
     if (a === 'wlanqr') { A.wlanQr = el.checked; render(); }
     if (el.classList.contains('ui-lang')) setzeSprache(el.value);
   };
@@ -457,7 +499,9 @@ function binden() {
         if (['pdf', 'geraete', 'eigenes'].includes(w.typ) && !tx(w.titel)) fehlt.unshift(t('feld.titel'));
         if (fehlt.length) return toast(t('admin.pflichtFehlt', { felder: fehlt.join(', ') }));
         if (A.edit.i < 0) u.widgets.push(w); else u.widgets[A.edit.i] = w;
-        $('#wdlg').close(); return re();
+        $('#wdlg').close(); re();
+        if (await autoUebersetzen(w, (n, g) => toast(t('admin.uebersetze', { n, g })))) { re(); toast(t('admin.uebersetzt')); }
+        return;
       }
       case 'w-hoch': case 'w-runter': { const i = +b.dataset.i, j = a === 'w-hoch' ? i - 1 : i + 1; [u.widgets[i], u.widgets[j]] = [u.widgets[j], u.widgets[i]]; return re(); }
       case 'w-del': return scharf(b, () => { u.widgets.splice(+b.dataset.i, 1); re(); });
@@ -479,6 +523,7 @@ function binden() {
         if (a === 'rt') document.execCommand(b.dataset.cmd);
         else { const url = fl.querySelector('.rt-link input').value.trim(); if (!/^(https?:|mailto:|tel:)/.test(url)) return toast(t('rt.linkHinweis')); document.execCommand('createLink', false, url); }
         ed.dispatchEvent(new Event('input', { bubbles: true })); return; }
+      case 'alles-uebersetzen': { const n = await autoUebersetzen(S.daten, (n, g) => toast(t('admin.uebersetze', { n, g }))); geaendert(); return toast(t('admin.uebersetztN', { n })); }
       case 'notfall-suche': return notfallSuche(u, w);
       case 'lang-neu': {
         const c = $('#s-neu').value.trim().toLowerCase(); if (!/^[a-z]{2,3}(-[a-z]{2})?$/.test(c)) return;

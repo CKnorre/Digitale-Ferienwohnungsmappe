@@ -371,5 +371,16 @@
   "rt.hinweis": "Formatieren Sie den Text mit der Symbolleiste: Überschriften, Listen, Farben und Links.",
   "ph.inhalt": "Geben Sie hier den Inhalt Ihres Widgets ein …",
   "admin.linkErstNachVeroeff": "Sobald du veröffentlichst, funktioniert der Link. Vorher bitte nicht verschicken.",
-  "admin.linkAktiv": "Veröffentlicht: Der Link ist jetzt aktiv."
+  "admin.linkAktiv": "Veröffentlicht: Der Link ist jetzt aktiv.",
+  "admin.uebersetze": "Übersetze … {n} von {g}",
+  "admin.uebersetzt": "Automatisch in alle Sprachen übersetzt.",
+  "admin.uebersetztN": "{n} Texte übersetzt.",
+  "admin.uebersetzFehler": "{n} Texte konnten nicht übersetzt werden. Beim nächsten Veröffentlichen wird es erneut versucht.",
+  "admin.autoUeb": "Deutsche Texte automatisch übersetzen",
+  "admin.autoUebText": "Beim Speichern eines Widgets und beim Veröffentlichen werden alle deutschen Texte in die anderen Sprachen übersetzt. Texte, die du in einer Sprache von Hand änderst, bleiben so, wie du sie geschrieben hast.",
+  "admin.allesUebersetzen": "Alle Inhalte jetzt übersetzen",
+  "_flagge": {
+    "vb": "0 0 5 3",
+    "svg": "<rect width=\"5\" height=\"1\" fill=\"#000\"/><rect y=\"1\" width=\"5\" height=\"1\" fill=\"#DD0000\"/><rect y=\"2\" width=\"5\" height=\"1\" fill=\"#FFCE00\"/>"
+  }
 }
