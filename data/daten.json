@@ -26,8 +26,8 @@
       "adresse": "Westenborkener Straße 24, 46325 Borken",
       "gastgeber": "Familie Knorre",
       "bild": "dateien/mxdbbb72-1.jpg",
-      "lat": "51.8436",
-      "lon": "6.8578",
+      "lat": "51.82143",
+      "lon": "6.80138",
       "beschreibung": {
         "en": "Holiday flat in a red-brick house on the edge of Borken, with a garden and views over the Münsterland."
       },
@@ -60,16 +60,16 @@
           "typ": "checkin",
           "daten": {
             "checkinVon": "16:00",
-            "checkinBis": "20:00",
+            "checkinBis": "23:00",
             "checkout": "10:00",
             "hinweis": {
-              "de": "Bitte beim Abreisen die Fenster schließen, das Licht ausmachen und den Schlüssel zurück in den Schlüsseltresor legen.",
-              "en": "When you leave, please close the windows, switch off the lights and put the key back into the key safe.",
+              "de": "Bitte beim Abreisen die Fenster schließen, das Licht ausmachen und den Schlüssel zurück in den Schlüsseltresor legen. ",
+              "en": "When you leave, please close the windows, turn off the lights and put the key back in the key safe.",
               "pl": "Wychodząc proszę zamknąć okna, zgasić światło i włożyć klucz z powrotem do sejfu.",
               "ru": "Уходя, пожалуйста, закройте окна, выключите свет и положите ключ обратно в сейф.",
               "uk": "Коли ви йдете, будь ласка, закрийте вікна, вимкніть світло та покладіть ключ назад у сейф для ключів.",
               "lt": "Išeidami uždarykite langus, išjunkite šviesą ir įdėkite raktą atgal į raktų seifą.",
-              "_q": "Bitte beim Abreisen die Fenster schließen, das Licht ausmachen und den Schlüssel zurück in den Schlüsseltresor legen."
+              "_q": "Bitte beim Abreisen die Fenster schließen, das Licht ausmachen und den Schlüssel zurück in den Schlüsseltresor legen. "
             }
           },
           "sichtbar": {
@@ -118,12 +118,21 @@
           "id": "kontakt",
           "typ": "kontakt",
           "daten": {
-            "name": "Peter",
-            "telefon": "",
-            "email": "",
+            "name": "Knorre",
+            "telefon": "+49 176 20 10 96 05",
+            "email": "fewolandglueck@gmx.de",
             "whatsapp": "",
             "erreichbarVon": "08:00",
-            "erreichbarBis": "20:00"
+            "erreichbarBis": "22:00",
+            "hinweis": {
+              "de": "Kontaktieren Sie mich gerne bei allen Fragen und Wünschen oder wenn Ihnen etwas fehlt.\n\nIch helfe Ihnen gerne weiter.\n\nBei wirklich dringenden Angelegenheiten, können Sie sich auch außerhalb der Angelegenheiten Uhrzeiten melden.\n",
+              "en": "Please feel free to contact me with any questions or requests or if you are missing something.\n\nI would be happy to help you.\n\nIf matters are really urgent, you can also contact us outside of these times.",
+              "pl": "Proszę o kontakt w przypadku jakichkolwiek pytań lub próśb lub jeśli czegoś brakuje.\n\nChętnie Ci pomogę.\n\nJeżeli sprawy są naprawdę pilne, można kontaktować się z nami także poza tymi godzinami.",
+              "ru": "Пожалуйста, не стесняйтесь обращаться ко мне с любыми вопросами или пожеланиями, или если вам что-то не хватает.\n\nЯ был бы рад помочь вам.\n\nЕсли вопросы действительно срочные, вы также можете связаться с нами в другое время.",
+              "uk": "Будь ласка, не соромтеся звертатися до мене з будь-якими запитаннями чи проханнями або якщо вам чогось не вистачає.\n\nЯ був би радий вам допомогти.\n\nЯкщо справа дійсно термінова, ви можете зв’язатися з нами і в неробочий час.",
+              "lt": "Nedvejodami susisiekite su manimi, jei turite klausimų ar pageidavimų arba ko nors trūksta.\n\nMielai jums padėsiu.\n\nJei reikalai tikrai skubūs, galite susisiekti su mumis ir ne nurodytu laiku.",
+              "_q": "Kontaktieren Sie mich gerne bei allen Fragen und Wünschen oder wenn Ihnen etwas fehlt.\n\nIch helfe Ihnen gerne weiter.\n\nBei wirklich dringenden Angelegenheiten, können Sie sich auch außerhalb der Angelegenheiten Uhrzeiten melden.\n"
+            }
           },
           "sichtbar": {
             "qr": true,
@@ -413,8 +422,8 @@
         }
       ],
       "geheim": {
-        "iv": "bHVrp8+3e/RaaBCT",
-        "ct": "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"
+        "iv": "AvVi4qy2b10l/6mr",
+        "ct": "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"
       }
     }
   ]
