@@ -32,7 +32,13 @@
         "en": "Holiday flat in a red-brick house on the edge of Borken, with a garden and views over the Münsterland."
       },
       "begruessung": {
-        "en": "Lovely to have you here! Everything that used to be in the folder on the table is now on this page. If you have any questions, you can reach us any time via “Contact”."
+        "en": "Lovely to have you here! Everything that used to be in the folder on the table is now on this page. If you have any questions, you can reach us any time via “Contact”.",
+        "de": "Willkommen in der Unterkunft \"Landglück\" . Ich hoffe, Sie werden einen angenehmen Aufenthalt bei uns haben.\n\nAlle Information erhalten Sie über den QR Code.",
+        "pl": "Witamy w obiekcie noclegowym „Landglück”. Mam nadzieję, że będziesz miał przyjemny pobyt u nas.\n\nWszystkie informacje można uzyskać za pomocą kodu QR.",
+        "ru": "Добро пожаловать в отель «Ландглюк». Я надеюсь, что у вас будет приятное пребывание у нас.\n\nВсю информацию вы можете получить по QR-коду.",
+        "uk": "Ласкаво просимо до помешкання «Landglück». Сподіваюся, вам буде приємно з нами.\n\nВи можете отримати всю інформацію за допомогою QR-коду.",
+        "lt": "Sveiki atvykę į „Landglück“ būstą. Tikiuosi, kad jūsų viešnagė pas mus bus maloni.\n\nVisą informaciją galite gauti naudodami QR kodą.",
+        "_q": "Willkommen in der Unterkunft \"Landglück\" . Ich hoffe, Sie werden einen angenehmen Aufenthalt bei uns haben.\n\nAlle Information erhalten Sie über den QR Code."
       },
       "widgets": [
         {
@@ -58,7 +64,12 @@
             "checkout": "10:00",
             "hinweis": {
               "de": "Bitte beim Abreisen die Fenster schließen, das Licht ausmachen und den Schlüssel zurück in den Schlüsseltresor legen.",
-              "en": "When you leave, please close the windows, switch off the lights and put the key back into the key safe."
+              "en": "When you leave, please close the windows, switch off the lights and put the key back into the key safe.",
+              "pl": "Wychodząc proszę zamknąć okna, zgasić światło i włożyć klucz z powrotem do sejfu.",
+              "ru": "Уходя, пожалуйста, закройте окна, выключите свет и положите ключ обратно в сейф.",
+              "uk": "Коли ви йдете, будь ласка, закрийте вікна, вимкніть світло та покладіть ключ назад у сейф для ключів.",
+              "lt": "Išeidami uždarykite langus, išjunkite šviesą ir įdėkite raktą atgal į raktų seifą.",
+              "_q": "Bitte beim Abreisen die Fenster schließen, das Licht ausmachen und den Schlüssel zurück in den Schlüsseltresor legen."
             }
           },
           "sichtbar": {
@@ -72,7 +83,12 @@
           "daten": {
             "beschreibung": {
               "de": "Das Haus liegt an der Westenborkener Straße am westlichen Stadtrand von Borken. Die Einfahrt ist rechts neben der Garage.",
-              "en": "The house is on Westenborkener Straße on the western edge of Borken. The driveway is to the right of the garage."
+              "en": "The house is on Westenborkener Straße on the western edge of Borken. The driveway is to the right of the garage.",
+              "pl": "Dom położony jest przy Westenborkener Straße, na zachodnich obrzeżach Borken. Wejście znajduje się po prawej stronie garażu.",
+              "ru": "Дом расположен на Вестенборкенерштрассе на западной окраине Боркена. Вход справа от гаража.",
+              "uk": "Будинок розташований на Westenborkener Straße на західній околиці Borken. В'їзд праворуч від гаража.",
+              "lt": "Namas yra Westenborkener Straße, vakariniame Borken pakraštyje. Įėjimas yra dešinėje nuo garažo.",
+              "_q": "Das Haus liegt an der Westenborkener Straße am westlichen Stadtrand von Borken. Die Einfahrt ist rechts neben der Garage."
             }
           },
           "sichtbar": {
@@ -121,15 +137,30 @@
             "regeln": [
               {
                 "de": "Nachtruhe von 22 bis 7 Uhr.",
-                "en": "Quiet hours from 10 pm to 7 am."
+                "en": "Quiet hours from 10 pm to 7 am.",
+                "pl": "Cisza nocna od 22:00. do 7 rano",
+                "ru": "Ночная тишина с 22:00. до 7 утра",
+                "uk": "Нічна тиша з 22:00. до 7 години ранку",
+                "lt": "Nakties tyla nuo 22 val. iki 7 val.",
+                "_q": "Nachtruhe von 22 bis 7 Uhr."
               },
               {
                 "de": "Haustiere bitte nur nach Absprache.",
-                "en": "Pets only by prior arrangement."
+                "en": "Pets only by prior arrangement.",
+                "pl": "Zwierzęta tylko po uzgodnieniu.",
+                "ru": "Домашние животные только по договоренности.",
+                "uk": "Домашні тварини тільки за домовленістю.",
+                "lt": "Gyvūnai tik susitarus.",
+                "_q": "Haustiere bitte nur nach Absprache."
               },
               {
                 "de": "Bitte keine Schuhe in den Schlafzimmern.",
-                "en": "Please no shoes in the bedrooms."
+                "en": "Please no shoes in the bedrooms.",
+                "pl": "Proszę nie nosić butów w sypialniach.",
+                "ru": "Пожалуйста, не носите обувь в спальнях.",
+                "uk": "Без взуття в спальнях, будь ласка.",
+                "lt": "Prašau, nedėkite batų miegamuosiuose.",
+                "_q": "Bitte keine Schuhe in den Schlafzimmern."
               }
             ]
           },
@@ -144,7 +175,12 @@
           "daten": {
             "text": {
               "de": "In der gesamten Wohnung gilt Rauchverbot. Draußen auf der Terrasse steht ein Aschenbecher bereit.",
-              "en": "Smoking is not allowed anywhere in the flat. There is an ashtray outside on the terrace."
+              "en": "Smoking is not allowed anywhere in the flat. There is an ashtray outside on the terrace.",
+              "pl": "W całym apartamencie obowiązuje zakaz palenia. Na tarasie dostępna jest popielniczka.",
+              "ru": "Курение запрещено во всей квартире. На террасе имеется пепельница.",
+              "uk": "Палити в усій квартирі заборонено. Зовні на терасі є попільничка.",
+              "lt": "Rūkyti visame bute draudžiama. Lauke terasoje yra peleninė.",
+              "_q": "In der gesamten Wohnung gilt Rauchverbot. Draußen auf der Terrasse steht ein Aschenbecher bereit."
             }
           },
           "sichtbar": {
@@ -158,7 +194,12 @@
           "daten": {
             "beschreibung": {
               "de": "Sie können direkt vor dem Haus auf der Einfahrt parken.",
-              "en": "You can park directly in front of the house on the driveway."
+              "en": "You can park directly in front of the house on the driveway.",
+              "pl": "Można zaparkować bezpośrednio przed domem na podjeździe.",
+              "ru": "Припарковаться можно прямо перед домом на подъездной дороге.",
+              "uk": "Паркуватися можна прямо перед будинком на під'їзді.",
+              "lt": "Automobilį galite pastatyti tiesiai priešais namą ant važiuojamosios dalies.",
+              "_q": "Sie können direkt vor dem Haus auf der Einfahrt parken."
             }
           },
           "sichtbar": {
@@ -175,11 +216,21 @@
                 "farbe": "#2b2b2b",
                 "name": {
                   "de": "Restmüll",
-                  "en": "General waste"
+                  "en": "General waste",
+                  "pl": "odpady resztkowe",
+                  "ru": "остаточные отходы",
+                  "uk": "залишкові відходи",
+                  "lt": "likusių atliekų",
+                  "_q": "Restmüll"
                 },
                 "inhalt": {
                   "de": "Hygieneartikel, Windeln, Asche, Staubsaugerbeutel",
-                  "en": "Hygiene products, nappies, ash, vacuum bags"
+                  "en": "Hygiene products, nappies, ash, vacuum bags",
+                  "pl": "Artykuły higieniczne, pieluchy, popiół, worki do odkurzaczy",
+                  "ru": "Предметы гигиены, подгузники, пепел, мешки для пылесоса.",
+                  "uk": "Предмети гігієни, пелюшки, попіл, мішки для пилососів",
+                  "lt": "Higienos reikmenys, sauskelnės, pelenai, dulkių siurblių maišeliai",
+                  "_q": "Hygieneartikel, Windeln, Asche, Staubsaugerbeutel"
                 },
                 "methode": "tonne"
               },
@@ -187,11 +238,21 @@
                 "farbe": "#7a4a22",
                 "name": {
                   "de": "Biomüll",
-                  "en": "Organic waste"
+                  "en": "Organic waste",
+                  "pl": "Odpady organiczne",
+                  "ru": "Органические отходы",
+                  "uk": "Органічні відходи",
+                  "lt": "Organinės atliekos",
+                  "_q": "Biomüll"
                 },
                 "inhalt": {
                   "de": "Obst- und Gemüsereste, Kaffeesatz, Teebeutel",
-                  "en": "Fruit and vegetable scraps, coffee grounds, tea bags"
+                  "en": "Fruit and vegetable scraps, coffee grounds, tea bags",
+                  "pl": "Resztki owoców i warzyw, fusy po kawie, torebki herbaty",
+                  "ru": "Остатки фруктов и овощей, кофейная гуща, чайные пакетики.",
+                  "uk": "Залишки фруктів і овочів, кавова гуща, чайні пакетики",
+                  "lt": "Likę vaisiai ir daržovės, kavos tirščiai, arbatos maišeliai",
+                  "_q": "Obst- und Gemüsereste, Kaffeesatz, Teebeutel"
                 },
                 "methode": "tonne"
               },
@@ -199,11 +260,21 @@
                 "farbe": "#f2d22e",
                 "name": {
                   "de": "Verpackungen",
-                  "en": "Packaging"
+                  "en": "Packaging",
+                  "pl": "Opakowanie",
+                  "ru": "Упаковка",
+                  "uk": "Упаковка",
+                  "lt": "Pakuotė",
+                  "_q": "Verpackungen"
                 },
                 "inhalt": {
                   "de": "Plastik, Dosen, Getränkekartons, Alufolie",
-                  "en": "Plastic, cans, drink cartons, foil"
+                  "en": "Plastic, cans, drink cartons, foil",
+                  "pl": "Tworzywa sztuczne, puszki, kartony po napojach, folia aluminiowa",
+                  "ru": "Пластик, банки, картонные коробки для напитков, алюминиевая фольга.",
+                  "uk": "Пластик, банки, коробки від напоїв, алюмінієва фольга",
+                  "lt": "Plastikas, skardinės, gėrimų dėžutės, aliuminio folija",
+                  "_q": "Plastik, Dosen, Getränkekartons, Alufolie"
                 },
                 "methode": "tonne"
               },
@@ -211,30 +282,55 @@
                 "farbe": "#2f55d4",
                 "name": {
                   "de": "Papier",
-                  "en": "Paper"
+                  "en": "Paper",
+                  "pl": "Papier",
+                  "ru": "Бумага",
+                  "uk": "Папір",
+                  "lt": "Popierius",
+                  "_q": "Papier"
                 },
                 "inhalt": {
                   "de": "Zeitungen, Kartons, Papiertüten",
-                  "en": "Newspapers, cardboard, paper bags"
+                  "en": "Newspapers, cardboard, paper bags",
+                  "pl": "Gazety, pudełka kartonowe, torby papierowe",
+                  "ru": "Газеты, картонные коробки, бумажные пакеты",
+                  "uk": "Газети, картонні коробки, паперові пакети",
+                  "lt": "Laikraščiai, kartoninės dėžės, popieriniai maišeliai",
+                  "_q": "Zeitungen, Kartons, Papiertüten"
                 },
                 "methode": "tonne"
               },
               {
                 "name": {
                   "de": "Glas",
-                  "en": "Glass"
+                  "en": "Glass",
+                  "pl": "Szkło",
+                  "ru": "Стекло",
+                  "uk": "скло",
+                  "lt": "Stiklas",
+                  "_q": "Glas"
                 },
                 "farbe": "#3bab4a",
                 "methode": "container",
                 "inhalt": {
                   "de": "Flaschen und Gläser, nach Farben getrennt",
-                  "en": "Bottles and jars, sorted by colour"
+                  "en": "Bottles and jars, sorted by colour",
+                  "pl": "Butelki i szklanki, oddzielone kolorem",
+                  "ru": "Бутылки и стаканы, разделенные по цвету",
+                  "uk": "Пляшки та склянки, розділені за кольором",
+                  "lt": "Buteliai ir stiklinės, atskirti spalva",
+                  "_q": "Flaschen und Gläser, nach Farben getrennt"
                 }
               }
             ],
             "abholung": {
               "de": "Die Tonnen stehen neben der Garage. Glas bitte in die Container an der Straße bringen.",
-              "en": "The bins are next to the garage. Please take glass to the bottle banks by the road."
+              "en": "The bins are next to the garage. Please take glass to the bottle banks by the road.",
+              "pl": "Kosze stoją obok garażu. Prosimy o wnoszenie szkła do pojemników znajdujących się na ulicy.",
+              "ru": "Контейнеры стоят рядом с гаражом. Просьба выносить стекло в контейнеры на улице.",
+              "uk": "Смітники поруч з гаражем. Прохання приносити скло в тару на вул.",
+              "lt": "Šiukšliadėžės yra šalia garažo. Į gatvėje esančią tarą prašome įnešti stiklą.",
+              "_q": "Die Tonnen stehen neben der Garage. Glas bitte in die Container an der Straße bringen."
             }
           },
           "sichtbar": {
@@ -254,14 +350,24 @@
               {
                 "name": {
                   "de": "Ärztlicher Bereitschaftsdienst",
-                  "en": "Out-of-hours doctor"
+                  "en": "Out-of-hours doctor",
+                  "pl": "Opieka medyczna na wezwanie",
+                  "ru": "Медицинская служба по вызову",
+                  "uk": "Медична чергова служба",
+                  "lt": "Medicinos budėjimas",
+                  "_q": "Ärztlicher Bereitschaftsdienst"
                 },
                 "nummer": "116117"
               },
               {
                 "name": {
                   "de": "Giftnotruf NRW",
-                  "en": "Poison control (NRW)"
+                  "en": "Poison control (NRW)",
+                  "pl": "Powiadomienie o zatruciu NRW",
+                  "ru": "Вызов службы экстренной помощи при отравлении NRW",
+                  "uk": "Екстрений виклик у зв’язку з отруєнням NRW",
+                  "lt": "Apsinuodijimų pagalbos skambutis NRW",
+                  "_q": "Giftnotruf NRW"
                 },
                 "nummer": "0228 19240"
               }
@@ -307,8 +413,8 @@
         }
       ],
       "geheim": {
-        "iv": "52DEkAR9BLr9g+jl",
-        "ct": "6NWOGh334U495z5dOcGvEVa6ps36ryL7K5H7wE4WMWVLQzNfFSD2b7vH4dScaNfgYNunjr8V6dWV1dgR3/1TuJywQKIF/fB+Cb7mBXSPrqdL4ipQQlXng7oEh85glrJgh2jWgrJyNIUxsXxVBGTkSG1Tcj50Qydk3CPBgA0QUo52MyJa3zXA2uSMIdVlrgYv0Ec1WGTt1Y9qm4fBomH4h7cqU/5Iy6McCJXlHJ4C9ZXjP6CRetHvBh4bibsKU46qlqDqsZlM2p0Z/Q2cF3TPYYsq9WwSPYV8z0Wn/hFoeGPDHkKmhI/Z94xWSoIf+MB3vl67/j5n1jy9OCsdrqAMiC07GSkD7UsXP7YmKOzYYYdlZaoOzF9mR4XMoqdVKkv5VKel2z+JTOpRYFftlFgnGOlWP6Ep7eAsgprTqUa/6+SO+hzH0HgmTHjbpe9kymISdJMc3GrrHcHVesrfU4xMHp7CXcKKrn+J057YvWGdQwU28m3uXYzW5Ndh1TLg+QPpskz+994sHhXPkFUaSTE1XEOvE3Xy8GP6mdq5PBE6TqHkqh6G3MfRnQjzB3BTEMgNaVuAzMzkYngEAAJbutNrg6y+xCMJOW4piP8ta4I8ogg="
+        "iv": "bHVrp8+3e/RaaBCT",
+        "ct": "ClU8y1kIPVz/tEGWuQ3pdHRo369COosvhfWHGtsNTbSnoKRmDVI7dv5mQwwFe5r18xsw6ObRH0XqdSgio0653nFz4JOkFojM07DWsBjYKd32BhVkq2mXcYnbAv77ACA2e6FqO38ChyGYs1onFX7YsPu6ATvXPh98fBNsM0KQwmoQ+qyxOfUmI/Zo5Y6uL6KNMicsS/CykTNzVoQPveUjmHnlDlMbYI8BHNdt5SS/+/kOd8kilHrNt1z7nEHz2efxpTmO+xg2p1OU8ZccG5uZYzGO8KfQN65UPuMJ+0kYaisnpkvsN3gR2nrGl/uxgIcl64+PY48NsRO+0vIUWdHcF3Q4COXgd+obbc5K4Vo07VMpnE38S/rRDvD7/baa779Zrv3LFqCVAalfi9CBGDYgY+XHTk0VPIN497dHvzYIUIiF477wcQxuzvlgD9+PXub01zAux7lLTJNdI85+J73ncx9keN1J4wq+ZtUeR2oW45Ed1gDSrVI4y2JNHPvPPBUaGmvloMJSAsaUAyPzQQwBPgXDg1aCmqMjx1cmGg3oLSEbre4HCKLyiLJ8fJhyCmJG4lF2KApmb5d2FPjyOd6VtxR11JkDtlxySQGjLHqEhLPjJEVqOvyLnMk4l249ul70XWmMiGFSE/0rPNGj4S4V1mGnDb2EWCXSnQ7zmDfuKXu32AF/FsVf5IXDZVGiSQdXQKwNYiMWBdU3Bkr3p11zI4MSYrZQJte+Jfq7kTIHGcKtyaBapXIHP1oiRlMyC56ZuDFvsPrpNj5gUHywdIPsWwdt3AAuhlVNHKIyDQTt/55kDds7PXAwn6c91J4sWPaSBIlZKzes0XtQMX6ykbYBeb+kkeW3GSrX39yXzEl3NqQJ7YEzgqwZRBLCjSX8aDtawjYx9CiGj+qwnc9lI3L6f8GKuqmzw8ZcQBTxxsBHAWaBckeMrgr7thVLwhpTcQPPMxIVyWKCf7L1P1RZEPRmP28IrZS53PWve7uEQIXuoj7eImSmjSjG1aRT6FuMkcC08uwnEr2SEPgmXyY2Dw9tGBZySLea2YZqox0jFcgbSaenPz2GVAj+tq0dEDj1JmVkfHhXxes0Otp05MxX14jNV//AELtfHQETsOwlwRrLci5GNWpVEdfZNvEnwUfX4X1aTk1jNZ9QmLLA6G5VErzUgP0ksWJ5iDcWq4GJjFzcZBp4sRVyXMB+IN5JUe96sFp6DxOOyPlev5hsAghREJkpyTrp/iCAzBR9a6Qw9P+OLICO7E2GsTS+6nE/GVNKk7kxVG0TXlDD4hP2tnPFonUQm6n/86FYRfEoOGJiV2bO/EcAnLZqbKfSqt9XLNcU+gcxIvUhf1LnQzbfsG9n1zlHDuEKnayqadBSinDgVQIZzkpxEidHzK86bmW6pRf2mIq3kVhZX6zL3UhSrbl4JrTjV0h4dDfh4+0wR2higYWoNQUehSAVEuScMh31d++2EUlb9UwparfAYSGCYDYFU5QbBru2R9Gg50bgezAfMp6rh93taocQ5YTsEnoWXnK7tFpDFeShSrksPVJGdOAoju4N69acBAsVCn5fYLE/HCTUSZWhOVovUMjcQBDsdKoIkxj8Z8Pl2vOiS5F5l6UC8VSMIiLxGuk2Cw7LUsmJBc1A/xuHuh7BHdpuGFPsIEkKr+5FbsmMFaZ/6GxYkthn3pmybGUzlxcHdtFRwBE01LCpuG5QRcGTKxxmoxZGV4SBFo3wZ7rAw/PZmChSzS7U4a4tsMGNyMmrJWqqH95IMZPOkTd6MVGGgIw6nd5RIIiaA0csRaJS6ksy0hCeLKrenoa3OGoTRNYVk1zXu3BODPN1gFAfW2Huj4tvXF6bTLubQDD3NiNqcWsmxFXj+bldaT97WcOV1T7d3+KIiF1DjRlhZ2yoauwpxnsLKfFe1C8C5Bf1buhbYm1N/896fAbXV1OcnfLrhj/iScFkGTsORqjI+PoKxBnpBSvEd9j30vQSjR7D41AavBf0+ZZpLSb0JULY/AQFPaCkl+QnvHqebJT0MHHifS3nnImKTXqf+Tbk86s="
       }
     }
   ]
