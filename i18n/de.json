@@ -382,5 +382,10 @@
   "_flagge": {
     "vb": "0 0 5 3",
     "svg": "<rect width=\"5\" height=\"1\" fill=\"#000\"/><rect y=\"1\" width=\"5\" height=\"1\" fill=\"#DD0000\"/><rect y=\"2\" width=\"5\" height=\"1\" fill=\"#FFCE00\"/>"
-  }
+  },
+  "icons.haus": "Haus & Ausstattung",
+  "icons.reise": "Anreise & Verkehr",
+  "admin.iconStandard": "Standard",
+  "admin.iconAendern": "Symbol ändern",
+  "admin.bildFormat": "Dieses Bildformat kann der Browser nicht lesen (z. B. HEIC vom iPhone). Bitte als JPG oder PNG speichern und erneut hochladen."
 }

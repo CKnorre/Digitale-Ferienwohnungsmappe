@@ -99,7 +99,7 @@ function uebersicht() {
       <div class="stat">${icon('languages')}<span>${t('admin.sprachen')}</span><b>${sprachen().map(c => c.toUpperCase()).join(' · ')}</b></div>
     </div>
     <div class="cards">${us.map(u => `<article class="ucard">
-      <div class="ucard-img">${u.bild ? `<img src="${esc(u.bild)}" alt="">` : icon('house', 'xl')}
+      <div class="ucard-img">${u.bild ? `<img src="${esc(bildUrl(u.bild))}" alt="">` : icon('house', 'xl')}
         <a class="icon-btn on-img" href="#bearbeiten-${esc(u.id)}" aria-label="${t('admin.einstellungen')}">${icon('settings')}</a>
         <div><h2>${esc(u.name)}</h2><p>${icon('map-pin')}${esc(u.adresse)}</p></div></div>
       <p class="${tx(u.beschreibung) ? '' : 'muted'}">${esc(tx(u.beschreibung) || t('admin.keineBeschreibung'))}</p>
@@ -161,14 +161,14 @@ function feld(f, basis, wert, ph = '', lblX) {
     case 'select': return `<div class="fld">${lab}<select id="${id}" data-k="${p}">${f.optionen.map(o => `<option value="${o}"${o === v ? ' selected' : ''}>${esc(f.roh ? o : t('opt.' + f.n + '.' + (o || 'leer')))}</option>`).join('')}</select></div>`;
     case 'check': { const h = t('chk.' + f.n); return `<div class="fld full"><label class="chk"><input type="checkbox" data-k="${p}"${v ? ' checked' : ''}><span><b>${esc(lbl)}</b>${h.startsWith('chk.') ? '' : `<small>${esc(h)}</small>`}</span></label></div>`; }
     case 'hex': return `<div class="fld">${lab}<div class="inline"><input type="color" id="${id}" data-k="${p}" value="${esc(v || '#888888')}"><input data-k="${p}" value="${esc(v)}" aria-label="${esc(lbl)}" maxlength="7"></div></div>`;
-    case 'icon': return `<div class="fld full"><span class="lbl">${esc(lbl)}</span><div class="icons-box">${Object.entries(ICON_GRUPPEN).map(([g, l]) => `<p class="ig ig-${g}">${t('icons.' + g)}</p><div class="icons ig-${g}">${l.map(o => `<label class="ico${o === v ? ' on' : ''}" title="${o}"><input type="radio" name="${id}" value="${o}" data-k="${p}"${o === v ? ' checked' : ''}>${icon(o)}</label>`).join('')}</div>`).join('')}</div></div>`;
+    case 'icon': return `<div class="fld full"><span class="lbl">${esc(lbl)}</span><div class="icons-box">${f.std ? `<p class="ig">${t('admin.iconStandard')}</p><div class="icons"><label class="ico${!v ? ' on' : ''}" title="${t('admin.iconStandard')}"><input type="radio" name="${id}" value="" data-k="${p}"${!v ? ' checked' : ''}>${icon(f.std)}</label></div>` : ''}${Object.entries(ICON_GRUPPEN).map(([g, l]) => `<p class="ig ig-${g}">${t('icons.' + g)}</p><div class="icons ig-${g}">${l.map(o => `<label class="ico${o === v ? ' on' : ''}" title="${o}"><input type="radio" name="${id}" value="${o}" data-k="${p}"${o === v ? ' checked' : ''}>${icon(o)}</label>`).join('')}</div>`).join('')}</div></div>`;
     case 'rich': return `<div class="fld full">${lab}<div class="rt-bar" role="toolbar">
       <select data-a="rt-block" aria-label="${t('rt.format')}"><option value="p">${t('rt.normal')}</option><option value="h3">${t('rt.titel')}</option><option value="h4">${t('rt.untertitel')}</option></select>
       ${[['bold', 'bold'], ['italic', 'italic'], ['underline', 'underline'], ['strikeThrough', 'strikethrough'], ['insertOrderedList', 'list-ordered'], ['insertUnorderedList', 'list'], ['removeFormat', 'remove-formatting']].map(([c, i]) => `<button type="button" class="icon-btn sm" data-a="rt" data-cmd="${c}" aria-label="${t('rt.' + c)}" title="${t('rt.' + c)}">${icon(i)}</button>`).join('')}
       <label class="icon-btn sm" title="${t('rt.farbe')}">${icon('palette')}<input type="color" data-a="rt-farbe" class="hidden-color" aria-label="${t('rt.farbe')}"></label>
       <span class="rt-link"><input type="url" placeholder="https://…" aria-label="${t('rt.link')}"><button type="button" class="icon-btn sm" data-a="rt-link" aria-label="${t('rt.link')}" title="${t('rt.link')}">${icon('link')}</button></span></div>
       <div class="rt" id="${id}" contenteditable="true" data-k="${p}" data-rich="1" data-ph="${esc(phTr || t('ph.inhalt'))}">${sauber(v)}</div><small class="muted">${t('rt.hinweis')}</small></div>`;
-    case 'file': { const daten = String(v).startsWith('data:'); return `<div class="fld full">${lab}<div class="file">${v && f.accept?.startsWith('image') ? `<img src="${esc(v)}" alt="">` : ''}
+    case 'file': { const daten = String(v).startsWith('data:'); return `<div class="fld full">${lab}<div class="file">${v && f.accept?.startsWith('image') ? `<img src="${esc(bildUrl(v))}" alt="">` : ''}
       <input id="${id}" data-k="${p}" value="${esc(daten ? '' : v)}" placeholder="${esc(daten ? t('admin.dateiEingebettet') : 'dateien/…')}">
       <label class="btn ghost sm">${icon('upload')}<span>${t('admin.hochladen')}</span><input type="file" accept="${f.accept}" data-a="upload" data-k="${p}" hidden></label>
       ${v ? `<button class="icon-btn" data-a="file-weg" data-k="${p}" aria-label="${t('admin.loeschen')}">${icon('x')}</button>` : ''}</div><small class="muted">${ghBereit() ? t('admin.uploadGh') : t('admin.uploadLokal')}</small></div>`; }
@@ -232,7 +232,7 @@ function bearbeiten(u) {
       <div class="fld"><label for="u-gg">${t('admin.gastgeber')}</label><input id="u-gg" data-k="gastgeber" value="${esc(u.gastgeber)}"></div>
       ${feld({ n: 'beschreibung', t: 'tarea' }, '', u.beschreibung, '', t('admin.beschreibung'))}
       ${feld({ n: 'begruessung', t: 'tarea' }, '', u.begruessung, '', t('admin.begruessung'))}
-      <div class="fld full"><span class="lbl">${t('admin.bild')}</span><div class="file">${u.bild ? `<img src="${esc(u.bild)}" alt="">` : ''}
+      <div class="fld full"><span class="lbl">${t('admin.bild')}</span><div class="file">${u.bild ? `<img src="${esc(bildUrl(u.bild))}" alt="">` : ''}
         <label class="btn ghost sm">${icon('image-up')}<span>${t('admin.bildHochladen')}</span><input type="file" accept="image/*" data-a="upload" data-k="bild" hidden></label></div></div>
       <div class="fld"><label for="u-lat">${t('admin.lat')}</label><input id="u-lat" data-k="lat" inputmode="decimal" value="${esc(u.lat)}"></div>
       <div class="fld"><label for="u-lon">${t('admin.lon')}</label><input id="u-lon" data-k="lon" inputmode="decimal" value="${esc(u.lon)}"></div>
@@ -256,6 +256,7 @@ function dialogInhalt() {
     <div class="sheet-body">${sprachTabs()}<div class="grid">
       ${feld({ n: 'titel', t: 'ttext', pflicht: titelPflicht }, '', w.titel, titelPflicht ? t('ph.titel_' + w.typ) : t('typ.' + w.typ), w.typ === 'geraete' ? t('feld.geraetName') : titelPflicht ? t('feld.titel') : t('admin.eigenerTitel'))}
       ${def.felder.map(f => feld(f, 'daten', w.daten?.[f.n], f.n === 'adresse' ? u.adresse : '')).join('')}
+      ${def.felder.some(f => f.t === 'icon') ? '' : `<details class="full ico-wahl"${A.icoOffen ? ' open' : ''}><summary>${icon(widgetIcon(w))}<span>${t('admin.iconAendern')}</span></summary>${feld({ n: 'icon', t: 'icon', std: def.icon }, 'daten', w.daten?.icon)}</details>`}
       <fieldset class="full vis-box"><legend>${t('admin.sichtbarkeit')}</legend>
         <label class="chk"><input type="checkbox" data-a="vis" value="qr"${s.qr ? ' checked' : ''}><span><b>${t('admin.visQr')}</b><small>${t('admin.visQrText')}</small></span></label>
         <label class="chk"><input type="checkbox" data-a="vis" value="link"${s.link ? ' checked' : ''}><span><b>${t('admin.visLink')}</b><small>${t('admin.visLinkText')}</small></span></label>
@@ -372,18 +373,19 @@ async function hochladen(file) {
     const name = `dateien/${Date.now().toString(36)}-${slug(file.name.replace(/\.[^.]+$/, ''))}.${bildTyp ? 'jpg' : (file.name.split('.').pop() || 'pdf').toLowerCase()}`;
     toast(t('admin.uploadLaeuft'));
     await ghSchreiben(name, b64(new Uint8Array(await file.arrayBuffer())), 'Datei hochgeladen: ' + name);
+    (S.vorschau ||= {})[name] = URL.createObjectURL(file);
     return name;
   }
   if (file.size > 1.5e6) throw new Error(t('admin.zuGross'));
   return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); });
 }
 function verkleinern(file) {
-  return new Promise(res => { const img = new Image(); img.onload = () => {
+  return new Promise((res, rej) => { const img = new Image(); img.onload = () => {
     const sc = Math.min(1, 1400 / img.width), c = document.createElement('canvas');
     c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src);
     c.toBlob(b => res(new File([b], file.name, { type: 'image/jpeg' })), 'image/jpeg', 0.8);
-  }; img.onerror = () => res(file); img.src = URL.createObjectURL(file); });
+  }; img.onerror = () => { URL.revokeObjectURL(img.src); rej(new Error(t('admin.bildFormat'))); }; img.src = URL.createObjectURL(file); });
 }
 async function geocode(adresse) {
   const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(adresse));
@@ -435,7 +437,7 @@ function binden() {
   };
   app.onchange = async e => {
     const el = e.target, a = el.dataset.a, u = aktU();
-    if (el.dataset.k && el.type === 'radio') { setP(ziel(el), el.dataset.k, el.value); return zeigeDialog(true); }
+    if (el.dataset.k && el.type === 'radio') { setP(ziel(el), el.dataset.k, el.value); A.icoOffen = !!el.closest('.ico-wahl'); return zeigeDialog(true); }
     if (el.dataset.k && el.type === 'checkbox') { setP(ziel(el), el.dataset.k, el.checked); return; }
     if (a === 'vis') { const w = A.edit.w; w.sichtbar = { ...sichtbar(w), [el.value]: el.checked }; delete w.aktiv; }
     if (a === 'rt-block' || a === 'rt-farbe') { const ed = el.closest('.fld').querySelector('.rt'); _zurSel(ed); document.execCommand(a === 'rt-block' ? 'formatBlock' : 'foreColor', false, a === 'rt-block' ? el.value : el.value); ed.dispatchEvent(new Event('input', { bubbles: true })); return; }
@@ -450,7 +452,8 @@ function binden() {
     if (a === 'upload' && el.files[0]) {
       const o = ziel(el);
       try { const pfad = await hochladen(el.files[0]); setP(o, el.dataset.k, pfad); if (o === u) { geaendert(); render(); } else zeigeDialog(true); }
-      catch (err) { toast(t('admin.uploadFehler', { fehler: err.message || '' })); }
+      catch (err) { console.error(err); toast(t('admin.uploadFehler', { fehler: err.message || '' })); }
+      finally { el.value = ''; }
     }
     if (a === 'import' && el.files[0]) {
       try { const d = JSON.parse(await el.files[0].text()); if (!Array.isArray(d.unterkuenfte)) throw 0; d.einstellungen ||= {};
@@ -548,6 +551,6 @@ window.admin = h => {
   else app.innerHTML = uebersicht();
   status(); binden();
   app.querySelector('.more')?.addEventListener('click', e => { if (e.target.closest('.menu button')) e.currentTarget.open = false; });
-  $('#wdlg')?.addEventListener('close', () => { A.edit = null; });
+  $('#wdlg')?.addEventListener('close', () => { A.edit = null; A.icoOffen = false; });
 };
 }

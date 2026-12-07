@@ -7,12 +7,14 @@ const ORT = [F('name', 'text'), F('beschreibung', 'tarea'), F('adresse', 'text')
 const PRAXIS = [F('name', 'text'), F('adresse', 'text'), F('telefon', 'tel')];
 
 window.ICON_GRUPPEN = {
-  sport: ['bike', 'footprints', 'dumbbell', 'waves', 'sailboat', 'ship', 'snowflake', 'volleyball', 'trophy', 'tent', 'fish', 'flag'],
-  natur: ['trees', 'tree-pine', 'mountain', 'mountain-snow', 'sun', 'leaf', 'flower', 'bird', 'cloud-sun', 'tree-palm'],
-  freizeit: ['wine', 'beer', 'music', 'drama', 'camera', 'party-popper', 'tv', 'gamepad-2', 'dice-5', 'ferris-wheel', 'ticket'],
-  familie: ['baby', 'puzzle', 'toy-brick', 'dog', 'paw-print', 'heart'],
-  services: ['shopping-cart', 'shopping-basket', 'store', 'shopping-bag', 'cross', 'pill', 'banknote', 'fuel', 'plug-zap', 'washing-machine', 'brush', 'scissors'],
-  allgemein: ['file-text', 'info', 'message-square', 'bell', 'star', 'bookmark', 'calendar', 'clock', 'map-pin', 'house', 'building', 'coffee', 'utensils', 'gift', 'key-round', 'lock', 'unlock', 'settings', 'wrench', 'hammer', 'lightbulb', 'flame', 'droplet', 'wind', 'cloud', 'moon', 'zap', 'phone', 'wifi', 'plug', 'thermometer', 'concierge-bell', 'scroll-text', 'book-open', 'image', 'headphones', 'shield'],
+  allgemein: ['file-text', 'info', 'circle-help', 'triangle-alert', 'circle-check', 'thumbs-up', 'message-square', 'megaphone', 'bell', 'star', 'bookmark', 'calendar', 'calendar-days', 'clock', 'alarm-clock', 'map-pin', 'house', 'building', 'coffee', 'utensils', 'gift', 'key-round', 'lock', 'unlock', 'settings', 'wrench', 'hammer', 'lightbulb', 'flame', 'droplet', 'wind', 'cloud', 'moon', 'zap', 'phone', 'smartphone', 'wifi', 'globe', 'link', 'qr-code', 'plug', 'thermometer', 'concierge-bell', 'scroll-text', 'book-open', 'image', 'headphones', 'shield', 'shield-check'],
+  haus: ['bed', 'bed-double', 'bed-single', 'bath', 'shower-head', 'toilet', 'sofa', 'armchair', 'lamp', 'lamp-desk', 'door-open', 'door-closed', 'key', 'key-round', 'refrigerator', 'microwave', 'cooking-pot', 'chef-hat', 'utensils', 'utensils-crossed', 'coffee', 'tv', 'air-vent', 'heater', 'fan', 'thermometer', 'trash-2', 'recycle', 'washing-machine', 'shirt', 'blinds', 'fence', 'sun', 'umbrella', 'cigarette-off', 'cigarette', 'plug', 'battery-charging', 'lightbulb', 'fire-extinguisher', 'alarm-smoke', 'briefcase-medical', 'siren', 'house', 'house-plus', 'building', 'warehouse'],
+  reise: ['car', 'car-front', 'car-taxi-front', 'bus', 'bus-front', 'train-front', 'tram-front', 'plane', 'plane-landing', 'bike', 'ship', 'sailboat', 'square-parking', 'parking-meter', 'fuel', 'route', 'navigation', 'map', 'map-pin', 'map-pinned', 'compass', 'signpost', 'luggage', 'ticket', 'footprints'],
+  natur: ['trees', 'tree-pine', 'tree-deciduous', 'tree-palm', 'mountain', 'mountain-snow', 'sun', 'sunrise', 'sunset', 'rainbow', 'leaf', 'sprout', 'flower', 'flower-2', 'bird', 'cloud-sun', 'shell', 'squirrel', 'rabbit', 'cat', 'bug', 'apple', 'cherry', 'grape'],
+  sport: ['bike', 'footprints', 'dumbbell', 'waves', 'sailboat', 'ship', 'snowflake', 'volleyball', 'trophy', 'medal', 'tent', 'tent-tree', 'fish', 'fishing-hook', 'flag', 'goal', 'target', 'mountain', 'mountain-snow'],
+  freizeit: ['wine', 'beer', 'martini', 'music', 'guitar', 'piano', 'drama', 'clapperboard', 'popcorn', 'camera', 'palette', 'book', 'book-open', 'library', 'castle', 'church', 'landmark', 'binoculars', 'party-popper', 'tv', 'gamepad-2', 'dice-5', 'ferris-wheel', 'ticket'],
+  familie: ['baby', 'puzzle', 'toy-brick', 'dog', 'paw-print', 'heart', 'users', 'user', 'smile', 'cake', 'ice-cream-cone', 'candy'],
+  services: ['shopping-cart', 'shopping-basket', 'store', 'shopping-bag', 'cross', 'pill', 'hospital', 'stethoscope', 'banknote', 'euro', 'credit-card', 'fuel', 'plug-zap', 'washing-machine', 'brush', 'spray-can', 'scissors', 'mail', 'package', 'truck', 'printer'],
 };
 /* Erlaubtes HTML aus dem Text-Editor (alles andere wird entfernt) */
 window.sauber = html => {
@@ -85,7 +87,7 @@ const mapsA = a => 'https://maps.apple.com/?daddr=' + encodeURIComponent(a);
 const kartenBtns = a => a ? `<div class="btns">${btn(mapsG(a), 'navigation', t('gast.googleMaps'))}${btn(mapsA(a), 'map-pin', t('gast.appleMaps'), 'ghost')}</div>` : '';
 const nummerZeile = (label, n) => n ? `<a class="callrow" href="${telHref(n)}"><span>${esc(label)}</span><b>${esc(n)}</b>${icon('phone')}</a>` : '';
 const datei = (url, label) => url ? `<div class="btns">${btn(url, /\.pdf($|\?)/i.test(url) || url.startsWith('data:application/pdf') ? 'file-text' : 'external-link', label || t('ui.oeffnen'))}</div>` : '';
-const bild = url => url ? `<img class="wimg" src="${esc(url)}" alt="" loading="lazy">` : '';
+const bild = url => url ? `<img class="wimg" src="${esc(bildUrl(url))}" alt="" loading="lazy">` : '';
 const txt = v => { const s = tx(v); return s ? `<div class="txt">${par(s)}</div>` : ''; };
 window.wlanString = d => `WIFI:T:${d.verschluesselung || 'WPA'};S:${String(d.netz || '').replace(/([\\;,:"])/g, '\\$1')};P:${String(d.passwort || '').replace(/([\\;,:"])/g, '\\$1')};;`;
 qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];

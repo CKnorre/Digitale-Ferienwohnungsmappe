@@ -194,5 +194,10 @@
   "opt.plattform.tiktok": "TikTok",
   "opt.plattform.youtube": "YouTube",
   "opt.plattform.website": "Strona internetowa",
-  "opt.plattform.sonstiges": "Inne"
+  "opt.plattform.sonstiges": "Inne",
+  "icons.haus": "Dom i wyposażenie",
+  "icons.reise": "Dojazd i transport",
+  "admin.iconStandard": "Domyślny",
+  "admin.iconAendern": "Zmień ikonę",
+  "admin.bildFormat": "Przeglądarka nie może odczytać tego formatu obrazu (np. HEIC z iPhone’a). Zapisz go jako JPG lub PNG i prześlij ponownie."
 }

@@ -17,6 +17,8 @@ window.tx = v => {
   const std = S.daten?.einstellungen?.standardSprache || 'de';
   return v[S.sprache] || v[std] || Object.entries(v).find(([k, x]) => k[0] !== '_' && x)?.[1] || '';
 };
+/* Frisch hochgeladene Bilder sofort zeigen, bis GitHub Pages sie ausliefert */
+window.bildUrl = p => (window.S?.vorschau || {})[p] || p;
 window.sprachen = () => (S.daten?.einstellungen?.sprachen || ['de']).filter(c => S.texte[c]);
 window.ladeSprachen = async codes => {
   await Promise.all([...new Set(['de', ...codes])].filter(c => !S.texte[c]).map(async c => {
@@ -115,7 +117,7 @@ async function gast(u0, tok, wid) {
   ${S.entwurf ? `<div class="banner">${icon('info')}<span>${t('gast.entwurf')}</span><a href="#verwaltung">${t('gast.zurVerwaltung')}</a></div>` : ''}
   ${ungueltig ? `<div class="banner warn">${icon('lock')}<span>${t(ungueltig)}</span></div>` : ''}
   <header class="hero">
-    ${u.bild ? `<img class="hero-img" src="${esc(u.bild)}" alt="">` : ''}
+    ${u.bild ? `<img class="hero-img" src="${esc(bildUrl(u.bild))}" alt="">` : ''}
     <div class="hero-top">${sicher && tok ? `<span class="badge">${icon('lock')}${t('gast.sicher')}</span>` : ''}${sprachWahl()}</div>
     <div class="hero-txt">
       <p class="eyebrow">${t('gast.willkommen')}</p>

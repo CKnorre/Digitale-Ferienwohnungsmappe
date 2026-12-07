@@ -194,5 +194,10 @@
   "opt.plattform.tiktok": "TikTok",
   "opt.plattform.youtube": "YouTube",
   "opt.plattform.website": "Svetainė",
-  "opt.plattform.sonstiges": "Kita"
+  "opt.plattform.sonstiges": "Kita",
+  "icons.haus": "Namas ir įranga",
+  "icons.reise": "Atvykimas ir transportas",
+  "admin.iconStandard": "Numatytasis",
+  "admin.iconAendern": "Keisti piktogramą",
+  "admin.bildFormat": "Naršyklė negali perskaityti šio vaizdo formato (pvz., HEIC iš iPhone). Išsaugokite kaip JPG arba PNG ir įkelkite dar kartą."
 }

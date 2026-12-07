@@ -194,5 +194,10 @@
   "opt.plattform.tiktok": "TikTok",
   "opt.plattform.youtube": "YouTube",
   "opt.plattform.website": "Веб-сайт",
-  "opt.plattform.sonstiges": "Інше"
+  "opt.plattform.sonstiges": "Інше",
+  "icons.haus": "Будинок і оснащення",
+  "icons.reise": "Проїзд і транспорт",
+  "admin.iconStandard": "За замовчуванням",
+  "admin.iconAendern": "Змінити значок",
+  "admin.bildFormat": "Браузер не може прочитати цей формат зображення (наприклад, HEIC з iPhone). Збережіть його як JPG або PNG і завантажте знову."
 }
