@@ -32,13 +32,13 @@
         "en": "Holiday flat in a red-brick house on the edge of Borken, with a garden and views over the Münsterland."
       },
       "begruessung": {
-        "en": "Lovely to have you here! Everything that used to be in the folder on the table is now on this page. If you have any questions, you can reach us any time via “Contact”.",
-        "de": "Willkommen in der Unterkunft \"Landglück\" . Ich hoffe, Sie werden einen angenehmen Aufenthalt bei uns haben.\n\nAlle Information erhalten Sie über den QR Code.",
-        "pl": "Witamy w obiekcie noclegowym „Landglück”. Mam nadzieję, że będziesz miał przyjemny pobyt u nas.\n\nWszystkie informacje można uzyskać za pomocą kodu QR.",
-        "ru": "Добро пожаловать в отель «Ландглюк». Я надеюсь, что у вас будет приятное пребывание у нас.\n\nВсю информацию вы можете получить по QR-коду.",
-        "uk": "Ласкаво просимо до помешкання «Landglück». Сподіваюся, вам буде приємно з нами.\n\nВи можете отримати всю інформацію за допомогою QR-коду.",
-        "lt": "Sveiki atvykę į „Landglück“ būstą. Tikiuosi, kad jūsų viešnagė pas mus bus maloni.\n\nVisą informaciją galite gauti naudodami QR kodą.",
-        "_q": "Willkommen in der Unterkunft \"Landglück\" . Ich hoffe, Sie werden einen angenehmen Aufenthalt bei uns haben.\n\nAlle Information erhalten Sie über den QR Code."
+        "en": "Welcome to the “Landglück” accommodation. \nWe wish you a pleasant stay with us.\n\nYour Knorre family",
+        "de": "Willkommen in der Unterkunft \"Landglück\" . \nWir wünschen Ihnen einen angenehmen Aufenthalt bei uns.\n\nIhre Familie Knorre\n",
+        "pl": "Witamy w obiekcie noclegowym „Landglück”. \nŻyczymy miłego pobytu u nas.\n\nTwoja rodzina Knorre",
+        "ru": "Добро пожаловать в отель «Ландглюк». \nЖелаем вам приятного пребывания у нас.\n\nВаша семья Кнорре",
+        "uk": "Ласкаво просимо до помешкання «Landglück». \nБажаємо Вам приємного відпочинку з нами.\n\nВаша сім'я Кнорре",
+        "lt": "Sveiki atvykę į „Landglück“ būstą. \nLinkime malonios viešnagės su mumis.\n\nJūsų Knorre šeima",
+        "_q": "Willkommen in der Unterkunft \"Landglück\" . \nWir wünschen Ihnen einen angenehmen Aufenthalt bei uns.\n\nIhre Familie Knorre\n"
       },
       "widgets": [
         {
@@ -457,16 +457,53 @@
             "link": true
           },
           "daten": {
-            "url": "https://www.borken.de/de/leben-in-borken/Mobilitaet/OePNV-Angebote.php",
             "beschreibung": {
-              "de": "ÖPNV-Angebote im Stadtgebiet Borken",
               "en": "Public transport offers in the Borken city area",
               "pl": "Oferty transportu publicznego w obszarze miasta Borken",
               "ru": "Предложения общественного транспорта в районе города Боркен",
               "uk": "Пропозиції громадського транспорту в районі міста Боркен",
               "lt": "Viešojo transporto pasiūlymai Borkeno miesto rajone",
               "_q": "ÖPNV-Angebote im Stadtgebiet Borken"
-            }
+            },
+            "links": [
+              {
+                "name": {
+                  "de": "ÖPNV-Angebote im Stadtgebiet Borken",
+                  "en": "Public transport offers in the Borken city area",
+                  "pl": "Oferty transportu publicznego w obszarze miasta Borken",
+                  "ru": "Предложения общественного транспорта в районе города Боркен",
+                  "uk": "Пропозиції громадського транспорту в районі міста Боркен",
+                  "lt": "Viešojo transporto pasiūlymai Borkeno miesto rajone",
+                  "_q": "ÖPNV-Angebote im Stadtgebiet Borken"
+                },
+                "url": "https://www.borken.de/de/leben-in-borken/Mobilitaet/OePNV-Angebote.php"
+              },
+              {
+                "url": "https://www.rvm-online.de/",
+                "name": {
+                  "de": "Weitere Busverbindungen",
+                  "en": "Other bus connections",
+                  "pl": "Pozostałe połączenia autobusowe",
+                  "ru": "Другие автобусные маршруты",
+                  "uk": "Інші автобусні сполучення",
+                  "lt": "Kiti susisiekimai autobusais",
+                  "_q": "Weitere Busverbindungen"
+                }
+              },
+              {
+                "name": {
+                  "de": "Deutsche Bahn (Start Borken(Westf)",
+                  "en": "Deutsche Bahn (Start Borken(Westf)",
+                  "pl": "Deutsche Bahn (Start Borken (Westf)",
+                  "ru": "Deutsche Bahn (Старт Боркен (Вестф)",
+                  "uk": "Deutsche Bahn (Початок Borken(Westf)",
+                  "lt": "Deutsche Bahn (pradėti Borken (Westf)",
+                  "_q": "Deutsche Bahn (Start Borken(Westf)"
+                },
+                "url": "https://www.bahn.de/"
+              }
+            ],
+            "haltestelle": "Hoxfeld, Kaninchenberg"
           }
         },
         {
@@ -494,6 +531,26 @@
               "_q": "Gerne würden wir uns über eine gute Bewertung bei Booking von Ihnen freuen.\n\nBei Kritik würden wir es schön finden, wenn Sie uns vorab die Chance gegeben haben , eventuelle Probleme bereits im Vorfeld löse zu dürfen. "
             },
             "umfrage": true
+          }
+        },
+        {
+          "id": "rnp2f6y",
+          "typ": "taxi",
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          },
+          "daten": {
+            "hinweis": {
+              "de": "Taxi Ebbing: 02861 1414\nTaxi Menchen: 02861 8970  ( Auch für AST Taxis)\nTaxi Immel ( Flughafentransfer + Gruppenfahrten) 02861 605 443",
+              "en": "Taxi Ebbing: 02861 1414\nTaxi Menchen: 02861 8970 (also for AST taxis)\nTaxi Immel (airport transfer + group trips) 02861 605 443",
+              "pl": "Odpływ taksówki: 02861 1414\nTaxi Menchen: 02861 8970 (również dla taksówek AST)\nTaxi Immel (transfer z lotniska + wycieczki grupowe) 02861 605 443",
+              "ru": "Такси Отлив: 02861 1414\nТакси Менхен: 02861 8970 (также для такси AST)\nТакси Иммель (трансфер из аэропорта + групповые поездки) 02861 605 443",
+              "uk": "Таксі Еббінг: 02861 1414\nТаксі Менчен: 02861 8970 (також для таксі AST)\nТаксі Іммель (трансфер з аеропорту + групові поїздки) 02861 605 443",
+              "lt": "Taksi Ebingas: 02861 1414\nTaxi Menchen: 02861 8970 (taip pat ir AST taksi)\nTaxi Immel (pervežimas į oro uostą + grupinės kelionės) 02861 605 443",
+              "_q": "Taxi Ebbing: 02861 1414\nTaxi Menchen: 02861 8970  ( Auch für AST Taxis)\nTaxi Immel ( Flughafentransfer + Gruppenfahrten) 02861 605 443"
+            },
+            "telefon": "0000"
           }
         }
       ],
