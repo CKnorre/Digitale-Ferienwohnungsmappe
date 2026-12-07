@@ -496,6 +496,16 @@
             "umfrage": true
           }
         }
+      ],
+      "links": [
+        {
+          "id": "sksujco",
+          "bis": "2026-12-10",
+          "k": {
+            "iv": "crmJi5+mNXPR5nN8",
+            "ct": "6VNras2p52B2uogiuXcyKOncQd+vjJx9V6hprsoKR328SljZYQ/epwbM"
+          }
+        }
       ]
     }
   ]
