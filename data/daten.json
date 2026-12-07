@@ -108,11 +108,34 @@
         {
           "id": "tresor",
           "typ": "tresor",
-          "sichtbar": {
-            "qr": false,
-            "link": true
+          "daten": {
+            "ort": {
+              "de": "Der Schlüsseltresor hängt links neben der Haustür.\nDen Code haben wir Ihnen über die Booking im Chat bereits mitgeteilt. ",
+              "en": "The key safe hangs to the left of the front door.\nWe have already given you the code via the booking chat.",
+              "pl": "Sejf na klucze wisi po lewej stronie drzwi wejściowych.\nKod przekazaliśmy już Państwu na czacie rezerwacyjnym.",
+              "ru": "Сейф для ключей висит слева от входной двери.\nМы уже отправили вам код в чате бронирования.",
+              "uk": "Сейф для ключів висить ліворуч від вхідних дверей.\nМи вже передали вам код через чат бронювання.",
+              "lt": "Raktų seifas kabo kairėje priekinių durų pusėje.\nMes jau suteikėme jums kodą per užsakymo pokalbį.",
+              "_q": "Der Schlüsseltresor hängt links neben der Haustür.\nDen Code haben wir Ihnen über die Booking im Chat bereits mitgeteilt. "
+            },
+            "code": "0000",
+            "anleitung": {
+              "de": "Zahlen durch festes drücken der Tasten einstellen, Rad drehen (im Uhrzeigersinn) , Schlüssel entnehmen. \nDanach einfach das Zahlenfeld wieder hochklappen und einrasten lassen. ",
+              "en": "Set numbers by pressing the buttons firmly, turn the wheel (clockwise), remove the key. \nThen simply fold up the number field again and let it click into place.",
+              "pl": "Ustaw cyfry mocno naciskając przyciski, obróć pokrętło (zgodnie z ruchem wskazówek zegara), wyjmij klucz. \nNastępnie po prostu złóż ponownie pole liczbowe i zatrzaśnij je na swoim miejscu.",
+              "ru": "Установите цифры, плотно нажав кнопки, поверните колесо (по часовой стрелке), выньте ключ. \nЗатем просто снова сложите числовое поле и дайте ему защелкнуться на месте.",
+              "uk": "Встановіть цифри, сильно натиснувши на кнопки, поверніть колесо (за годинниковою стрілкою), вийміть ключ. \nПотім просто знову складіть числове поле та дайте йому стати на місце із клацанням.",
+              "lt": "Tvirtai paspausdami mygtukus nustatykite skaičius, pasukite ratuką (pagal laikrodžio rodyklę), ištraukite raktelį. \nTada tiesiog vėl sulenkite skaičių lauką ir leiskite jam užsifiksuoti.",
+              "_q": "Zahlen durch festes drücken der Tasten einstellen, Rad drehen (im Uhrzeigersinn) , Schlüssel entnehmen. \nDanach einfach das Zahlenfeld wieder hochklappen und einrasten lassen. "
+            },
+            "fotos": [
+              "dateien/mxdcekn8-9.jpg"
+            ]
           },
-          "gesperrt": true
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          }
         },
         {
           "id": "kontakt",
@@ -183,14 +206,17 @@
           "typ": "rauchverbot",
           "daten": {
             "text": {
-              "de": "In der gesamten Wohnung gilt Rauchverbot. Draußen auf der Terrasse steht ein Aschenbecher bereit.",
-              "en": "Smoking is not allowed anywhere in the flat. There is an ashtray outside on the terrace.",
-              "pl": "W całym apartamencie obowiązuje zakaz palenia. Na tarasie dostępna jest popielniczka.",
-              "ru": "Курение запрещено во всей квартире. На террасе имеется пепельница.",
-              "uk": "Палити в усій квартирі заборонено. Зовні на терасі є попільничка.",
-              "lt": "Rūkyti visame bute draudžiama. Lauke terasoje yra peleninė.",
-              "_q": "In der gesamten Wohnung gilt Rauchverbot. Draußen auf der Terrasse steht ein Aschenbecher bereit."
-            }
+              "de": "In der gesamten Wohnung gilt Rauchverbot. Draußen oder auf der Terrasse können Sie gerne rauchen.\nWir würden uns freuen, wenn Sie die Zigarettenkippen im Müll entsorgen würden.",
+              "en": "Smoking is prohibited in the entire apartment. You are welcome to smoke outside or on the terrace.\nWe would appreciate it if you would dispose of the cigarette butts in the trash.",
+              "pl": "W całym apartamencie obowiązuje zakaz palenia. Zapraszamy do palenia na zewnątrz lub na tarasie.\nBędziemy wdzięczni za wyrzucenie niedopałków papierosów do kosza.",
+              "ru": "Курение запрещено во всей квартире. Вы можете курить на улице или на террасе.\nМы будем признательны, если вы выбросите окурки в мусор.",
+              "uk": "Палити в усій квартирі заборонено. Ви можете палити надворі або на терасі.\nМи будемо вдячні, якщо ви викинете недопалки у смітник.",
+              "lt": "Rūkyti visame bute draudžiama. Kviečiame parūkyti lauke arba terasoje.\nBūtume dėkingi, jei cigarečių nuorūkas išmestumėte į šiukšlių dėžę.",
+              "_q": "In der gesamten Wohnung gilt Rauchverbot. Draußen oder auf der Terrasse können Sie gerne rauchen.\nWir würden uns freuen, wenn Sie die Zigarettenkippen im Müll entsorgen würden."
+            },
+            "fotos": [
+              "dateien/mxdd0qxp-rauchverbot.jpg"
+            ]
           },
           "sichtbar": {
             "qr": true,
@@ -420,11 +446,7 @@
             "link": false
           }
         }
-      ],
-      "geheim": {
-        "iv": "AvVi4qy2b10l/6mr",
-        "ct": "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"
-      }
+      ]
     }
   ]
 }
