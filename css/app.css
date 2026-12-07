@@ -325,3 +325,4 @@ p.hint{margin:0 0 12px}
 .galerie{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
 .galerie.eins{grid-template-columns:1fr}
 .galerie img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.btns.col{flex-direction:column}.btns.col .btn{justify-content:flex-start}

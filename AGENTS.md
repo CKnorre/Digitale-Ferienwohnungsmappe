@@ -55,6 +55,7 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - Sprachen de, en, pl, ru, uk, lt mit Flaggen; Inhalte werden automatisch aus dem Deutschen übersetzt.
 - Bild-Upload repariert (Vorschau, HEIC-Meldung). Symbol je Widget änderbar, ~220 Icons in 8 Gruppen.
 - Jedes Widget (auch Schlüsseltresor) kann mehrere Fotos haben.
+- Bus & Bahn (`oepnv`): beliebig viele Fahrplan-Links `daten.links [{name, url}]`; altes Feld `daten.url` wird beim Öffnen im Dialog in `links` übernommen und in der Gästeansicht weiter angezeigt.
 
 ## Offene Punkte / Ideen
 - Peter muss einmal „Veröffentlichen“ klicken, damit bestehende Inhalte in pl/ru/uk/lt übersetzt werden.

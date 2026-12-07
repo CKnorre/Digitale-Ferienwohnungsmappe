@@ -42,7 +42,7 @@ window.TYPEN = [
   { typ: 'website', icon: 'globe', felder: [F('url', 'url', { pflicht: 1 }), F('beschreibung', 'tarea')] },
   { typ: 'pdf', icon: 'file-text', felder: [F('icon', 'icon'), F('farbe', 'hex'), F('datei', 'file', { accept: 'application/pdf', pflicht: 1 }), F('beschreibung', 'tarea')], vorlage: { icon: 'file-text', farbe: '#2f6fc4' } },
   { typ: 'geraete', icon: 'plug', felder: [F('icon', 'icon'), F('anleitung', 'tarea', { max: 2000 }), F('geraet', 'hint'), F('bild', 'file', { accept: 'image/*' }), F('datei', 'file', { accept: 'application/pdf' }), F('geraetQr', 'hint')], vorlage: { icon: 'plug' } },
-  { typ: 'oepnv', icon: 'bus', felder: [F('haltestelle', 'text'), F('entfernung', 'ttext'), F('beschreibung', 'tarea'), F('url', 'url')] },
+  { typ: 'oepnv', icon: 'bus', felder: [F('haltestelle', 'text'), F('entfernung', 'ttext'), F('beschreibung', 'tarea'), F('links', 'list', { felder: [F('name', 'ttext'), F('url', 'url')] })] },
   { typ: 'essen', icon: 'utensils', felder: [F('zeiten', 'list', { felder: [F('mahlzeit', 'ttext'), F('zeit', 'text')] }), F('hinweis', 'tarea')] },
   { typ: 'kontakt', icon: 'phone', felder: [F('name', 'text'), F('telefon', 'tel'), F('email', 'email'), F('messenger', 'hint'), F('whatsapp', 'tel'), F('facebook', 'url'), F('signal', 'tel'), F('telegram', 'text'), F('erreichbarVon', 'time'), F('erreichbarBis', 'time'), F('hinweis', 'tarea')] },
   { typ: 'hausregeln', icon: 'scroll-text', felder: [F('regeln', 'rules')] },
@@ -140,6 +140,9 @@ function generisch(def, d) {
 
 /* ---------- Besondere Widgets ---------- */
 const SPEZIAL = {
+  oepnv: d => { const l = [...(d.url ? [{ url: d.url }] : []), ...(d.links || [])].filter(x => x?.url);
+    return `${d.haltestelle ? `<div class="kv big"><span>${t('feld.haltestelle')}</span><b>${esc(d.haltestelle)}</b></div>` : ''}${tx(d.entfernung) ? `<div class="kv"><span>${t('feld.entfernung')}</span><b>${esc(tx(d.entfernung))}</b></div>` : ''}${txt(d.beschreibung)}
+    ${l.length ? `<div class="btns col">${l.map(x => btn(x.url, 'external-link', tx(x.name) || t('gast.fahrplan'))).join('')}</div>` : ''}`; },
   wlan: d => `<div class="wifi"><div class="kv big"><span>${t('gast.netz')}</span><b>${esc(d.netz)}</b></div>
     <div class="kv big"><span>${t('gast.passwort')}</span><b class="mono">${esc(d.passwort)}</b></div>
     ${d.passwort ? `<button class="btn" data-copy="${esc(d.passwort)}">${icon('copy')}<span>${t('ui.kopieren')}</span></button>` : ''}

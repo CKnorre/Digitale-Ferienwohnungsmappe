@@ -506,7 +506,9 @@ function binden() {
       case 'w-neu': return $('#picker').showModal();
       case 'dlg-zu': return b.closest('dialog').close();
       case 'w-add': $('#picker').close(); A.edit = { i: -1, w: neuWidget(b.dataset.typ) }; return zeigeDialog();
-      case 'w-edit': A.edit = { i: +b.dataset.i, w: clone(u.widgets[+b.dataset.i]) }; return zeigeDialog();
+      case 'w-edit': { A.edit = { i: +b.dataset.i, w: clone(u.widgets[+b.dataset.i]) };
+        const d = A.edit.w.daten; if (A.edit.w.typ === 'oepnv' && d?.url) { (d.links ||= []).unshift({ name: '', url: d.url }); delete d.url; } /* altes Einzel-Link-Feld übernehmen */
+        return zeigeDialog(); }
       case 'w-speichern': {
         const fehlt = TYP[w.typ].felder.filter(f => f.pflicht && !tx(w.daten?.[f.n])).map(f => t('feld.' + f.n));
         if (['pdf', 'geraete', 'eigenes'].includes(w.typ) && !tx(w.titel)) fehlt.unshift(t('feld.titel'));

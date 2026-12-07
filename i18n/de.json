@@ -390,5 +390,7 @@
   "admin.bildFormat": "Dieses Bildformat kann der Browser nicht lesen (z. B. HEIC vom iPhone). Bitte als JPG oder PNG speichern und erneut hochladen.",
   "admin.fotos": "Fotos",
   "admin.fotosHinzu": "Fotos hinzufügen",
-  "admin.fotosText": "Du kannst mehrere Fotos auf einmal auswählen. Gäste sehen sie unter dem Text und können sie antippen."
+  "admin.fotosText": "Du kannst mehrere Fotos auf einmal auswählen. Gäste sehen sie unter dem Text und können sie antippen.",
+  "feld.links": "Fahrplan-Links",
+  "gast.fahrplan": "Fahrplan"
 }

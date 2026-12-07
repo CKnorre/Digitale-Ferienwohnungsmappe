@@ -202,5 +202,7 @@
   "admin.bildFormat": "Naršyklė negali perskaityti šio vaizdo formato (pvz., HEIC iš iPhone). Išsaugokite kaip JPG arba PNG ir įkelkite dar kartą.",
   "admin.fotos": "Nuotraukos",
   "admin.fotosHinzu": "Pridėti nuotraukų",
-  "admin.fotosText": "Galite pasirinkti kelias nuotraukas iš karto. Svečiai jas mato po tekstu."
+  "admin.fotosText": "Galite pasirinkti kelias nuotraukas iš karto. Svečiai jas mato po tekstu.",
+  "feld.links": "Tvarkaraščių nuorodos",
+  "gast.fahrplan": "Tvarkaraštis"
 }
