@@ -228,14 +228,17 @@
           "typ": "parken",
           "daten": {
             "beschreibung": {
-              "de": "Sie können direkt vor dem Haus auf der Einfahrt parken.",
-              "en": "You can park directly in front of the house on the driveway.",
-              "pl": "Można zaparkować bezpośrednio przed domem na podjeździe.",
-              "ru": "Припарковаться можно прямо перед домом на подъездной дороге.",
-              "uk": "Паркуватися можна прямо перед будинком на під'їзді.",
-              "lt": "Automobilį galite pastatyti tiesiai priešais namą ant važiuojamosios dalies.",
-              "_q": "Sie können direkt vor dem Haus auf der Einfahrt parken."
-            }
+              "de": "Sie können direkt vor dem Haus auf der Einfahrt parken. Bei Bedarf können Sie auch vor dem rechten Garagentor zusätzlich parken. ",
+              "en": "You can park directly in front of the house on the driveway. If necessary, you can also park in front of the right garage door.",
+              "pl": "Można zaparkować bezpośrednio przed domem na podjeździe. W razie potrzeby możesz zaparkować także przed prawą bramą garażową.",
+              "ru": "Припарковаться можно прямо перед домом на подъездной дороге. При необходимости вы также можете припарковаться перед правой дверью гаража.",
+              "uk": "Паркуватися можна прямо перед будинком на під'їзді. Якщо необхідно, ви також можете припаркуватися перед правими дверима гаража.",
+              "lt": "Automobilį galite pastatyti tiesiai priešais namą ant važiuojamosios dalies. Jei reikia, taip pat galite pastatyti automobilį priešais dešiniuosius garažo vartus.",
+              "_q": "Sie können direkt vor dem Haus auf der Einfahrt parken. Bei Bedarf können Sie auch vor dem rechten Garagentor zusätzlich parken. "
+            },
+            "fotos": [
+              "dateien/mxde1pkm-whatsapp-image-2026-12-04-at-13-15-21.jpg"
+            ]
           },
           "sichtbar": {
             "qr": true,
@@ -444,6 +447,26 @@
           "sichtbar": {
             "qr": false,
             "link": false
+          }
+        },
+        {
+          "id": "djp1vl9",
+          "typ": "oepnv",
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          },
+          "daten": {
+            "url": "https://www.borken.de/de/leben-in-borken/Mobilitaet/OePNV-Angebote.php",
+            "beschreibung": {
+              "de": "ÖPNV-Angebote im Stadtgebiet Borken",
+              "en": "Public transport offers in the Borken city area",
+              "pl": "Oferty transportu publicznego w obszarze miasta Borken",
+              "ru": "Предложения общественного транспорта в районе города Боркен",
+              "uk": "Пропозиції громадського транспорту в районі міста Боркен",
+              "lt": "Viešojo transporto pasiūlymai Borkeno miesto rajone",
+              "_q": "ÖPNV-Angebote im Stadtgebiet Borken"
+            }
           }
         }
       ]
