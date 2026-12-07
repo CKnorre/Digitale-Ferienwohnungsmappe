@@ -17,7 +17,8 @@
       "owner": "CKnorre",
       "repo": "Digitale-Ferienwohnungsmappe",
       "branch": "main"
-    }
+    },
+    "statistikUrl": "gaestemappe-statistik.knorre34.workers.dev"
   },
   "unterkuenfte": [
     {
