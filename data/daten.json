@@ -168,13 +168,13 @@
           "daten": {
             "regeln": [
               {
-                "de": "Nachtruhe von 22 bis 7 Uhr.",
-                "en": "Quiet hours from 10 pm to 7 am.",
-                "pl": "Cisza nocna od 22:00. do 7 rano",
-                "ru": "Ночная тишина с 22:00. до 7 утра",
-                "uk": "Нічна тиша з 22:00. до 7 години ранку",
-                "lt": "Nakties tyla nuo 22 val. iki 7 val.",
-                "_q": "Nachtruhe von 22 bis 7 Uhr."
+                "de": "Nachtruhe von 22 bis 7 Uhr. Über Ihnen wohnt auch eine Familie mit Schulpflichten Kinder.",
+                "en": "Night quiet from 10 p.m. to 7 a.m. A family with school-age children also lives above you.",
+                "pl": "Cisza nocna od 22:00. do 7 rano. Nad Tobą mieszka także rodzina z dziećmi w wieku szkolnym.",
+                "ru": "Ночная тишина с 22:00. до 7 утра. Над вами также живет семья с детьми школьного возраста.",
+                "uk": "Нічна тиша з 22:00. до 7 ранку також над вами проживає сім'я з дітьми шкільного віку.",
+                "lt": "Nakties tyla nuo 22 val. iki 7 val. Virš jūsų taip pat gyvena šeima su mokyklinio amžiaus vaikais.",
+                "_q": "Nachtruhe von 22 bis 7 Uhr. Über Ihnen wohnt auch eine Familie mit Schulpflichten Kinder."
               },
               {
                 "de": "Haustiere bitte nur nach Absprache.",
@@ -186,13 +186,13 @@
                 "_q": "Haustiere bitte nur nach Absprache."
               },
               {
-                "de": "Bitte keine Schuhe in den Schlafzimmern.",
-                "en": "Please no shoes in the bedrooms.",
-                "pl": "Proszę nie nosić butów w sypialniach.",
-                "ru": "Пожалуйста, не носите обувь в спальнях.",
-                "uk": "Без взуття в спальнях, будь ласка.",
-                "lt": "Prašau, nedėkite batų miegamuosiuose.",
-                "_q": "Bitte keine Schuhe in den Schlafzimmern."
+                "de": "Bitte Schuhe ausziehen. Der Flur bietet ausreichend Platz.",
+                "en": "Please take off your shoes. The hallway offers enough space.",
+                "pl": "Proszę zdjąć buty. Korytarz oferuje wystarczająco dużo miejsca.",
+                "ru": "Пожалуйста, разуйтесь. В коридоре достаточно места.",
+                "uk": "Будь ласка, зніміть взуття. У коридорі достатньо місця.",
+                "lt": "Prašau nusiauti batus. Prieškambaryje yra pakankamai vietos.",
+                "_q": "Bitte Schuhe ausziehen. Der Flur bietet ausreichend Platz."
               }
             ]
           },
@@ -281,15 +281,15 @@
                   "_q": "Biomüll"
                 },
                 "inhalt": {
-                  "de": "Obst- und Gemüsereste, Kaffeesatz, Teebeutel",
-                  "en": "Fruit and vegetable scraps, coffee grounds, tea bags",
-                  "pl": "Resztki owoców i warzyw, fusy po kawie, torebki herbaty",
-                  "ru": "Остатки фруктов и овощей, кофейная гуща, чайные пакетики.",
-                  "uk": "Залишки фруктів і овочів, кавова гуща, чайні пакетики",
-                  "lt": "Likę vaisiai ir daržovės, kavos tirščiai, arbatos maišeliai",
-                  "_q": "Obst- und Gemüsereste, Kaffeesatz, Teebeutel"
+                  "de": "Bitte über den Restmüll mit entsorgen.\nObst- und Gemüsereste, Kaffeesatz, Teebeutel",
+                  "en": "Please dispose of with residual waste.\nLeftover fruit and vegetables, coffee grounds, tea bags",
+                  "pl": "Proszę utylizować razem z odpadami resztkowymi.\nResztki owoców i warzyw, fusy po kawie, torebki herbaty",
+                  "ru": "Пожалуйста, утилизируйте вместе с остаточными отходами.\nОстатки фруктов и овощей, кофейная гуща, чайные пакетики.",
+                  "uk": "Будь ласка, утилізуйте разом із залишками відходів.\nЗалишки фруктів і овочів, кавова гуща, чайні пакетики",
+                  "lt": "Išmeskite kartu su likusiomis atliekomis.\nLikę vaisiai ir daržovės, kavos tirščiai, arbatos maišeliai",
+                  "_q": "Bitte über den Restmüll mit entsorgen.\nObst- und Gemüsereste, Kaffeesatz, Teebeutel"
                 },
-                "methode": "tonne"
+                "methode": "keine"
               },
               {
                 "farbe": "#f2d22e",
@@ -303,13 +303,13 @@
                   "_q": "Verpackungen"
                 },
                 "inhalt": {
-                  "de": "Plastik, Dosen, Getränkekartons, Alufolie",
-                  "en": "Plastic, cans, drink cartons, foil",
-                  "pl": "Tworzywa sztuczne, puszki, kartony po napojach, folia aluminiowa",
-                  "ru": "Пластик, банки, картонные коробки для напитков, алюминиевая фольга.",
-                  "uk": "Пластик, банки, коробки від напоїв, алюмінієва фольга",
-                  "lt": "Plastikas, skardinės, gėrimų dėžutės, aliuminio folija",
-                  "_q": "Plastik, Dosen, Getränkekartons, Alufolie"
+                  "de": "Plastik, Dosen, Getränkekartons, Alufolie. Alles mit dem \"grünen Punkt\"\nVerpackungen aus Verbundstoffen — also etwa Getränkekartons, die im Inneren eine Kunststoffschicht haben — sind ebenfalls ein Fall für die Gelbe Tonne und den Gelben Sack",
+                  "en": "Plastic, cans, drink cartons, aluminum foil. Everything with the “green dot”\nPackaging made of composite materials - such as beverage cartons that have a plastic layer on the inside - are also a case for the yellow bin and the yellow bag",
+                  "pl": "Tworzywa sztuczne, puszki, kartony po napojach, folia aluminiowa. Wszystko z „zieloną kropką”\nOpakowania wykonane z materiałów kompozytowych – jak np. kartony po napojach posiadające od wewnątrz warstwę plastiku – to także etui na żółty kosz i żółtą torbę",
+                  "ru": "Пластик, банки, картонные коробки для напитков, алюминиевая фольга. Все с «зеленой точкой»\nУпаковка из композитных материалов, такая как картонные коробки для напитков с пластиковым слоем внутри, также может использоваться в качестве желтого контейнера и желтого пакета.",
+                  "uk": "Пластик, банки, коробки від напоїв, алюмінієва фольга. Все із «зеленою крапкою»\nУпаковка з композитних матеріалів, як-от картонні коробки для напоїв із пластиковим шаром усередині, також є футляром для жовтого контейнера та жовтого пакета.",
+                  "lt": "Plastikas, skardinės, gėrimų dėžutės, aliuminio folija. Viskas su „žaliu tašku“\nIš kompozicinių medžiagų pagamintos pakuotės, pvz., gėrimų dėžutės, kurių viduje yra plastikinis sluoksnis, taip pat yra geltonos dėžės ir geltono maišelio dėklas.",
+                  "_q": "Plastik, Dosen, Getränkekartons, Alufolie. Alles mit dem \"grünen Punkt\"\nVerpackungen aus Verbundstoffen — also etwa Getränkekartons, die im Inneren eine Kunststoffschicht haben — sind ebenfalls ein Fall für die Gelbe Tonne und den Gelben Sack"
                 },
                 "methode": "tonne"
               },
@@ -348,13 +348,13 @@
                 "farbe": "#3bab4a",
                 "methode": "container",
                 "inhalt": {
-                  "de": "Flaschen und Gläser, nach Farben getrennt",
-                  "en": "Bottles and jars, sorted by colour",
-                  "pl": "Butelki i szklanki, oddzielone kolorem",
-                  "ru": "Бутылки и стаканы, разделенные по цвету",
-                  "uk": "Пляшки та склянки, розділені за кольором",
-                  "lt": "Buteliai ir stiklinės, atskirti spalva",
-                  "_q": "Flaschen und Gläser, nach Farben getrennt"
+                  "de": "Flaschen und Gläser bitte wenn möglich an einem Glascontainer Ihrer Wahl entsorgen.\n\nWenn es Ihnen nicht möglich ist, stellen Sie die Flaschen gerne in der Wohnung neben die Müllbehälter. Wir entsorgen ihr Glas gerne für Sie.",
+                  "en": "If possible, please dispose of bottles and glasses in a glass container of your choice.\n\nIf this is not possible for you, feel free to place the bottles next to the garbage containers in your apartment. We will be happy to dispose of your glass for you.",
+                  "pl": "Jeśli to możliwe, prosimy o wyrzucanie butelek i szklanek do wybranego przez Państwa szklanego pojemnika.\n\nJeśli nie masz takiej możliwości, możesz postawić butelki obok pojemników na śmieci w swoim mieszkaniu. Chętnie pozbędziemy się za Ciebie Twojego szkła.",
+                  "ru": "Если возможно, выбрасывайте бутылки и стаканы в стеклянный контейнер по вашему выбору.\n\nЕсли для вас это невозможно, смело ставьте бутылки рядом с мусорными контейнерами в вашей квартире. Мы будем рады утилизировать Ваше стекло.",
+                  "uk": "Якщо можливо, будь ласка, викидайте пляшки та склянки у скляну ємність на ваш вибір.\n\nЯкщо у вас це неможливо, сміливо ставте пляшки поряд зі сміттєвими контейнерами у своїй квартирі. Ми з радістю утилізуємо ваше скло за вас.",
+                  "lt": "Jei įmanoma, išmeskite butelius ir stiklines į pasirinktą stiklinį indą.\n\nJeigu jums tai nėra įmanoma, butelius drąsiai pastatykite prie savo bute esančių šiukšlių konteinerių. Mes mielai išmessime jūsų stiklinę.",
+                  "_q": "Flaschen und Gläser bitte wenn möglich an einem Glascontainer Ihrer Wahl entsorgen.\n\nWenn es Ihnen nicht möglich ist, stellen Sie die Flaschen gerne in der Wohnung neben die Müllbehälter. Wir entsorgen ihr Glas gerne für Sie."
                 }
               }
             ],
