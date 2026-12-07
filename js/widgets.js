@@ -188,8 +188,10 @@ window.widgetTitel = w => tx(w.titel) || t('typ.' + w.typ);
 window.widgetIcon = w => w.daten?.icon || TYP[w.typ]?.icon || 'info';
 window.widgetInhalt = (w, u) => {
   const def = TYP[w.typ]; if (!def) return '';
-  const h = (SPEZIAL[w.typ] || (d => generisch(def, d)))(w.daten || {}, u);
-  return h.replace(/<div class="(btns|items)"><\/div>/g, '').trim() || `<p class="muted">${t('gast.keineInhalte')}</p>`;
+  const h = (SPEZIAL[w.typ] || (d => generisch(def, d)))(w.daten || {}, u).replace(/<div class="(btns|items)"><\/div>/g, '').trim();
+  const fo = (w.daten?.fotos || []).filter(Boolean);
+  const gal = fo.length ? `<div class="galerie${fo.length === 1 ? ' eins' : ''}">${fo.map(f => `<a href="${esc(bildUrl(f))}" target="_blank" rel="noopener"><img src="${esc(bildUrl(f))}" alt="" loading="lazy"></a>`).join('')}</div>` : '';
+  return (h + gal) || `<p class="muted">${t('gast.keineInhalte')}</p>`;
 };
 
 /* ---------- Wetter (Open-Meteo, ohne Schlüssel) ---------- */

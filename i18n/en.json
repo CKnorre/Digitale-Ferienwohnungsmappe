@@ -387,5 +387,8 @@
   "icons.reise": "Travel & transport",
   "admin.iconStandard": "Default",
   "admin.iconAendern": "Change icon",
-  "admin.bildFormat": "The browser cannot read this image format (e.g. HEIC from an iPhone). Please save it as JPG or PNG and upload it again."
+  "admin.bildFormat": "The browser cannot read this image format (e.g. HEIC from an iPhone). Please save it as JPG or PNG and upload it again.",
+  "admin.fotos": "Photos",
+  "admin.fotosHinzu": "Add photos",
+  "admin.fotosText": "You can select several photos at once. Guests see them below the text and can tap to enlarge."
 }

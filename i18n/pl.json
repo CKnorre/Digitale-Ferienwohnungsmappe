@@ -199,5 +199,8 @@
   "icons.reise": "Dojazd i transport",
   "admin.iconStandard": "Domyślny",
   "admin.iconAendern": "Zmień ikonę",
-  "admin.bildFormat": "Przeglądarka nie może odczytać tego formatu obrazu (np. HEIC z iPhone’a). Zapisz go jako JPG lub PNG i prześlij ponownie."
+  "admin.bildFormat": "Przeglądarka nie może odczytać tego formatu obrazu (np. HEIC z iPhone’a). Zapisz go jako JPG lub PNG i prześlij ponownie.",
+  "admin.fotos": "Zdjęcia",
+  "admin.fotosHinzu": "Dodaj zdjęcia",
+  "admin.fotosText": "Możesz wybrać kilka zdjęć naraz. Goście widzą je pod tekstem."
 }

@@ -39,7 +39,8 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - **Widgets:** Feldtypen text, ttext, tarea, rich (übersetzbar: ttext/tarea/rich), url, tel, email, time, hex, icon, select, check, file, geo, group, list, rules, hint. Symbol pro Widget: `w.daten.icon` (leer = Standard des Typs).
 - **Sichtbarkeit:** `w.sichtbar {qr, link}`. Nur-Link-Widgets werden beim Veröffentlichen AES-GCM-verschlüsselt (`u.geheim`), im JSON stehen Platzhalter `{id, typ, sichtbar, gesperrt:true}`. Hauptschlüssel nur in Peters Browser (`localStorage gm-tokens`). Gast-Links `u.links [{id, bis, k}]`, 1–30 Tage, neuer Link ersetzt alten, abgelaufene fliegen beim Veröffentlichen raus. Ablauf wird nur clientseitig geprüft.
 - **Veröffentlichen:** Entwurf in `localStorage gm-entwurf`; `ghSchreiben` schreibt per GitHub Contents API (PUT mit sha) mit Peters Fine-grained-Token (`localStorage gm-gh-token`). **Niemals einen Token erfragen, speichern oder committen.**
-- **Uploads:** Bilder werden auf max. 1400 px als JPG verkleinert, HEIC wird mit Meldung abgelehnt; Sofortvorschau über `S.vorschau`/`bildUrl`.
+- **Fotos je Widget:** `w.daten.fotos = [pfad, ...]`, Upload mehrerer Bilder im Widget-Dialog, Galerie unter dem Widget-Inhalt (`widgetInhalt`). Bei Nur-Link-Widgets werden die Pfade mitverschlüsselt, die Bilddateien selbst liegen aber öffentlich (zufälliger Name).
+- **Uploads:** Bilder werden auf max. 1600 px (längste Seite) als JPG 80 % verkleinert (~200–400 KB; GitHub Pages: Repo max. 1 GB), HEIC wird mit Meldung abgelehnt; Sofortvorschau über `S.vorschau`/`bildUrl`.
 - Externe Dienste: Open-Meteo (Wetter), Nominatim (Geokodierung), Overpass (Notfall-Suche).
 - Code-Stil: kompaktes Vanilla-JS, deutsche Bezeichner, keine Frameworks.
 
@@ -53,12 +54,14 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - Alle 28 Widget-Typen, Gästeansicht, Verwaltung, QR-Codes (PNG/SVG), sichere Links mit Ablauf, Verschlüsselung: fertig und live.
 - Sprachen de, en, pl, ru, uk, lt mit Flaggen; Inhalte werden automatisch aus dem Deutschen übersetzt.
 - Bild-Upload repariert (Vorschau, HEIC-Meldung). Symbol je Widget änderbar, ~220 Icons in 8 Gruppen.
+- Jedes Widget (auch Schlüsseltresor) kann mehrere Fotos haben.
 
 ## Offene Punkte / Ideen
 - Peter muss einmal „Veröffentlichen“ klicken, damit bestehende Inhalte in pl/ru/uk/lt übersetzt werden.
 - In der letzten Veröffentlichung fehlen deutscher Beschreibungs- und Begrüßungstext der Unterkunft (Peter gefragt).
 - Optional: echter serverseitiger Link-Ablauf mit Cloudflare Worker + KV (kostenlos) – Peter entscheidet.
 - Optional: Icon-Suche im Symbol-Auswahlfeld.
+- Optional: Fotos per Ziehen sortieren; Vollbild-Ansicht (Lightbox) statt Öffnen im neuen Tab.
 
 ## Peters Wünsche (dauerhaft)
 - Pflege nur auf Deutsch, alle anderen Sprachen immer automatisch übersetzen.

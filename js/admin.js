@@ -256,6 +256,7 @@ function dialogInhalt() {
     <div class="sheet-body">${sprachTabs()}<div class="grid">
       ${feld({ n: 'titel', t: 'ttext', pflicht: titelPflicht }, '', w.titel, titelPflicht ? t('ph.titel_' + w.typ) : t('typ.' + w.typ), w.typ === 'geraete' ? t('feld.geraetName') : titelPflicht ? t('feld.titel') : t('admin.eigenerTitel'))}
       ${def.felder.map(f => feld(f, 'daten', w.daten?.[f.n], f.n === 'adresse' ? u.adresse : '')).join('')}
+      <div class="fld full"><span class="lbl">${t('admin.fotos')}</span><div class="fotos-adm">${(w.daten?.fotos || []).map((f, i) => `<figure><img src="${esc(bildUrl(f))}" alt=""><button type="button" class="icon-btn sm" data-a="foto-weg" data-n="${i}" aria-label="${t('admin.loeschen')}" title="${t('admin.loeschen')}">${icon('x')}</button></figure>`).join('')}<label class="foto-neu">${icon('image-up')}<span>${t('admin.fotosHinzu')}</span><input type="file" accept="image/*" multiple data-a="fotos" hidden></label></div><small class="muted">${t('admin.fotosText')}</small></div>
       ${def.felder.some(f => f.t === 'icon') ? '' : `<details class="full ico-wahl"${A.icoOffen ? ' open' : ''}><summary>${icon(widgetIcon(w))}<span>${t('admin.iconAendern')}</span></summary>${feld({ n: 'icon', t: 'icon', std: def.icon }, 'daten', w.daten?.icon)}</details>`}
       <fieldset class="full vis-box"><legend>${t('admin.sichtbarkeit')}</legend>
         <label class="chk"><input type="checkbox" data-a="vis" value="qr"${s.qr ? ' checked' : ''}><span><b>${t('admin.visQr')}</b><small>${t('admin.visQrText')}</small></span></label>
@@ -381,7 +382,7 @@ async function hochladen(file) {
 }
 function verkleinern(file) {
   return new Promise((res, rej) => { const img = new Image(); img.onload = () => {
-    const sc = Math.min(1, 1400 / img.width), c = document.createElement('canvas');
+    const sc = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
     c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src);
     c.toBlob(b => res(new File([b], file.name, { type: 'image/jpeg' })), 'image/jpeg', 0.8);
@@ -449,6 +450,14 @@ function binden() {
       u.id = neu; geaendert(); location.replace('#bearbeiten-' + neu);
     }
     if (a === 'token-u') { const v = el.value.trim().toLowerCase(); setzeToken(u.id, v || null); if (v && u.geheim && await oeffneGeheim(u, v)) { geaendert(); toast(t('admin.entsperrt')); render(); } }
+    if (a === 'fotos' && el.files.length && A.edit) {
+      const w = A.edit.w, fs = [...el.files]; el.value = '';
+      for (const f of fs) {
+        try { const pfad = await hochladen(f); ((w.daten ||= {}).fotos ||= []).push(pfad); if (A.edit?.w === w) zeigeDialog(true); }
+        catch (err) { console.error(err); toast(t('admin.uploadFehler', { fehler: err.message || '' })); }
+      }
+      return;
+    }
     if (a === 'upload' && el.files[0]) {
       const o = ziel(el);
       try { const pfad = await hochladen(el.files[0]); setP(o, el.dataset.k, pfad); if (o === u) { geaendert(); render(); } else zeigeDialog(true); }
@@ -487,6 +496,7 @@ function binden() {
       case 'link-neu': return linkErzeugen();
       case 'token-neu': return scharf(b, () => { setzeToken(u.id, neuesToken()); delete u.links; geaendert(); render(); toast(t('admin.neuerSchluesselOk')); });
       case 'gesperrt': return toast(t('admin.gesperrtText'));
+      case 'foto-weg': A.edit?.w.daten?.fotos?.splice(+b.dataset.n, 1); return zeigeDialog(true);
       case 'neu': {
         let id = slug(t('admin.neuName')), n = 2; while (S.daten.unterkuenfte.some(x => x.id === id)) id = slug(t('admin.neuName')) + '-' + n++;
         S.daten.unterkuenfte.push({ id, name: t('admin.neuName'), adresse: '', bild: '', lat: '', lon: '', widgets: ['wlan', 'checkin', 'anreise', 'wetter', 'kontakt', 'hausregeln', 'notfall'].map(neuWidget) });
