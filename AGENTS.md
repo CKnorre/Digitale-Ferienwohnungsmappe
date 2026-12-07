@@ -25,6 +25,7 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 | `css/app.css` | eigenes Design (Grün #1f3d2c, Ziegelrot #b0472f, Weizen #e6b84a), Systemschriften (DSGVO) |
 | `i18n/<code>.json` | UI-Texte je Sprache: de, en, pl, ru, uk, lt; Metadaten `_name`, `_locale`, `_flagge {vb, svg}` |
 | `data/daten.json` | **Alle Inhalte.** Wird von Peter über die Verwaltung geschrieben |
+| `statistik/worker.js`, `statistik/ANLEITUNG.md` | optionaler Cloudflare Worker (KV-Binding `ZAEHLER`) für die Aufrufstatistik + Einrichtungsanleitung und Datenschutz-Textbaustein für Peter |
 | `dateien/` | hochgeladene Bilder/PDFs (per GitHub-API) |
 
 ## Routen (Hash)
@@ -41,6 +42,7 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - **Veröffentlichen:** Entwurf in `localStorage gm-entwurf`; `ghSchreiben` schreibt per GitHub Contents API (PUT mit sha) mit Peters Fine-grained-Token (`localStorage gm-gh-token`). **Niemals einen Token erfragen, speichern oder committen.**
 - **Fotos je Widget:** `w.daten.fotos = [pfad, ...]`, Upload mehrerer Bilder im Widget-Dialog, Galerie unter dem Widget-Inhalt (`widgetInhalt`). Bei Nur-Link-Widgets werden die Pfade mitverschlüsselt, die Bilddateien selbst liegen aber öffentlich (zufälliger Name).
 - **Uploads:** Bilder werden auf max. 1600 px (längste Seite) als JPG 80 % verkleinert (~200–400 KB; GitHub Pages: Repo max. 1 GB), HEIC wird mit Meldung abgelehnt; Sofortvorschau über `S.vorschau`/`bildUrl`.
+- **Statistik:** `einstellungen.statistikUrl` (Worker-Adresse). Gästeansicht zählt einmal je Besuch (sessionStorage) als `qr` (URL hat `?src=qr`, nur in QR-Codes aus der Verwaltung), `link` (sicherer Link) oder `direkt`, dazu jede Widget-Öffnung (`zaehle` in app.js). Nicht gezählt: Entwurfsvorschau und Browser mit GitHub-Token. Anzeige: Unterkunftskarte in der Übersicht (`ladeStatistik`, letzte 30 Tage). Worker erlaubt nur Origin `https://cknorre.github.io`.
 - Externe Dienste: Open-Meteo (Wetter), Nominatim (Geokodierung), Overpass (Notfall-Suche).
 - Code-Stil: kompaktes Vanilla-JS, deutsche Bezeichner, keine Frameworks.
 
@@ -55,12 +57,14 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - Sprachen de, en, pl, ru, uk, lt mit Flaggen; Inhalte werden automatisch aus dem Deutschen übersetzt.
 - Bild-Upload repariert (Vorschau, HEIC-Meldung). Symbol je Widget änderbar, ~220 Icons in 8 Gruppen.
 - Jedes Widget (auch Schlüsseltresor) kann mehrere Fotos haben.
+- Aufrufstatistik gebaut; Peter muss den Cloudflare Worker noch selbst anlegen (statistik/ANLEITUNG.md) und die Adresse in den Einstellungen eintragen.
 - Bus & Bahn (`oepnv`): beliebig viele Fahrplan-Links `daten.links [{name, url}]`; altes Feld `daten.url` wird beim Öffnen im Dialog in `links` übernommen und in der Gästeansicht weiter angezeigt.
 
 ## Offene Punkte / Ideen
 - Peter muss einmal „Veröffentlichen“ klicken, damit bestehende Inhalte in pl/ru/uk/lt übersetzt werden.
 - In der letzten Veröffentlichung fehlen deutscher Beschreibungs- und Begrüßungstext der Unterkunft (Peter gefragt).
-- Optional: echter serverseitiger Link-Ablauf mit Cloudflare Worker + KV (kostenlos) – Peter entscheidet.
+- Optional: echter serverseitiger Link-Ablauf – ließe sich im selben Cloudflare Worker ergänzen – Peter entscheidet.
+- Statistik: Peter muss QR-Codes neu drucken (ältere ohne `?src=qr` zählen als direkt).
 - Optional: Icon-Suche im Symbol-Auswahlfeld.
 - Optional: Fotos per Ziehen sortieren; Vollbild-Ansicht (Lightbox) statt Öffnen im neuen Tab.
 

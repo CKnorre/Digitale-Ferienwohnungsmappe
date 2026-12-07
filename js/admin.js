@@ -87,7 +87,21 @@ function status() {
 }
 
 /* ---------- Übersicht ---------- */
+/* Statistik der letzten 30 Tage nachladen (nach dem Rendern der Übersicht) */
+async function ladeStatistik() {
+  for (const el of document.querySelectorAll('.ustat[data-stat]')) {
+    const u = S.daten.unterkuenfte.find(x => x.id === el.dataset.stat), url = statUrl('stats'); if (!u || !url || !el.querySelector('.ustat-z')) continue;
+    try {
+      const r = await fetch(url + '?tage=30&u=' + encodeURIComponent(u.id), { cache: 'no-store' }); if (!r.ok) throw 0;
+      const d = await r.json(), b = el.querySelectorAll('.ustat-z b');
+      b[0].textContent = d.summe.qr; b[1].textContent = d.summe.link; b[2].textContent = d.summe.widget;
+      const top = Object.entries(d.widgets).sort((a, c) => c[1] - a[1]).slice(0, 3).map(([id, n]) => { const w = u.widgets.find(x => x.id === id); return w ? `${widgetTitel(w)} (${n})` : ''; }).filter(Boolean);
+      el.querySelector('.ustat-top').textContent = [t('admin.statDirekt', { n: d.summe.direkt }), top.length ? t('admin.statTop', { liste: top.join(', ') }) : ''].filter(Boolean).join(' · ');
+    } catch { el.querySelector('.ustat-top').textContent = t('admin.statFehler'); }
+  }
+}
 function uebersicht() {
+  setTimeout(ladeStatistik);
   const us = S.daten.unterkuenfte;
   const aktiv = us.reduce((n, u) => n + (u.widgets || []).filter(w => sichtbar(w).qr || sichtbar(w).link).length, 0);
   const links = us.reduce((n, u) => n + aktiveLinks(u).length, 0);
@@ -108,6 +122,9 @@ function uebersicht() {
         <a class="sq" href="#qr-${esc(u.id)}">${icon('qr-code')}<span>${t('admin.qr')}</span></a>
         <button class="sq" data-a="links" data-u="${esc(u.id)}">${icon('link')}<span>${t('admin.linkKurz')}</span></button>
       </div>
+      <div class="ustat" data-stat="${esc(u.id)}"><p class="lbl">${t('admin.stat30')}</p>${S.daten.einstellungen.statistikUrl
+        ? `<div class="ustat-z"><div><b>–</b><span>${t('admin.statQr')}</span></div><div><b>–</b><span>${t('admin.statLink')}</span></div><div><b>–</b><span>${t('admin.statWidget')}</span></div></div><p class="ustat-top muted"></p>`
+        : `<a class="muted" href="#einstellungen">${t('admin.statEinrichten')}</a>`}</div>
       <a class="btn wide" href="#bearbeiten-${esc(u.id)}">${icon('layout-grid')}<span>${t('admin.widgets')}</span></a>
     </article>`).join('')}
     <button class="ucard add" data-a="neu"><span class="plus">${icon('plus')}</span><b>${t('admin.neueUnterkunft')}</b><span class="muted">${t('admin.neueUnterkunftText')}</span></button></div>
@@ -279,6 +296,7 @@ function einstellungen() {
       <div class="fld full"><label for="s-url">${t('admin.basisUrl')}</label><input id="s-url" type="url" data-s="basisUrl" value="${esc(e.basisUrl)}" placeholder="https://${esc((gh.owner || 'name').toLowerCase())}.github.io/${esc(gh.repo || 'gaestemappe')}/"><small class="muted">${t('admin.basisUrlHinweis')}</small></div>
       <div class="fld"><label for="s-imp">${t('admin.impressumUrl')}</label><input id="s-imp" type="url" data-s="impressumUrl" value="${esc(e.impressumUrl)}"></div>
       <div class="fld"><label for="s-ds">${t('admin.datenschutzUrl')}</label><input id="s-ds" type="url" data-s="datenschutzUrl" value="${esc(e.datenschutzUrl)}"></div>
+      <div class="fld full"><label for="s-stat">${t('admin.statistikUrl')}</label><input id="s-stat" type="url" data-s="statistikUrl" value="${esc(e.statistikUrl)}" placeholder="https://gaestemappe-statistik.NAME.workers.dev/"><small class="muted">${t('admin.statistikHinweis')} <a href="https://github.com/${esc(gh.owner || 'CKnorre')}/${esc(gh.repo || 'Digitale-Ferienwohnungsmappe')}/blob/main/statistik/ANLEITUNG.md" target="_blank" rel="noopener">${t('admin.anleitung')}</a></small></div>
     </div></section>
     <section class="panel"><h2>${t('admin.sprachen')}</h2><div class="grid">
       <div class="fld"><label for="s-std">${t('admin.standardSprache')}</label><select id="s-std" data-s="standardSprache">${sprachen().map(c => `<option value="${c}"${c === std() ? ' selected' : ''}>${esc(S.texte[c]._name)}</option>`).join('')}</select></div>
@@ -301,7 +319,7 @@ function einstellungen() {
 function qrSeite(u, wid) {
   const ger = wid && u.widgets.find(w => w.id === wid);
   const wl = !ger && (u.widgets || []).find(w => w.typ === 'wlan' && w.daten?.netz);
-  const url = ger ? gastUrl(u, '--w-' + ger.id) : gastUrl(u);
+  const url = ger ? gastUrl(u, '--w-' + ger.id, true) : gastUrl(u, '', true);
   const texte = sprachen().map(c => `<p lang="${c}">${esc(S.texte[c][ger ? 'admin.qrTextGeraet' : 'admin.qrText'] || '')}</p>`).join('');
   return `${kopf(t('admin.qrTitel'), true)}<main class="adm narrow">
     <div class="row-btns no-print">

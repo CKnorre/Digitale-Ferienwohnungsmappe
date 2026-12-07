@@ -204,5 +204,16 @@
   "admin.fotosHinzu": "Додати фото",
   "admin.fotosText": "Можна вибрати кілька фото одразу. Гості бачать їх під текстом.",
   "feld.links": "Посилання на розклади",
-  "gast.fahrplan": "Розклад"
+  "gast.fahrplan": "Розклад",
+  "admin.stat30": "Статистика за останні 30 днів",
+  "admin.statQr": "Скани QR",
+  "admin.statLink": "Переходи за посиланням",
+  "admin.statWidget": "Відкриття віджетів",
+  "admin.statDirekt": "{n} прямих переходів",
+  "admin.statTop": "Найчастіше: {liste}",
+  "admin.statFehler": "Статистика зараз недоступна.",
+  "admin.statEinrichten": "Налаштувати статистику (Налаштування)",
+  "admin.statistikUrl": "Адреса статистики (Cloudflare Worker)",
+  "admin.statistikHinweis": "За бажанням і безкоштовно. Без cookie і без збереження IP-адрес.",
+  "admin.anleitung": "Інструкція"
 }

@@ -204,5 +204,16 @@
   "admin.fotosHinzu": "Pridėti nuotraukų",
   "admin.fotosText": "Galite pasirinkti kelias nuotraukas iš karto. Svečiai jas mato po tekstu.",
   "feld.links": "Tvarkaraščių nuorodos",
-  "gast.fahrplan": "Tvarkaraštis"
+  "gast.fahrplan": "Tvarkaraštis",
+  "admin.stat30": "Paskutinių 30 dienų statistika",
+  "admin.statQr": "QR nuskaitymai",
+  "admin.statLink": "Apsilankymai per nuorodą",
+  "admin.statWidget": "Valdiklių atidarymai",
+  "admin.statDirekt": "{n} tiesioginių apsilankymų",
+  "admin.statTop": "Dažniausiai: {liste}",
+  "admin.statFehler": "Statistika šiuo metu nepasiekiama.",
+  "admin.statEinrichten": "Nustatyti statistiką (Nustatymai)",
+  "admin.statistikUrl": "Statistikos adresas (Cloudflare Worker)",
+  "admin.statistikHinweis": "Neprivaloma ir nemokama. Be slapukų ir be IP adresų saugojimo.",
+  "admin.anleitung": "Instrukcija"
 }

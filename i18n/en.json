@@ -392,5 +392,16 @@
   "admin.fotosHinzu": "Add photos",
   "admin.fotosText": "You can select several photos at once. Guests see them below the text and can tap to enlarge.",
   "feld.links": "Timetable links",
-  "gast.fahrplan": "Timetable"
+  "gast.fahrplan": "Timetable",
+  "admin.stat30": "Statistics for the last 30 days",
+  "admin.statQr": "QR scans",
+  "admin.statLink": "Link visits",
+  "admin.statWidget": "Widget opens",
+  "admin.statDirekt": "{n} direct visits",
+  "admin.statTop": "Most opened: {liste}",
+  "admin.statFehler": "Statistics are not reachable right now.",
+  "admin.statEinrichten": "Set up statistics (Settings)",
+  "admin.statistikUrl": "Statistics address (Cloudflare Worker)",
+  "admin.statistikHinweis": "Optional and free. Counts QR scans, secure-link visits and opened widgets, without cookies and without storing IP addresses.",
+  "admin.anleitung": "Guide"
 }

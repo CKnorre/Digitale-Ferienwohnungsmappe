@@ -204,5 +204,16 @@
   "admin.fotosHinzu": "Добавить фото",
   "admin.fotosText": "Можно выбрать несколько фото сразу. Гости видят их под текстом.",
   "feld.links": "Ссылки на расписания",
-  "gast.fahrplan": "Расписание"
+  "gast.fahrplan": "Расписание",
+  "admin.stat30": "Статистика за последние 30 дней",
+  "admin.statQr": "Сканы QR",
+  "admin.statLink": "Переходы по ссылке",
+  "admin.statWidget": "Открытия виджетов",
+  "admin.statDirekt": "{n} прямых переходов",
+  "admin.statTop": "Чаще всего: {liste}",
+  "admin.statFehler": "Статистика сейчас недоступна.",
+  "admin.statEinrichten": "Настроить статистику (Настройки)",
+  "admin.statistikUrl": "Адрес статистики (Cloudflare Worker)",
+  "admin.statistikHinweis": "По желанию и бесплатно. Без cookie и без сохранения IP-адресов.",
+  "admin.anleitung": "Инструкция"
 }

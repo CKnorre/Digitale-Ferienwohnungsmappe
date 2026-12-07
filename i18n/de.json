@@ -392,5 +392,16 @@
   "admin.fotosHinzu": "Fotos hinzufügen",
   "admin.fotosText": "Du kannst mehrere Fotos auf einmal auswählen. Gäste sehen sie unter dem Text und können sie antippen.",
   "feld.links": "Fahrplan-Links",
-  "gast.fahrplan": "Fahrplan"
+  "gast.fahrplan": "Fahrplan",
+  "admin.stat30": "Statistik der letzten 30 Tage",
+  "admin.statQr": "QR-Scans",
+  "admin.statLink": "Link-Aufrufe",
+  "admin.statWidget": "Widget-Öffnungen",
+  "admin.statDirekt": "{n} direkte Aufrufe",
+  "admin.statTop": "Am häufigsten: {liste}",
+  "admin.statFehler": "Statistik gerade nicht erreichbar.",
+  "admin.statEinrichten": "Statistik einrichten (Einstellungen)",
+  "admin.statistikUrl": "Statistik-Adresse (Cloudflare Worker)",
+  "admin.statistikHinweis": "Optional und kostenlos. Zählt QR-Scans, Aufrufe über sichere Links und geöffnete Widgets, ohne Cookies und ohne IP-Adressen zu speichern.",
+  "admin.anleitung": "Anleitung"
 }

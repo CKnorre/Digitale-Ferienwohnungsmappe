@@ -88,7 +88,13 @@ window.kopiere = async text => {
   catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand('copy'); toast(t('ui.kopiert')); } catch {} ta.remove(); }
 };
 window.basisUrl = () => (S.daten.einstellungen.basisUrl || location.href.split('#')[0].replace(/index\.html$/, '')).replace(/\/?$/, '/');
-window.gastUrl = (u, extra = '') => basisUrl() + '#' + u.id + extra;
+window.gastUrl = (u, extra = '', qr = false) => basisUrl() + (qr ? '?src=qr' : '') + '#' + u.id + extra;
+/* Aufrufstatistik (optional, Cloudflare Worker – siehe statistik/ANLEITUNG.md). Ohne Cookies; zählt nicht im Browser des Gastgebers. */
+window.statUrl = p => { const b = S.daten?.einstellungen?.statistikUrl; return b ? b.replace(/\/?$/, '/') + p : ''; };
+window.zaehle = (u, art, w) => {
+  const url = statUrl('hit'); if (!url || S.entwurf || ls.get('gm-gh-token')) return;
+  try { fetch(url, { method: 'POST', body: JSON.stringify({ u: u.id, art, w }), keepalive: true }).catch(() => {}); } catch {}
+};
 document.addEventListener('click', e => { const c = e.target.closest('[data-copy]'); if (c) kopiere(c.dataset.copy); });
 
 /* ---------- Gästeansicht ---------- */
@@ -106,6 +112,8 @@ async function gast(u0, tok, wid) {
     else sicher = u.geheim ? await oeffneGeheim(u, r.mk) : true;
   }
   const ws = (u.widgets || []).filter(w => TYP[w.typ] && !w.gesperrt && (sicher ? sichtbar(w).link : sichtbar(w).qr));
+  { const art = tok ? 'link' : /[?&]src=qr\b/.test(location.search) ? 'qr' : 'direkt', k = 'gm-z-' + u.id + '-' + art; /* einmal je Besuch zählen */
+    try { if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); zaehle(u, art); } } catch {} }
   const wl = ws.find(w => w.typ === 'wlan'), ci = ws.find(w => w.typ === 'checkin'), we = ws.find(w => w.typ === 'wetter');
   const glance = [
     wl && wl.daten?.netz ? `<button class="glance-card" data-w="${wl.id}">${icon('wifi')}<span>${t('gast.netz')}</span><b>${esc(wl.daten.netz)}</b>${wl.daten.passwort ? `<small class="mono">${esc(wl.daten.passwort)}</small>` : ''}</button>` : '',
@@ -157,6 +165,7 @@ function oeffne(u, w) {
   d.querySelector('h2').textContent = widgetTitel(w);
   d.querySelector('.sheet-ic').innerHTML = icon(widgetIcon(w));
   d.querySelector('.sheet-body').innerHTML = widgetInhalt(w, u);
+  zaehle(u, 'widget', w.id);
   d.showModal(); document.activeElement?.blur(); d.querySelector('.sheet-body').scrollTop = 0;
   const we = d.querySelector('.wetter'); if (we) ladeWetter(we);
 }

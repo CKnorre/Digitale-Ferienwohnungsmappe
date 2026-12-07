@@ -204,5 +204,16 @@
   "admin.fotosHinzu": "Dodaj zdjęcia",
   "admin.fotosText": "Możesz wybrać kilka zdjęć naraz. Goście widzą je pod tekstem.",
   "feld.links": "Linki do rozkładów jazdy",
-  "gast.fahrplan": "Rozkład jazdy"
+  "gast.fahrplan": "Rozkład jazdy",
+  "admin.stat30": "Statystyki z ostatnich 30 dni",
+  "admin.statQr": "Skany QR",
+  "admin.statLink": "Wejścia z linku",
+  "admin.statWidget": "Otwarcia widżetów",
+  "admin.statDirekt": "{n} wejść bezpośrednich",
+  "admin.statTop": "Najczęściej: {liste}",
+  "admin.statFehler": "Statystyki są teraz niedostępne.",
+  "admin.statEinrichten": "Skonfiguruj statystyki (Ustawienia)",
+  "admin.statistikUrl": "Adres statystyk (Cloudflare Worker)",
+  "admin.statistikHinweis": "Opcjonalne i bezpłatne. Bez plików cookie i bez zapisywania adresów IP.",
+  "admin.anleitung": "Instrukcja"
 }
