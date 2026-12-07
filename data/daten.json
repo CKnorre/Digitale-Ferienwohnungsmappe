@@ -93,21 +93,11 @@
         {
           "id": "tresor",
           "typ": "tresor",
-          "daten": {
-            "ort": {
-              "de": "Der Schlüsseltresor hängt links neben der Haustür.",
-              "en": "The key safe is to the left of the front door."
-            },
-            "code": "0000",
-            "anleitung": {
-              "de": "Zahlen einstellen, Hebel nach unten drücken, Schlüssel entnehmen. Danach die Zahlen bitte wieder verdrehen.",
-              "en": "Set the numbers, push the lever down and take the key. Please scramble the numbers afterwards."
-            }
-          },
           "sichtbar": {
             "qr": false,
             "link": true
-          }
+          },
+          "gesperrt": true
         },
         {
           "id": "kontakt",
@@ -316,7 +306,11 @@
             "link": false
           }
         }
-      ]
+      ],
+      "geheim": {
+        "iv": "lUyeB7XVWwzxuV3o",
+        "ct": "5JytjFrlzyrsl/zFKzOsYW2KdmJ7XZeyd3GsX9AD/guY1U6PFUnYDW94ey4tbCwNeemUjvCB6V+lOOyb2C3E4/ls4HsyylAZBqGFgT7ql9uqzzr3cetfyh/QT9uFEx3NrkTL3ZP1pChDbPL2mm96CfvpTsjQ9AhX6flADpAVTPgCbypFrcHJbM5fzgUQe4j2qCMYXhyxTOgfTLACRfh8grf6sOJfG4dR2ES2CEP9Lq+5MYnnFuGNcAEJshksZZkAYNB/yQDqngbk72eEjdJ3+q5MxQFEIzO+uh3XdMhCknLrasi7BEmwWtRhUwzUymKJEEqfY0ckOjyn9vhuiMyPkEtlhXlFoHeKOT1XmxKO8nz2huZDOMZrxGIW0jGueniF7a/JuFL2dLHYzVNgAXJhWNX3fy9eP/Jry2n9455XnNzupMTjtx3VbziD/tl1RMThH1frelTEN7rbnGbhl2UYDPHTa55jZfjuFjkfeppF5o1JxeTwPTcf4Ep8990QCPfJES0+BU1lYnORe6ZZKbg2i4bjggaELADQAc44WaVDTJXWVIftsS0RWVIIIaHLNV6ChZmIzsZZ8tST6PmnwUOJMYOjnqM1eBeu1CJDVBarqaQ="
+      }
     }
   ]
 }
