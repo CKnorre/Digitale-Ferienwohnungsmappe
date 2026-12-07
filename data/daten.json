@@ -468,6 +468,33 @@
               "_q": "ÖPNV-Angebote im Stadtgebiet Borken"
             }
           }
+        },
+        {
+          "id": "xts12dz",
+          "typ": "bewertungen",
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          },
+          "daten": {
+            "google": "",
+            "weitere": [
+              {
+                "name": "Booking",
+                "url": "https://www.booking.com/Share-rgcHqp"
+              }
+            ],
+            "text": {
+              "de": "Gerne würden wir uns über eine gute Bewertung bei Booking von Ihnen freuen.\n\nBei Kritik würden wir es schön finden, wenn Sie uns vorab die Chance gegeben haben , eventuelle Probleme bereits im Vorfeld löse zu dürfen. ",
+              "en": "We would be happy to receive a good review from you on Booking.\n\nIf you have criticism, we would appreciate it if you gave us the chance to solve any problems in advance.",
+              "pl": "Będzie nam miło otrzymać od Państwa dobrą opinię na temat Booking.\n\nJeśli masz uwagi krytyczne, będziemy wdzięczni, jeśli dasz nam szansę na wcześniejsze rozwiązanie wszelkich problemów.",
+              "ru": "Мы будем рады получить от вас хороший отзыв на Booking.\n\nЕсли у вас есть критика, мы будем признательны, если вы дадите нам возможность решить любые проблемы заранее.",
+              "uk": "Ми будемо раді отримати хороший відгук від вас на Booking.\n\nЯкщо у вас є критика, ми будемо вдячні, якщо ви дасте нам можливість вирішити будь-які проблеми заздалегідь.",
+              "lt": "Mums būtų malonu iš jūsų gauti gerą atsiliepimą apie „Booking“.\n\nJei turite kritikos, būtume dėkingi, jei suteiktumėte mums galimybę iš anksto išspręsti bet kokias problemas.",
+              "_q": "Gerne würden wir uns über eine gute Bewertung bei Booking von Ihnen freuen.\n\nBei Kritik würden wir es schön finden, wenn Sie uns vorab die Chance gegeben haben , eventuelle Probleme bereits im Vorfeld löse zu dürfen. "
+            },
+            "umfrage": true
+          }
         }
       ]
     }
