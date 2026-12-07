@@ -90,7 +90,7 @@ window.kopiere = async text => {
 window.basisUrl = () => (S.daten.einstellungen.basisUrl || location.href.split('#')[0].replace(/index\.html$/, '')).replace(/\/?$/, '/');
 window.gastUrl = (u, extra = '', qr = false) => basisUrl() + (qr ? '?src=qr' : '') + '#' + u.id + extra;
 /* Aufrufstatistik (optional, Cloudflare Worker – siehe statistik/ANLEITUNG.md). Ohne Cookies; zählt nicht im Browser des Gastgebers. */
-window.statUrl = p => { const b = S.daten?.einstellungen?.statistikUrl; return b ? b.replace(/\/?$/, '/') + p : ''; };
+window.statUrl = p => { let b = (S.daten?.einstellungen?.statistikUrl || '').trim(); if (!b) return ''; if (!/^https?:\/\//i.test(b)) b = 'https://' + b; return b.replace(/\/?$/, '/') + p; };
 window.zaehle = (u, art, w) => {
   const url = statUrl('hit'); if (!url || S.entwurf || ls.get('gm-gh-token')) return;
   try { fetch(url, { method: 'POST', body: JSON.stringify({ u: u.id, art, w }), keepalive: true }).catch(() => {}); } catch {}
