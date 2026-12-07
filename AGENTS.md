@@ -1,0 +1,66 @@
+# AGENTS.md – Übergabe für KI-Assistenten (Codex, Claude & Co.)
+
+Diese Datei ist die Arbeitsgrundlage für jeden Coding-Agenten. Lies sie zuerst ganz.
+**Pflicht:** Nach jeder Änderung den Abschnitt „Stand“ und „Offene Punkte“ aktualisieren und mit committen.
+Antworte Peter auf Deutsch, kurz und ohne Fachjargon.
+
+## Projekt
+Digitale Gästemappe für die Ferienwohnung „Landglück“ (Westenborkener Straße 24, 46325 Borken) von Peter (Familie Knorre).
+Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gastinfo.eu, aber **kein** Branding, Design oder Text von dort übernehmen.
+
+- Live: https://cknorre.github.io/Digitale-Ferienwohnungsmappe/
+- Verwaltung: https://cknorre.github.io/Digitale-Ferienwohnungsmappe/#verwaltung
+- Repo: github.com/CKnorre/Digitale-Ferienwohnungsmappe, Branch `main`, GitHub Pages aus Root.
+- Kostenlos, rein browserbasiert, keine Build-Tools, kein Server, kein npm im Projekt.
+
+## Dateien
+| Datei | Inhalt |
+|---|---|
+| `index.html` | lädt `lib/qrcode.js`, `js/icons.js`, `js/regeln.js`, `js/widgets.js`, `js/app.js`, `js/admin.js` (Reihenfolge wichtig) |
+| `js/app.js` | Kern: Zustand `S`, Routing per Hash, Gästeansicht, i18n (`t`, `tx`), Verschlüsselung, Sprachwahl mit Flaggen (`flagge`), `bildUrl` |
+| `js/widgets.js` | `TYPEN`/`TYP` (28 Widget-Typen mit Feldern), `ICON_GRUPPEN`, HTML-Sanitizer `sauber`, Renderer `SPEZIAL`, `widgetIcon/-Titel/-Inhalt`, Wetter |
+| `js/admin.js` | Verwaltung: Dashboard, Unterkunft bearbeiten, Widget-Dialog `#wdlg`, Links-Dialog, Einstellungen, QR-Seite, Upload, Veröffentlichen, Auto-Übersetzung |
+| `js/regeln.js` | Katalog vorgefertigter Hausregeln |
+| `js/icons.js` | Lucide-Icons (ISC) als `window.ICONS` (nur SVG-Inhalt). Neue Icons aus dem npm-Paket `lucide-static` (`icons/<name>.svg`, Inhalt zwischen `<svg>` und `</svg>`) einfügen |
+| `css/app.css` | eigenes Design (Grün #1f3d2c, Ziegelrot #b0472f, Weizen #e6b84a), Systemschriften (DSGVO) |
+| `i18n/<code>.json` | UI-Texte je Sprache: de, en, pl, ru, uk, lt; Metadaten `_name`, `_locale`, `_flagge {vb, svg}` |
+| `data/daten.json` | **Alle Inhalte.** Wird von Peter über die Verwaltung geschrieben |
+| `dateien/` | hochgeladene Bilder/PDFs (per GitHub-API) |
+
+## Routen (Hash)
+`#<id>` Gästeansicht · `#<id>--k<token>` sicherer Link · `#<id>--w-<widgetId>` direkt ein Widget (Geräte-QR) ·
+`#verwaltung` · `#einstellungen` · `#bearbeiten-<id>` · `#qr-<id>[--w-<wid>]`. Aktuelle Unterkunft-ID: `unterkunft`.
+
+## Konventionen
+- **Sprachen:** Inhaltstexte sind Objekte `{de, en, pl, ...}`. `_m` = Liste von Hand geänderter Sprachen (nie überschreiben), `_q` = deutscher Quelltext zum Zeitpunkt der Übersetzung (weicht er ab → neu übersetzen). Deutsch ist Quelle.
+- **Auto-Übersetzung** (`autoUebersetzen` in admin.js): läuft im Browser nach Widget-Speichern, beim Veröffentlichen, bei Feldänderung auf Deutsch, Button „Alles übersetzen“. Dienst: `translate.googleapis.com/translate_a/single?client=gtx` (inoffiziell, kostenlos), Fallback MyMemory. DeepL scheitert an CORS. Abschaltbar über `einstellungen.autoUebersetzen === false`.
+- **Neue UI-Sprache:** `i18n/en.json` kopieren, übersetzen (Platzhalter wie `{zeit}` exakt behalten), `_name/_locale/_flagge` setzen, Code in `daten.json → einstellungen.sprachen`.
+- **Neue UI-Texte:** Schlüssel in **allen** sechs i18n-Dateien ergänzen.
+- **Widgets:** Feldtypen text, ttext, tarea, rich (übersetzbar: ttext/tarea/rich), url, tel, email, time, hex, icon, select, check, file, geo, group, list, rules, hint. Symbol pro Widget: `w.daten.icon` (leer = Standard des Typs).
+- **Sichtbarkeit:** `w.sichtbar {qr, link}`. Nur-Link-Widgets werden beim Veröffentlichen AES-GCM-verschlüsselt (`u.geheim`), im JSON stehen Platzhalter `{id, typ, sichtbar, gesperrt:true}`. Hauptschlüssel nur in Peters Browser (`localStorage gm-tokens`). Gast-Links `u.links [{id, bis, k}]`, 1–30 Tage, neuer Link ersetzt alten, abgelaufene fliegen beim Veröffentlichen raus. Ablauf wird nur clientseitig geprüft.
+- **Veröffentlichen:** Entwurf in `localStorage gm-entwurf`; `ghSchreiben` schreibt per GitHub Contents API (PUT mit sha) mit Peters Fine-grained-Token (`localStorage gm-gh-token`). **Niemals einen Token erfragen, speichern oder committen.**
+- **Uploads:** Bilder werden auf max. 1400 px als JPG verkleinert, HEIC wird mit Meldung abgelehnt; Sofortvorschau über `S.vorschau`/`bildUrl`.
+- Externe Dienste: Open-Meteo (Wetter), Nominatim (Geokodierung), Overpass (Notfall-Suche).
+- Code-Stil: kompaktes Vanilla-JS, deutsche Bezeichner, keine Frameworks.
+
+## Arbeitsregeln für Agenten
+1. Vor jedem Push `git pull --rebase origin main`: Peter committet `data/daten.json` und `dateien/` selbst über die Verwaltung („Gästemappe aktualisiert“). `daten.json` nie mit einer alten Fassung überschreiben.
+2. Vor dem Commit: `node --check js/*.js`; lokal testen mit `python3 -m http.server` und Browser (Handy-Breite 390 px).
+3. Echte Zugangsdaten (WLAN, Tresorcode) gehören Peter; nicht in Commits/Antworten wiederholen.
+4. Nach jeder Änderung diese Datei aktualisieren (Stand/Offene Punkte) und mit committen.
+
+## Stand (07.12.2026)
+- Alle 28 Widget-Typen, Gästeansicht, Verwaltung, QR-Codes (PNG/SVG), sichere Links mit Ablauf, Verschlüsselung: fertig und live.
+- Sprachen de, en, pl, ru, uk, lt mit Flaggen; Inhalte werden automatisch aus dem Deutschen übersetzt.
+- Bild-Upload repariert (Vorschau, HEIC-Meldung). Symbol je Widget änderbar, ~220 Icons in 8 Gruppen.
+
+## Offene Punkte / Ideen
+- Peter muss einmal „Veröffentlichen“ klicken, damit bestehende Inhalte in pl/ru/uk/lt übersetzt werden.
+- In der letzten Veröffentlichung fehlen deutscher Beschreibungs- und Begrüßungstext der Unterkunft (Peter gefragt).
+- Optional: echter serverseitiger Link-Ablauf mit Cloudflare Worker + KV (kostenlos) – Peter entscheidet.
+- Optional: Icon-Suche im Symbol-Auswahlfeld.
+
+## Peters Wünsche (dauerhaft)
+- Pflege nur auf Deutsch, alle anderen Sprachen immer automatisch übersetzen.
+- Einfach bedienbar am Handy; kostenlos; eigenes Design.
+- Jederzeit zwischen Claude und Codex wechseln können → diese Datei immer aktuell halten.
