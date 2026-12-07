@@ -17,19 +17,17 @@
   },
   "unterkuenfte": [
     {
-      "id": "landglueck",
+      "id": "unterkunft",
       "name": "Landglück",
       "adresse": "Westenborkener Straße 24, 46325 Borken",
-      "gastgeber": "Peter",
-      "bild": "img/landglueck.jpg",
+      "gastgeber": "Familie Knorre",
+      "bild": "dateien/mxdbbb72-1.jpg",
       "lat": "51.8436",
       "lon": "6.8578",
       "beschreibung": {
-        "de": "Ferienwohnung im roten Klinkerhaus am Rand von Borken, mit Garten und Blick ins Münsterland.",
         "en": "Holiday flat in a red-brick house on the edge of Borken, with a garden and views over the Münsterland."
       },
       "begruessung": {
-        "de": "Schön, dass Sie da sind! Hier finden Sie alles, was früher in der Mappe auf dem Tisch stand. Bei Fragen erreichen Sie uns jederzeit über „Kontakt“.",
         "en": "Lovely to have you here! Everything that used to be in the folder on the table is now on this page. If you have any questions, you can reach us any time via “Contact”."
       },
       "widgets": [
@@ -37,13 +35,10 @@
           "id": "wlan",
           "typ": "wlan",
           "daten": {
-            "netz": "Landglueck-Gast",
-            "passwort": "bitte-eintragen",
+            "netz": "WLAN EG ",
+            "passwort": "Kleext#88374",
             "verschluesselung": "WPA",
-            "hinweis": {
-              "de": "Der Router steht im Flur neben der Garderobe.",
-              "en": "The router is in the hallway next to the coat rack."
-            }
+            "hinweis": {}
           },
           "sichtbar": {
             "qr": true,
@@ -308,8 +303,8 @@
         }
       ],
       "geheim": {
-        "iv": "lUyeB7XVWwzxuV3o",
-        "ct": "5JytjFrlzyrsl/zFKzOsYW2KdmJ7XZeyd3GsX9AD/guY1U6PFUnYDW94ey4tbCwNeemUjvCB6V+lOOyb2C3E4/ls4HsyylAZBqGFgT7ql9uqzzr3cetfyh/QT9uFEx3NrkTL3ZP1pChDbPL2mm96CfvpTsjQ9AhX6flADpAVTPgCbypFrcHJbM5fzgUQe4j2qCMYXhyxTOgfTLACRfh8grf6sOJfG4dR2ES2CEP9Lq+5MYnnFuGNcAEJshksZZkAYNB/yQDqngbk72eEjdJ3+q5MxQFEIzO+uh3XdMhCknLrasi7BEmwWtRhUwzUymKJEEqfY0ckOjyn9vhuiMyPkEtlhXlFoHeKOT1XmxKO8nz2huZDOMZrxGIW0jGueniF7a/JuFL2dLHYzVNgAXJhWNX3fy9eP/Jry2n9455XnNzupMTjtx3VbziD/tl1RMThH1frelTEN7rbnGbhl2UYDPHTa55jZfjuFjkfeppF5o1JxeTwPTcf4Ep8990QCPfJES0+BU1lYnORe6ZZKbg2i4bjggaELADQAc44WaVDTJXWVIftsS0RWVIIIaHLNV6ChZmIzsZZ8tST6PmnwUOJMYOjnqM1eBeu1CJDVBarqaQ="
+        "iv": "52DEkAR9BLr9g+jl",
+        "ct": "6NWOGh334U495z5dOcGvEVa6ps36ryL7K5H7wE4WMWVLQzNfFSD2b7vH4dScaNfgYNunjr8V6dWV1dgR3/1TuJywQKIF/fB+Cb7mBXSPrqdL4ipQQlXng7oEh85glrJgh2jWgrJyNIUxsXxVBGTkSG1Tcj50Qydk3CPBgA0QUo52MyJa3zXA2uSMIdVlrgYv0Ec1WGTt1Y9qm4fBomH4h7cqU/5Iy6McCJXlHJ4C9ZXjP6CRetHvBh4bibsKU46qlqDqsZlM2p0Z/Q2cF3TPYYsq9WwSPYV8z0Wn/hFoeGPDHkKmhI/Z94xWSoIf+MB3vl67/j5n1jy9OCsdrqAMiC07GSkD7UsXP7YmKOzYYYdlZaoOzF9mR4XMoqdVKkv5VKel2z+JTOpRYFftlFgnGOlWP6Ep7eAsgprTqUa/6+SO+hzH0HgmTHjbpe9kymISdJMc3GrrHcHVesrfU4xMHp7CXcKKrn+J057YvWGdQwU28m3uXYzW5Ndh1TLg+QPpskz+994sHhXPkFUaSTE1XEOvE3Xy8GP6mdq5PBE6TqHkqh6G3MfRnQjzB3BTEMgNaVuAzMzkYngEAAJbutNrg6y+xCMJOW4piP8ta4I8ogg="
       }
     }
   ]
