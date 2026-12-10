@@ -64,9 +64,10 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - Bewertungen: „Anregungen / Verbesserungsvorschläge“ öffnet direkt eine E-Mail mit Empfänger und Betreff.
 - Pferdekopf aus Lucide Lab unter „Natur & Umgebung“, mit Namen in allen sechs Sprachen.
 - Direktanfrage mit Monatskalender, teilbarem öffentlichem Link, sechs Sprachen und E-Mail an Landglück. Bei aktivem E-Mail-Versand im Worker sendet das Formular im Browser, sonst öffnet es einen Entwurf.
+- Cloudflare-Worker für Direktanfragen eingerichtet und öffentliche Adresse über die Verwaltung veröffentlicht. Das Anfrageformular öffnet derzeit einen E-Mail-Entwurf.
 
 ## Offene Punkte / Ideen
-- Peter richtet den separaten Direktanfrage-Worker ein, hinterlegt den Booking-iCal-Link geschützt und veröffentlicht die öffentliche Worker-Adresse. Eine Test-Sperre im Extranet und eine Testanfrage prüfen. Anleitung unter `direktanfrage/ANLEITUNG.md`.
+- Booking.com zeigt den Kalenderexport als „Wird aktiviert“. Sobald der Export aktiv ist, den Kalenderabruf und eine manuelle Sperre kontrollieren. Versand direkt im Browser kann bei Bedarf nach `direktanfrage/ANLEITUNG.md` eingerichtet werden.
 - Bei einer neuen E-Mail-Adresse der Ferienwohnung den Empfänger für Anregungen in `js/widgets.js` aktualisieren.
 - Deutscher Beschreibungstext der Unterkunft fehlt (nur `en` vorhanden) – Peter soll ihn auf DE eintragen.
 - Restaurants: Peters zwei Fotos hängen noch am Widget statt am Eintrag – er verschiebt sie selbst.
