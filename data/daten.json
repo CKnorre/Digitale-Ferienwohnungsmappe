@@ -201,6 +201,33 @@
                 "uk": "Будь ласка, зніміть взуття. У коридорі достатньо місця.",
                 "lt": "Prašau nusiauti batus. Prieškambaryje yra pakankamai vietos.",
                 "_q": "Bitte Schuhe ausziehen. Der Flur bietet ausreichend Platz."
+              },
+              {
+                "de": "Bitte behandeln Sie die Wohnung und das Inventar pfleglich.",
+                "en": "Please treat the flat and its furnishings with care.",
+                "pl": "Prosimy o ostrożne traktowanie apartamentu i jego wyposażenia.",
+                "ru": "Просим бережно относиться к квартире и инвентарю.",
+                "uk": "Прохання дбайливо ставитися до квартири та інвентарю.",
+                "lt": "Su butu ir inventoriumi elkitės atsargiai.",
+                "_q": "Bitte behandeln Sie die Wohnung und das Inventar pfleglich."
+              },
+              {
+                "de": "Partys und Veranstaltungen sind nicht gestattet.",
+                "en": "Parties and events are not permitted.",
+                "pl": "Imprezy i wydarzenia nie są dozwolone.",
+                "ru": "Вечеринки и мероприятия запрещены.",
+                "uk": "Вечірки та заходи заборонені.",
+                "lt": "Vakarėliai ir renginiai neleidžiami.",
+                "_q": "Partys und Veranstaltungen sind nicht gestattet."
+              },
+              {
+                "de": "Absolutes Rauchverbot im innerhalb des Gebäudes.",
+                "en": "Absolutely no smoking inside the building.",
+                "pl": "Wewnątrz budynku obowiązuje całkowity zakaz palenia.",
+                "ru": "Категорически запрещено курить внутри здания.",
+                "uk": "Категорично заборонено палити всередині будівлі.",
+                "lt": "Visiškai draudžiama rūkyti pastato viduje.",
+                "_q": "Absolutes Rauchverbot im innerhalb des Gebäudes."
               }
             ]
           },
@@ -370,13 +397,13 @@
               }
             ],
             "abholung": {
-              "de": "Die Tonnen stehen neben der Garage. Glas bitte in die Container an der Straße bringen.",
-              "en": "The bins are next to the garage. Please take glass to the bottle banks by the road.",
-              "pl": "Kosze stoją obok garażu. Prosimy o wnoszenie szkła do pojemników znajdujących się na ulicy.",
-              "ru": "Контейнеры стоят рядом с гаражом. Просьба выносить стекло в контейнеры на улице.",
-              "uk": "Смітники поруч з гаражем. Прохання приносити скло в тару на вул.",
-              "lt": "Šiukšliadėžės yra šalia garažo. Į gatvėje esančią tarą prašome įnešti stiklą.",
-              "_q": "Die Tonnen stehen neben der Garage. Glas bitte in die Container an der Straße bringen."
+              "de": "Die Tonnen stehen neben der Garage. ",
+              "en": "The bins are next to the garage.",
+              "pl": "Kosze stoją obok garażu.",
+              "ru": "Контейнеры стоят рядом с гаражом.",
+              "uk": "Смітники поруч з гаражем.",
+              "lt": "Šiukšliadėžės yra šalia garažo.",
+              "_q": "Die Tonnen stehen neben der Garage. "
             }
           },
           "sichtbar": {
