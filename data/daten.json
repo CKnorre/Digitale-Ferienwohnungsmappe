@@ -31,7 +31,6 @@
       "lon": "6.80138",
       "beschreibung": {
         "en": "Holiday flat in a red-brick house on the edge of Borken, with a garden and views over the Münsterland.",
-        "de": "Willkommen in der Unterkunft \"Landglück\" . \nWir freuen uns sehr, Sie bei uns begrüßen zu dürfen. \n\nWir wünschen Ihnen einen wunderschönen Aufenthalt, \nerholsame Tage und viele schöne Momente auf dem Land. \nFühlen Sie sich wohl und genießen Sie Ihre Auszeit! ",
         "pl": "Witamy w obiekcie noclegowym „Landglück”. \nJest nam bardzo miło Państwa gościć. \n\nŻyczymy wspaniałego pobytu, \nrelaksujące dni i wiele pięknych chwil w kraju. \nPoczuj się komfortowo i ciesz się wolnym czasem!",
         "ru": "Добро пожаловать в отель «Ландглюк». \nМы очень рады приветствовать вас. \n\nЖелаем вам прекрасного отдыха, \nрасслабляющие дни и много прекрасных моментов в стране. \nЧувствуйте себя комфортно и наслаждайтесь отдыхом!",
         "uk": "Ласкаво просимо до помешкання «Landglück». \nМи дуже раді вас вітати. \n\nБажаємо вам чудового відпочинку, \nспокійні дні та багато прекрасних моментів у країні. \nВідчуйте себе комфортно та насолоджуйтесь часом!",
@@ -634,6 +633,38 @@
               "_q": "Taxi Ebbing: 02861 1414\nTaxi Menchen: 02861 8970  ( Auch für AST Taxis)\nTaxi Immel ( Flughafentransfer + Gruppenfahrten) 02861 605 443"
             },
             "telefon": "0000"
+          }
+        },
+        {
+          "id": "a0bt3fq",
+          "typ": "eigenes",
+          "sichtbar": {
+            "qr": true,
+            "link": true
+          },
+          "daten": {
+            "icon": "heart",
+            "inhalt": {
+              "de": "<p>Wichtiger Hinweis zu\nden Pferden auf dem Hof </p>\n\n<p>Die Pferde auf\nunserem Hof gehören nicht zur Gastgeberfamilie, </p>\n\n<p>sondern Sind\nEigentum separater Einsteller. </p><p><br></p>\n\n<p>Wir bitten Sie daher\nherzlich, die Pferde weder zu </p>\n\n<p>streicheln noch zu\nfüttern. </p>\n\n<p>Eine falsche\nFütterung kann bei Pferden schwere Erkrankungen und </p>\n\n<p>gesundheitliche\nSchäden verursachen. Zum Schutz und Wohl der Tiere </p>\n\n<p>bitten wir Sie,\ndiese Regel unbedingt zu beachten. </p><p><br></p>\n\n<p>Vielen Dank für Ihr\nVerständnis und Ihre Rücksichtnahme! </p>\n\n<p>Wir wünschen Ihnen\neine schöne und erholsame Zeit! </p>\n\n<p>Ihre Gastgeber -&nbsp;<span>Familie Knorre -</span><span>&nbsp;</span></p>",
+              "en": "<p>Important note about\nthe horses on the farm </p>\n\n<p>The horses on\non our farm are not part of the host family, </p>\n\n<p>but are\nProperty of separate adjusters. </p><p><br></p>\n\n<p>We therefore ask you\nwarmly, the horses neither too </p>\n\n<p>still stroking\nfeed. </p>\n\n<p>A wrong one\nFeeding can cause serious illness and disease in horses </p>\n\n<p>health\ncause damage. For the protection and well-being of animals </p>\n\n<p>we ask you,\nBe sure to follow this rule. </p><p><br></p>\n\n<p>Thank you for your\nYour understanding and consideration! </p>\n\n<p>We wish you\nhave a nice and relaxing time! </p>\n\n<p>Your hosts -&nbsp;<span>Knorre family -</span><span>&nbsp;</span></p>",
+              "pl": "<p>Ważna uwaga dot\nkonie na farmie </p>\n\n<p>Konie dalej\nw naszym gospodarstwie nie są członkami rodziny goszczącej, </p>\n\n<p>ale są\nWłaściwość oddzielnych regulatorów. </p><p><br></p>\n\n<p>Dlatego Was prosimy\nserdecznie, konie też </p>\n\n<p>nadal głaskać\nkarmić. </p>\n\n<p>Źle\nKarmienie może powodować poważne choroby i choroby u koni </p>\n\n<p>zdrowie\nspowodować uszkodzenie. W trosce o ochronę i dobrostan zwierząt </p>\n\n<p>pytamy cię,\nBe sure to follow this rule. </p><p><br></p>\n\n<p>Dziękuję za Twoje\nTwoje zrozumienie i uwaga! </p>\n\n<p>Życzymy Ci\nmiłego i relaksującego czasu! </p>\n\n<p>Twoi gospodarze -&nbsp;<span>Rodzina Knorre'ów -</span><span>&nbsp;</span></p>",
+              "ru": "<p>Важное замечание о\nлошади на ферме </p>\n\n<p>Лошади на\nна нашей ферме не являются членами принимающей семьи, </p>\n\n<p>но есть\nСобственность отдельных монтажников. </p><p><br></p>\n\n<p>Поэтому мы просим вас\nтепло, лошадям тоже </p>\n\n<p>все еще поглаживаю\nкормить. </p>\n\n<p>Неправильный\nКормление может вызвать у лошадей серьезные заболевания и недуги. </p>\n\n<p>здоровье\nнанести ущерб. Для защиты и благополучия животных </p>\n\n<p>мы просим вас,\nОбязательно соблюдайте это правило. </p><p><br></p>\n\n<p>Спасибо за ваше\nВаше понимание и внимание! </p>\n\n<p>Мы желаем вам\nприятного и спокойного времяпрепровождения! </p>\n\n<p>Ваши хозяева -&nbsp;<span>Семья Кнорре -</span><span>&nbsp;</span></p>",
+              "uk": "<p>Важлива примітка про\nконі на фермі </p>\n\n<p>Коні далі\nна нашій фермі не є частиною приймаючої родини, </p>\n\n<p>але є\nВластивість окремих наладників. </p><p><br></p>\n\n<p>Тому просимо вас\nтепло, коні також </p>\n\n<p>все ще гладить\nгодувати. </p>\n\n<p>Невірний\nГодування може спричинити серйозні захворювання та захворювання коней </p>\n\n<p>здоров'я\nзаподіяти шкоду. Для захисту та благополуччя тварин </p>\n\n<p>ми просимо вас,\nОбов'язково дотримуйтесь цього правила. </p><p><br></p>\n\n<p>Дякуємо за ваші\nВаше розуміння та увага! </p>\n\n<p>Бажаємо тобі\nприємного та спокійного проведення часу! </p>\n\n<p>Ваші господарі -&nbsp;<span>Сім'я Кнорре -</span><span>&nbsp;</span></p>",
+              "lt": "<p>Svarbi pastaba apie\narkliai ūkyje </p>\n\n<p>Arkliai ant\nmūsų ūkyje nėra priimančios šeimos nariai, </p>\n\n<p>bet yra\nAtskirų reguliatorių savybė. </p><p><br></p>\n\n<p>Todėl prašome jūsų\nšiltai, arkliai irgi ne </p>\n\n<p>vis dar glostydamas\npašarų. </p>\n\n<p>Neteisingas\nŠėrimas gali sukelti sunkias arklio ligas ir ligas </p>\n\n<p>sveikatos\nsukelti žalą. Gyvūnų apsaugai ir gerovei </p>\n\n<p>mes tavęs klausiame,\nBūtinai laikykitės šios taisyklės. </p><p><br></p>\n\n<p>Ačiū už jūsų\nJūsų supratimas ir dėmesys! </p>\n\n<p>Linkime jums\ngero ir ramaus laiko! </p>\n\n<p>Jūsų šeimininkai -&nbsp;<span>Knorre šeima -</span><span>&nbsp;</span></p>",
+              "_q": "<p>Wichtiger Hinweis zu\nden Pferden auf dem Hof </p>\n\n<p>Die Pferde auf\nunserem Hof gehören nicht zur Gastgeberfamilie, </p>\n\n<p>sondern Sind\nEigentum separater Einsteller. </p><p><br></p>\n\n<p>Wir bitten Sie daher\nherzlich, die Pferde weder zu </p>\n\n<p>streicheln noch zu\nfüttern. </p>\n\n<p>Eine falsche\nFütterung kann bei Pferden schwere Erkrankungen und </p>\n\n<p>gesundheitliche\nSchäden verursachen. Zum Schutz und Wohl der Tiere </p>\n\n<p>bitten wir Sie,\ndiese Regel unbedingt zu beachten. </p><p><br></p>\n\n<p>Vielen Dank für Ihr\nVerständnis und Ihre Rücksichtnahme! </p>\n\n<p>Wir wünschen Ihnen\neine schöne und erholsame Zeit! </p>\n\n<p>Ihre Gastgeber -&nbsp;<span>Familie Knorre -</span><span>&nbsp;</span></p>"
+            },
+            "fotos": [
+              "dateien/mxhjo2nf-1.jpg"
+            ]
+          },
+          "titel": {
+            "de": "Wichtige Infos zu den Pferden",
+            "en": "Important information about the horses",
+            "pl": "Ważne informacje o koniach",
+            "ru": "Важная информация о лошадях",
+            "uk": "Важлива інформація про коней",
+            "lt": "Svarbi informacija apie arklius",
+            "_q": "Wichtige Infos zu den Pferden"
           }
         }
       ],
