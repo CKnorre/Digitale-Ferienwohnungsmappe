@@ -53,21 +53,20 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 3. Echte Zugangsdaten (WLAN, Tresorcode) gehören Peter; nicht in Commits/Antworten wiederholen.
 4. Nach jeder Änderung diese Datei aktualisieren (Stand/Offene Punkte) und mit committen.
 
-## Stand (07.12.2026)
+## Stand (10.12.2026)
 - Alle 28 Widget-Typen, Gästeansicht, Verwaltung, QR-Codes (PNG/SVG), sichere Links mit Ablauf, Verschlüsselung: fertig und live.
 - Sprachen de, en, pl, ru, uk, lt mit Flaggen; Inhalte werden automatisch aus dem Deutschen übersetzt.
-- Bild-Upload repariert (Vorschau, HEIC-Meldung). Symbol je Widget änderbar, ~220 Icons in 8 Gruppen.
-- Jedes Widget (auch Schlüsseltresor) kann mehrere Fotos haben.
-- Aufrufstatistik gebaut; Peter muss den Cloudflare Worker noch selbst anlegen (statistik/ANLEITUNG.md) und die Adresse in den Einstellungen eintragen.
-- Bus & Bahn (`oepnv`): beliebig viele Fahrplan-Links `daten.links [{name, url}]`; altes Feld `daten.url` wird beim Öffnen im Dialog in `links` übernommen und in der Gästeansicht weiter angezeigt.
+- Bild-Upload repariert (Sofortvorschau, HEIC-Meldung, max. 1600 px). Symbol je Widget änderbar, ~220 Icons in 8 Gruppen.
+- Fotos: mehrere je Widget (`daten.fotos`) und je Listeneintrag (Feldtyp `fotos` in Restaurants, Sehenswürdigkeiten, Shopping, Events, Extras).
+- Bus & Bahn (`oepnv`): beliebig viele Fahrplan-Links `daten.links [{name, url}]`; altes `daten.url` wird beim Öffnen im Dialog übernommen.
+- Aufrufstatistik live: Peters Worker `gaestemappe-statistik.knorre34.workers.dev` (KV `ZAEHLER`) ist eingerichtet und in den Einstellungen eingetragen; `statUrl` ergänzt fehlendes `https://`.
 
 ## Offene Punkte / Ideen
-- Peter muss einmal „Veröffentlichen“ klicken, damit bestehende Inhalte in pl/ru/uk/lt übersetzt werden.
-- In der letzten Veröffentlichung fehlen deutscher Beschreibungs- und Begrüßungstext der Unterkunft (Peter gefragt).
-- Optional: echter serverseitiger Link-Ablauf – ließe sich im selben Cloudflare Worker ergänzen – Peter entscheidet.
-- Statistik: Peter muss QR-Codes neu drucken (ältere ohne `?src=qr` zählen als direkt).
-- Optional: Icon-Suche im Symbol-Auswahlfeld.
-- Optional: Fotos per Ziehen sortieren; Vollbild-Ansicht (Lightbox) statt Öffnen im neuen Tab.
+- Deutscher Beschreibungstext der Unterkunft fehlt (nur `en` vorhanden) – Peter soll ihn auf DE eintragen.
+- Restaurants: Peters zwei Fotos hängen noch am Widget statt am Eintrag – er verschiebt sie selbst.
+- QR-Code neu drucken, damit Scans als `qr` zählen (alte ohne `?src=qr` zählen als direkt).
+- Optional: echter serverseitiger Link-Ablauf im selben Cloudflare Worker – Peter entscheidet.
+- Optional: Icon-Suche; Fotos sortieren; Lightbox statt Öffnen im neuen Tab; Fallback-Übersetzung nach DE, wenn nur andere Sprachen vorhanden sind.
 
 ## Peters Wünsche (dauerhaft)
 - Pflege nur auf Deutsch, alle anderen Sprachen immer automatisch übersetzen.
