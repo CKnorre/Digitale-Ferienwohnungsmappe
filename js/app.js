@@ -137,11 +137,14 @@ async function gast(u0, tok, wid) {
     ${tx(u.begruessung) ? `<section class="greet">${par(tx(u.begruessung))}${u.gastgeber ? `<p class="sig">${esc(u.gastgeber)}</p>` : ''}</section>` : ''}
     ${glance ? `<section><h2>${t('gast.aufEinenBlick')}</h2><div class="glance">${glance}</div></section>` : ''}
     <section><h2>${t('gast.alleInfos')}</h2>
-      ${ws.length ? `<div class="tiles">${ws.map(w => `<button class="tile" data-w="${w.id}"${w.daten?.farbe && w.typ === 'pdf' ? ` style="--ic:${esc(w.daten.farbe)}"` : ''}>${icon(widgetIcon(w))}<span>${esc(widgetTitel(w))}</span></button>`).join('')}</div>` : `<p class="muted">${t('gast.leer')}</p>`}
+      ${ws.length ? '' : `<p class="muted">${t('gast.leer')}</p>`}
+      <div class="tiles">
+        ${ws.map(w => `<button class="tile" data-w="${w.id}"${w.daten?.farbe && w.typ === 'pdf' ? ` style="--ic:${esc(w.daten.farbe)}"` : ''}>${icon(widgetIcon(w))}<span>${esc(widgetTitel(w))}</span></button>`).join('')}
+        <a class="tile direkt-link" href="#direktanfrage">${icon('calendar-days')}<span>${esc(t('direkt.titel'))}</span></a>
+      </div>
     </section>
   </main>
   <footer class="foot">
-    <a class="direkt-link" href="#direktanfrage">${icon('calendar-days')}<span>${esc(t('direkt.titel'))}</span></a>
     ${e.impressumUrl ? `<a href="${esc(e.impressumUrl)}" target="_blank" rel="noopener">${t('gast.impressum')}</a>` : ''}
     ${e.datenschutzUrl ? `<a href="${esc(e.datenschutzUrl)}" target="_blank" rel="noopener">${t('gast.datenschutz')}</a>` : ''}
     <span>${esc(u.name)} · ${t('app.titel')}</span>

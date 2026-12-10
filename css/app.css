@@ -65,6 +65,7 @@ button{font:inherit;color:inherit}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:120px;padding:16px 10px;border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--sh);cursor:pointer;text-align:center;font-weight:600;font-size:15px;line-height:1.25;transition:transform .15s}
 .tile .ic{width:34px;height:34px;color:var(--green2)}
 .tile:hover{transform:translateY(-2px)}
+.tile.direkt-link{color:inherit;text-decoration:none}
 .foot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;padding:24px 18px 40px;color:var(--mute);font-size:13.5px}
 .foot a{color:inherit}
 
@@ -335,7 +336,6 @@ p.hint{margin:0 0 12px}
 .ustat-top{font-size:12.5px;margin:8px 0 0;min-height:1em}
 
 /* Öffentliche Direktanfrage */
-.foot .direkt-link{display:inline-flex;align-items:center;gap:6px;color:var(--green2);font-weight:650}
 .direkt-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;background:var(--green);color:#fff;padding:10px max(4vw,16px)}
 .direkt-kopf .langs{margin-inline-start:auto}
 .direkt-seite{max-width:1080px;margin:auto;padding:28px max(4vw,16px) 12px}
