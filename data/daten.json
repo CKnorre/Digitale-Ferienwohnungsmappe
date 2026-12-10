@@ -33,13 +33,13 @@
         "en": "Holiday flat in a red-brick house on the edge of Borken, with a garden and views over the Münsterland."
       },
       "begruessung": {
-        "en": "Welcome to the “Landglück” accommodation. \nWe wish you a pleasant stay with us.\n\nYour Knorre family",
-        "de": "Willkommen in der Unterkunft \"Landglück\" . \nWir wünschen Ihnen einen angenehmen Aufenthalt bei uns.\n\nIhre Familie Knorre\n",
-        "pl": "Witamy w obiekcie noclegowym „Landglück”. \nŻyczymy miłego pobytu u nas.\n\nTwoja rodzina Knorre",
-        "ru": "Добро пожаловать в отель «Ландглюк». \nЖелаем вам приятного пребывания у нас.\n\nВаша семья Кнорре",
-        "uk": "Ласкаво просимо до помешкання «Landglück». \nБажаємо Вам приємного відпочинку з нами.\n\nВаша сім'я Кнорре",
-        "lt": "Sveiki atvykę į „Landglück“ būstą. \nLinkime malonios viešnagės su mumis.\n\nJūsų Knorre šeima",
-        "_q": "Willkommen in der Unterkunft \"Landglück\" . \nWir wünschen Ihnen einen angenehmen Aufenthalt bei uns.\n\nIhre Familie Knorre\n"
+        "en": "Welcome to the “Landglück” accommodation. \nWe wish you a pleasant stay with us.",
+        "de": "Willkommen in der Unterkunft \"Landglück\" . \nWir wünschen Ihnen einen angenehmen Aufenthalt bei uns.",
+        "pl": "Witamy w obiekcie noclegowym „Landglück”. \nŻyczymy miłego pobytu u nas.",
+        "ru": "Добро пожаловать в отель «Ландглюк». \nЖелаем вам приятного пребывания у нас.",
+        "uk": "Ласкаво просимо до помешкання «Landglück». \nБажаємо Вам приємного відпочинку з нами.",
+        "lt": "Sveiki atvykę į „Landglück“ būstą. \nLinkime malonios viešnagės su mumis.",
+        "_q": "Willkommen in der Unterkunft \"Landglück\" . \nWir wünschen Ihnen einen angenehmen Aufenthalt bei uns."
       },
       "widgets": [
         {
@@ -83,13 +83,13 @@
           "typ": "anreise",
           "daten": {
             "beschreibung": {
-              "de": "Das Haus liegt an der Westenborkener Straße am westlichen Stadtrand von Borken. Die Einfahrt ist rechts neben der Garage.",
-              "en": "The house is on Westenborkener Straße on the western edge of Borken. The driveway is to the right of the garage.",
-              "pl": "Dom położony jest przy Westenborkener Straße, na zachodnich obrzeżach Borken. Wejście znajduje się po prawej stronie garażu.",
-              "ru": "Дом расположен на Вестенборкенерштрассе на западной окраине Боркена. Вход справа от гаража.",
-              "uk": "Будинок розташований на Westenborkener Straße на західній околиці Borken. В'їзд праворуч від гаража.",
-              "lt": "Namas yra Westenborkener Straße, vakariniame Borken pakraštyje. Įėjimas yra dešinėje nuo garažo.",
-              "_q": "Das Haus liegt an der Westenborkener Straße am westlichen Stadtrand von Borken. Die Einfahrt ist rechts neben der Garage."
+              "de": "Das Haus liegt an der Westenborkener Straße 24 am westlichen Stadtrand von Borken. Die Einfahrt ist rechts neben der Garage.",
+              "en": "The house is located at Westenborkener Straße 24 on the western outskirts of Borken. The entrance is to the right of the garage.",
+              "pl": "Dom położony jest pod adresem Westenborkener Straße 24, na zachodnich obrzeżach Borken. Wejście znajduje się po prawej stronie garażu.",
+              "ru": "The house is located at Westenborkener Straße 24 on the western outskirts of Borken. Вход справа от гаража.",
+              "uk": "Будинок розташований за адресою Westenborkener Straße 24 на західній околиці Боркена. В'їзд праворуч від гаража.",
+              "lt": "Namas yra Westenborkener Straße 24, vakariniame Borkeno pakraštyje. Įėjimas yra dešinėje nuo garažo.",
+              "_q": "Das Haus liegt an der Westenborkener Straße 24 am westlichen Stadtrand von Borken. Die Einfahrt ist rechts neben der Garage."
             }
           },
           "sichtbar": {
@@ -169,13 +169,13 @@
           "daten": {
             "regeln": [
               {
-                "de": "Nachtruhe von 22 bis 7 Uhr. Über Ihnen wohnt auch eine Familie mit Schulpflichten Kinder.",
-                "en": "Night quiet from 10 p.m. to 7 a.m. A family with school-age children also lives above you.",
-                "pl": "Cisza nocna od 22:00. do 7 rano. Nad Tobą mieszka także rodzina z dziećmi w wieku szkolnym.",
-                "ru": "Ночная тишина с 22:00. до 7 утра. Над вами также живет семья с детьми школьного возраста.",
-                "uk": "Нічна тиша з 22:00. до 7 ранку також над вами проживає сім'я з дітьми шкільного віку.",
-                "lt": "Nakties tyla nuo 22 val. iki 7 val. Virš jūsų taip pat gyvena šeima su mokyklinio amžiaus vaikais.",
-                "_q": "Nachtruhe von 22 bis 7 Uhr. Über Ihnen wohnt auch eine Familie mit Schulpflichten Kinder."
+                "de": "Wir bitten um Nachtruhe von 22 bis 7 Uhr. ",
+                "en": "We ask that you stay quiet from 10 p.m. to 7 a.m.",
+                "pl": "Prosimy o zachowanie ciszy od godziny 22:00. do 7 rano",
+                "ru": "Мы просим вас соблюдать тишину с 22:00. до 7 утра",
+                "uk": "Просимо зберігати тишу з 22:00. до 7 години ранку",
+                "lt": "Prašome tylėti nuo 22 val. iki 7 val.",
+                "_q": "Wir bitten um Nachtruhe von 22 bis 7 Uhr. "
               },
               {
                 "de": "Haustiere bitte nur nach Absprache.",
