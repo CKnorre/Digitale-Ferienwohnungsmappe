@@ -215,5 +215,6 @@
   "admin.statEinrichten": "Nustatyti statistiką (Nustatymai)",
   "admin.statistikUrl": "Statistikos adresas (Cloudflare Worker)",
   "admin.statistikHinweis": "Neprivaloma ir nemokama. Be slapukų ir be IP adresų saugojimo.",
-  "admin.anleitung": "Instrukcija"
+  "admin.anleitung": "Instrukcija",
+  "feld.fotos": "Nuotraukos"
 }

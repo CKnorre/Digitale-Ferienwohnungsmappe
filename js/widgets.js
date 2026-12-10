@@ -3,7 +3,7 @@
    check, file (Upload), geo (Koordinaten), group (Unterfelder), list (Einträge), rules (Hausregeln), hint (Hinweistext) */
 {
 const F = (n, t, extra = {}) => ({ n, t, ...extra });
-const ORT = [F('name', 'text'), F('beschreibung', 'tarea'), F('adresse', 'text'), F('entfernung', 'text'), F('telefon', 'tel'), F('url', 'url')];
+const ORT = [F('name', 'text'), F('beschreibung', 'tarea'), F('adresse', 'text'), F('entfernung', 'text'), F('telefon', 'tel'), F('url', 'url'), F('fotos', 'fotos')];
 const PRAXIS = [F('name', 'text'), F('adresse', 'text'), F('telefon', 'tel')];
 
 window.ICON_GRUPPEN = {
@@ -64,12 +64,12 @@ window.TYPEN = [
   { typ: 'restaurants', icon: 'utensils-crossed', felder: [F('beschreibung', 'tarea'), F('orte', 'list', { felder: ORT })] },
   { typ: 'sehenswuerdigkeiten', icon: 'landmark', felder: [F('beschreibung', 'tarea'), F('orte', 'list', { felder: ORT })] },
   { typ: 'shopping', icon: 'shopping-cart', felder: [F('beschreibung', 'tarea'), F('orte', 'list', { felder: ORT })] },
-  { typ: 'events', icon: 'calendar', felder: [F('beschreibung', 'tarea'), F('termine', 'list', { felder: [F('titel', 'ttext'), F('datum', 'text'), F('ort', 'text'), F('beschreibung', 'tarea'), F('url', 'url')] })] },
+  { typ: 'events', icon: 'calendar', felder: [F('beschreibung', 'tarea'), F('termine', 'list', { felder: [F('titel', 'ttext'), F('datum', 'text'), F('ort', 'text'), F('beschreibung', 'tarea'), F('url', 'url'), F('fotos', 'fotos')] })] },
   { typ: 'tresor', icon: 'key-round', felder: [F('ort', 'tarea'), F('code', 'text'), F('anleitung', 'tarea')], sichtbar: { qr: false, link: true } },
   { typ: 'rauchverbot', icon: 'cigarette-off', felder: [F('text', 'tarea')] },
   { typ: 'eigenes', icon: 'user', felder: [F('icon', 'icon'), F('inhalt', 'rich', { pflicht: 1 }), F('bild', 'file', { accept: 'image/*' }), F('url', 'url')], vorlage: { icon: 'file-text' } },
   { typ: 'link', icon: 'link', felder: [F('url', 'url', { pflicht: 1 }), F('beschreibung', 'tarea')] },
-  { typ: 'extras', icon: 'concierge-bell', felder: [F('beschreibung', 'tarea'), F('angebote', 'list', { felder: [F('name', 'ttext'), F('beschreibung', 'tarea'), F('preis', 'text')] })] },
+  { typ: 'extras', icon: 'concierge-bell', felder: [F('beschreibung', 'tarea'), F('angebote', 'list', { felder: [F('name', 'ttext'), F('beschreibung', 'tarea'), F('preis', 'text'), F('fotos', 'fotos')] })] },
   { typ: 'navigation', icon: 'navigation', felder: [F('beschreibung', 'tarea'), F('ziele', 'list', { felder: [F('name', 'ttext'), F('adresse', 'text')] })] },
 ];
 window.TYP = Object.fromEntries(TYPEN.map(d => [d.typ, d]));
@@ -114,13 +114,15 @@ function feldWert(f, v) {
     default: return '';
   }
 }
+const galerie = l => { l = (l || []).filter(Boolean); return l.length ? `<div class="galerie${l.length === 1 ? ' eins' : ''}">${l.map(f => `<a href="${esc(bildUrl(f))}" target="_blank" rel="noopener"><img src="${esc(bildUrl(f))}" alt="" loading="lazy"></a>`).join('')}</div>` : ''; };
 function eintrag(felder, it) {
   const kopf = felder.find(f => ['text', 'ttext', 'tarea'].includes(f.t));
   const tags = ['preis', 'entfernung', 'datum', 'zeit'].filter(k => it[k]).map(k => `<span class="tag">${esc(it[k])}</span>`).join('');
   let h = `<div class="item"><div class="item-h">${it.farbe ? `<i class="dot" style="background:${esc(it.farbe)}"></i>` : ''}<b>${esc(tx(it[kopf.n]))}</b>${tags}</div>`;
   for (const f of felder) {
     if (f === kopf || ['preis', 'entfernung', 'datum', 'zeit', 'farbe'].includes(f.n) || !it[f.n]) continue;
-    if (f.n === 'adresse') h += `<div class="muted">${esc(it.adresse)}</div>${kartenBtns(it.adresse)}`;
+    if (f.t === 'fotos') h += galerie(it[f.n]);
+    else if (f.n === 'adresse') h += `<div class="muted">${esc(it.adresse)}</div>${kartenBtns(it.adresse)}`;
     else if (f.t === 'tel') h += `<div class="btns">${btn(telHref(it[f.n]), 'phone', it[f.n])}</div>`;
     else if (f.t === 'text') h += `<div class="muted">${esc(it[f.n])}</div>`;
     else if (f.t === 'select') h += `<div class="muted">${esc(t('opt.' + f.n + '.' + it[f.n]))}</div>`;
@@ -193,7 +195,7 @@ window.widgetInhalt = (w, u) => {
   const def = TYP[w.typ]; if (!def) return '';
   const h = (SPEZIAL[w.typ] || (d => generisch(def, d)))(w.daten || {}, u).replace(/<div class="(btns|items)"><\/div>/g, '').trim();
   const fo = (w.daten?.fotos || []).filter(Boolean);
-  const gal = fo.length ? `<div class="galerie${fo.length === 1 ? ' eins' : ''}">${fo.map(f => `<a href="${esc(bildUrl(f))}" target="_blank" rel="noopener"><img src="${esc(bildUrl(f))}" alt="" loading="lazy"></a>`).join('')}</div>` : '';
+  const gal = galerie(fo);
   return (h + gal) || `<p class="muted">${t('gast.keineInhalte')}</p>`;
 };
 

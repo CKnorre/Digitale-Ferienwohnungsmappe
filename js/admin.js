@@ -165,6 +165,10 @@ async function linkErzeugen() {
 }
 
 /* ---------- Formularfelder ---------- */
+/* Fotos (mehrere) für ein Widget oder einen Listeneintrag; p = Pfad im Widget, z. B. daten.fotos oder daten.orte.2.fotos */
+function fotoFeld(p, arr, lbl, hinweis) {
+  return `<div class="fld full"><span class="lbl">${esc(lbl)}</span><div class="fotos-adm">${(arr || []).map((f, i) => `<figure><img src="${esc(bildUrl(f))}" alt=""><button type="button" class="icon-btn sm" data-a="foto-weg" data-k="${p}" data-n="${i}" aria-label="${t('admin.loeschen')}" title="${t('admin.loeschen')}">${icon('x')}</button></figure>`).join('')}<label class="foto-neu">${icon('image-up')}<span>${t('admin.fotosHinzu')}</span><input type="file" accept="image/*" multiple data-a="fotos" data-k="${p}" hidden></label></div>${hinweis ? `<small class="muted">${esc(hinweis)}</small>` : ''}</div>`;
+}
 function feld(f, basis, wert, ph = '', lblX) {
   const p = (basis ? basis + '.' : '') + f.n, lbl = (lblX || t('feld.' + f.n)) + (f.pflicht ? ' *' : ''), id = 'f-' + p.replace(/\./g, '-');
   const trans = ['ttext', 'tarea', 'rich'].includes(f.t);
@@ -174,6 +178,7 @@ function feld(f, basis, wert, ph = '', lblX) {
   const max = f.max ? ` maxlength="${f.max}"` : '';
   switch (f.t) {
     case 'hint': return feldHinweis(f.n);
+    case 'fotos': return fotoFeld(p, wert, lbl);
     case 'tarea': return `<div class="fld full">${lab}<textarea id="${id}" rows="3" data-k="${p}" data-tr="1"${max} placeholder="${esc(phTr)}">${esc(v)}</textarea>${f.max ? `<small class="muted">${t('admin.maxZeichen', { n: f.max })}</small>` : ''}</div>`;
     case 'select': return `<div class="fld">${lab}<select id="${id}" data-k="${p}">${f.optionen.map(o => `<option value="${o}"${o === v ? ' selected' : ''}>${esc(f.roh ? o : t('opt.' + f.n + '.' + (o || 'leer')))}</option>`).join('')}</select></div>`;
     case 'check': { const h = t('chk.' + f.n); return `<div class="fld full"><label class="chk"><input type="checkbox" data-k="${p}"${v ? ' checked' : ''}><span><b>${esc(lbl)}</b>${h.startsWith('chk.') ? '' : `<small>${esc(h)}</small>`}</span></label></div>`; }
@@ -273,7 +278,7 @@ function dialogInhalt() {
     <div class="sheet-body">${sprachTabs()}<div class="grid">
       ${feld({ n: 'titel', t: 'ttext', pflicht: titelPflicht }, '', w.titel, titelPflicht ? t('ph.titel_' + w.typ) : t('typ.' + w.typ), w.typ === 'geraete' ? t('feld.geraetName') : titelPflicht ? t('feld.titel') : t('admin.eigenerTitel'))}
       ${def.felder.map(f => feld(f, 'daten', w.daten?.[f.n], f.n === 'adresse' ? u.adresse : '')).join('')}
-      <div class="fld full"><span class="lbl">${t('admin.fotos')}</span><div class="fotos-adm">${(w.daten?.fotos || []).map((f, i) => `<figure><img src="${esc(bildUrl(f))}" alt=""><button type="button" class="icon-btn sm" data-a="foto-weg" data-n="${i}" aria-label="${t('admin.loeschen')}" title="${t('admin.loeschen')}">${icon('x')}</button></figure>`).join('')}<label class="foto-neu">${icon('image-up')}<span>${t('admin.fotosHinzu')}</span><input type="file" accept="image/*" multiple data-a="fotos" hidden></label></div><small class="muted">${t('admin.fotosText')}</small></div>
+      ${fotoFeld('daten.fotos', w.daten?.fotos, t('admin.fotos'), t('admin.fotosText'))}
       ${def.felder.some(f => f.t === 'icon') ? '' : `<details class="full ico-wahl"${A.icoOffen ? ' open' : ''}><summary>${icon(widgetIcon(w))}<span>${t('admin.iconAendern')}</span></summary>${feld({ n: 'icon', t: 'icon', std: def.icon }, 'daten', w.daten?.icon)}</details>`}
       <fieldset class="full vis-box"><legend>${t('admin.sichtbarkeit')}</legend>
         <label class="chk"><input type="checkbox" data-a="vis" value="qr"${s.qr ? ' checked' : ''}><span><b>${t('admin.visQr')}</b><small>${t('admin.visQrText')}</small></span></label>
@@ -471,7 +476,7 @@ function binden() {
     if (a === 'fotos' && el.files.length && A.edit) {
       const w = A.edit.w, fs = [...el.files]; el.value = '';
       for (const f of fs) {
-        try { const pfad = await hochladen(f); ((w.daten ||= {}).fotos ||= []).push(pfad); if (A.edit?.w === w) zeigeDialog(true); }
+        try { const pfad = await hochladen(f), k = el.dataset.k || 'daten.fotos'; setP(w, k, [...(getP(w, k) || []), pfad]); if (A.edit?.w === w) zeigeDialog(true); }
         catch (err) { console.error(err); toast(t('admin.uploadFehler', { fehler: err.message || '' })); }
       }
       return;
@@ -514,7 +519,7 @@ function binden() {
       case 'link-neu': return linkErzeugen();
       case 'token-neu': return scharf(b, () => { setzeToken(u.id, neuesToken()); delete u.links; geaendert(); render(); toast(t('admin.neuerSchluesselOk')); });
       case 'gesperrt': return toast(t('admin.gesperrtText'));
-      case 'foto-weg': A.edit?.w.daten?.fotos?.splice(+b.dataset.n, 1); return zeigeDialog(true);
+      case 'foto-weg': if (A.edit) getP(A.edit.w, b.dataset.k || 'daten.fotos')?.splice(+b.dataset.n, 1); return zeigeDialog(true);
       case 'neu': {
         let id = slug(t('admin.neuName')), n = 2; while (S.daten.unterkuenfte.some(x => x.id === id)) id = slug(t('admin.neuName')) + '-' + n++;
         S.daten.unterkuenfte.push({ id, name: t('admin.neuName'), adresse: '', bild: '', lat: '', lon: '', widgets: ['wlan', 'checkin', 'anreise', 'wetter', 'kontakt', 'hausregeln', 'notfall'].map(neuWidget) });

@@ -215,5 +215,6 @@
   "admin.statEinrichten": "Skonfiguruj statystyki (Ustawienia)",
   "admin.statistikUrl": "Adres statystyk (Cloudflare Worker)",
   "admin.statistikHinweis": "Opcjonalne i bezpłatne. Bez plików cookie i bez zapisywania adresów IP.",
-  "admin.anleitung": "Instrukcja"
+  "admin.anleitung": "Instrukcja",
+  "feld.fotos": "Zdjęcia"
 }

@@ -215,5 +215,6 @@
   "admin.statEinrichten": "Налаштувати статистику (Налаштування)",
   "admin.statistikUrl": "Адреса статистики (Cloudflare Worker)",
   "admin.statistikHinweis": "За бажанням і безкоштовно. Без cookie і без збереження IP-адрес.",
-  "admin.anleitung": "Інструкція"
+  "admin.anleitung": "Інструкція",
+  "feld.fotos": "Фото"
 }

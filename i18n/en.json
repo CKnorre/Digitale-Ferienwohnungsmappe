@@ -403,5 +403,6 @@
   "admin.statEinrichten": "Set up statistics (Settings)",
   "admin.statistikUrl": "Statistics address (Cloudflare Worker)",
   "admin.statistikHinweis": "Optional and free. Counts QR scans, secure-link visits and opened widgets, without cookies and without storing IP addresses.",
-  "admin.anleitung": "Guide"
+  "admin.anleitung": "Guide",
+  "feld.fotos": "Photos"
 }
