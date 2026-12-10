@@ -121,16 +121,18 @@
             },
             "code": "0000",
             "anleitung": {
-              "de": "Klappe vorsichtig nach unten aufmachen. \nZahlen durch festes drücken der Tasten einstellen, Rad drehen (im Uhrzeigersinn) , Schlüssel entnehmen.\n\nDanach einfach das Zahlenfeld wieder hochklappen , einrasten lassen Rad drehen (gegen den Uhrzeigersinn)\nKlappe vorsichtig wieder nach oben zumachen.",
-              "en": "Carefully open the flap downwards. \nSet numbers by pressing the buttons firmly, turn the wheel (clockwise), remove the key.\n\nThen simply fold up the number field again, let it click into place and turn the wheel (counterclockwise).\nCarefully close the flap back up.",
-              "pl": "Ostrożnie otwórz klapkę w dół. \nUstaw cyfry mocno naciskając przyciski, obróć pokrętło (zgodnie z ruchem wskazówek zegara), wyjmij klucz.\n\nNastępnie wystarczy ponownie złożyć pole liczbowe, zatrzasnąć się na swoim miejscu i obrócić koło (w kierunku przeciwnym do ruchu wskazówek zegara).\nOstrożnie zamknij klapkę z powrotem.",
-              "ru": "Осторожно откройте клапан вниз. \nУстановите цифры, плотно нажав кнопки, поверните колесо (по часовой стрелке), выньте ключ.\n\nЗатем просто снова сложите числовое поле, дайте ему защелкнуться и поверните колесо (против часовой стрелки).\nОсторожно закройте клапан обратно.",
-              "uk": "Обережно відкрийте клапан донизу. \nВстановіть цифри, сильно натиснувши на кнопки, поверніть колесо (за годинниковою стрілкою), вийміть ключ.\n\nПотім просто знову складіть числове поле, дайте йому клацнути на місці та поверніть колесо (проти годинникової стрілки).\nОбережно закрийте клапан назад.",
-              "lt": "Atsargiai atidarykite dangtelį žemyn. \nTvirtai paspausdami mygtukus nustatykite skaičius, pasukite ratuką (pagal laikrodžio rodyklę), ištraukite raktelį.\n\nTada tiesiog vėl sulenkite skaičių laukelį, leiskite jam užsifiksuoti ir pasukite ratuką (prieš laikrodžio rodyklę).\nAtsargiai uždarykite dangtelį atgal.",
-              "_q": "Klappe vorsichtig nach unten aufmachen. \nZahlen durch festes drücken der Tasten einstellen, Rad drehen (im Uhrzeigersinn) , Schlüssel entnehmen.\n\nDanach einfach das Zahlenfeld wieder hochklappen , einrasten lassen Rad drehen (gegen den Uhrzeigersinn)\nKlappe vorsichtig wieder nach oben zumachen."
+              "de": "Klappe vorsichtig nach unten aufmachen. \nZahlen durch festes drücken der Tasten einstellen, Rad drehen (im Uhrzeigersinn) , Schlüssel entnehmen.\n\nDanach einfach das Zahlenfeld wieder hochklappen , einrasten lassen Rad drehen (gegen den Uhrzeigersinn)\nKlappe vorsichtig wieder nach oben zumachen.\n\nBeim Ausschecken Schlüssel bitte wieder im Tresor hinterlegen. ",
+              "en": "Carefully open the flap downwards. \nSet numbers by pressing the buttons firmly, turn the wheel (clockwise), remove the key.\n\nThen simply fold up the number field again, let it click into place and turn the wheel (counterclockwise).\nCarefully close the flap back up.\n\nWhen checking out, please leave the key back in the safe.",
+              "pl": "Ostrożnie otwórz klapkę w dół. \nUstaw cyfry mocno naciskając przyciski, obróć pokrętło (zgodnie z ruchem wskazówek zegara), wyjmij klucz.\n\nNastępnie wystarczy ponownie złożyć pole liczbowe, zatrzasnąć się na swoim miejscu i obrócić koło (w kierunku przeciwnym do ruchu wskazówek zegara).\nOstrożnie zamknij klapkę z powrotem.\n\nPodczas wymeldowania prosimy o pozostawienie klucza w sejfie.",
+              "ru": "Осторожно откройте клапан вниз. \nУстановите цифры, плотно нажав кнопки, поверните колесо (по часовой стрелке), выньте ключ.\n\nЗатем просто снова сложите числовое поле, дайте ему защелкнуться и поверните колесо (против часовой стрелки).\nОсторожно закройте клапан обратно.\n\nПри выезде, пожалуйста, оставьте ключ обратно в сейфе.",
+              "uk": "Обережно відкрийте клапан донизу. \nВстановіть цифри, сильно натиснувши на кнопки, поверніть колесо (за годинниковою стрілкою), вийміть ключ.\n\nПотім просто знову складіть числове поле, дайте йому клацнути на місці та поверніть колесо (проти годинникової стрілки).\nОбережно закрийте клапан назад.\n\nПід час виїзду залиште ключ у сейфі.",
+              "lt": "Atsargiai atidarykite dangtelį žemyn. \nTvirtai paspausdami mygtukus nustatykite skaičius, pasukite ratuką (pagal laikrodžio rodyklę), ištraukite raktelį.\n\nTada tiesiog vėl sulenkite skaičių laukelį, leiskite jam užsifiksuoti ir pasukite ratuką (prieš laikrodžio rodyklę).\nAtsargiai uždarykite dangtelį atgal.\n\nIšsiregistruodami palikite raktą atgal į seifą.",
+              "_q": "Klappe vorsichtig nach unten aufmachen. \nZahlen durch festes drücken der Tasten einstellen, Rad drehen (im Uhrzeigersinn) , Schlüssel entnehmen.\n\nDanach einfach das Zahlenfeld wieder hochklappen , einrasten lassen Rad drehen (gegen den Uhrzeigersinn)\nKlappe vorsichtig wieder nach oben zumachen.\n\nBeim Ausschecken Schlüssel bitte wieder im Tresor hinterlegen. "
             },
             "fotos": [
-              "dateien/mxdcekn8-9.jpg"
+              "dateien/mxdcekn8-9.jpg",
+              "dateien/mxhhqtu9-2.jpg",
+              "dateien/mxhhqzs3-1.jpg"
             ]
           },
           "sichtbar": {
