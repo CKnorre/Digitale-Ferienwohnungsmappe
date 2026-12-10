@@ -103,10 +103,11 @@ async function anfrageSenden(req, env) {
   try { anfrage = JSON.parse(await begrenztLesen(req.body, 8192)); }
   catch { return antwort({ ok: false }, 400); }
   if (!anfrage || typeof anfrage !== 'object') return antwort({ ok: false }, 400);
-  const { anreise, abreise, personen, name, email, nachricht } = anfrage;
+  const { anreise, abreise, personen, name, email, telefon = '', nachricht } = anfrage;
   if (!datumGueltig(anreise) || !datumGueltig(abreise) || anreise < BERLIN.format(new Date()) || anreise >= abreise ||
       typeof personen !== 'string' || !/^[1-9]\d?$/.test(personen) ||
       typeof name !== 'string' || !name.trim() || name.length > 100 || /[\r\n]/.test(name) ||
+      typeof telefon !== 'string' || telefon.length > 40 || /[\r\n]/.test(telefon) ||
       typeof email !== 'string' || !emailGueltig(email) || typeof nachricht !== 'string' || nachricht.length > 1200) {
     return antwort({ ok: false }, 400);
   }
@@ -115,7 +116,8 @@ async function anfrageSenden(req, env) {
     await env.MAIL.send({
       from: env.MAIL_VON, to: EMPFAENGER, replyTo: email, subject: BETREFF,
       text: ['Anreise: ' + anreise, 'Abreise: ' + abreise, 'Personen: ' + personen,
-        'Name: ' + name, 'E-Mail: ' + email, '', nachricht].join('\n'),
+        'Name: ' + name, 'E-Mail: ' + email,
+        ...(telefon ? ['Telefon: ' + telefon] : []), '', nachricht].join('\n'),
     });
     return antwort({ ok: true });
   } catch { return antwort({ ok: false }, 502); }

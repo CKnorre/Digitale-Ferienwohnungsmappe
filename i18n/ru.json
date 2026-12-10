@@ -236,6 +236,7 @@
   "direkt.abreise": "Выезд",
   "direkt.personen": "Гостей",
   "direkt.name": "Имя",
+  "direkt.telefon": "Номер телефона (необязательно)",
   "direkt.email": "Электронная почта",
   "direkt.nachricht": "Сообщение (необязательно)",
   "direkt.datennutzung": "Мы используем ваши данные, чтобы ответить на запрос.",

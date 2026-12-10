@@ -18,7 +18,7 @@ window.direktWorkerUrl = wert => {
 };
 
 function formular() {
-  const feld = (name, attribute) => `<label class="fld"><span>${text(name)}</span><input name="${name}" ${attribute} required></label>`;
+  const feld = (name, attribute, pflicht = true) => `<label class="fld"><span>${text(name)}</span><input name="${name}" ${attribute}${pflicht ? ' required' : ''}></label>`;
   return `<section class="panel direkt-panel" aria-labelledby="direkt-formtitel">
     <h2 id="direkt-formtitel">${text('formTitel')}</h2>
     <p><strong>${text('rabatt')}</strong></p>
@@ -30,6 +30,7 @@ function formular() {
         ${feld('name', 'autocomplete="name" maxlength="100"')}
       </div>
       ${feld('email', 'type="email" autocomplete="email" maxlength="254"')}
+      ${feld('telefon', 'type="tel" autocomplete="tel" maxlength="40"', false)}
       <label class="fld"><span>${text('nachricht')}</span><textarea name="nachricht" rows="3" maxlength="1200"></textarea></label>
       <p class="muted small">${text('datennutzung')}</p>
       <div class="btns">
@@ -80,7 +81,8 @@ function mailLink(daten) {
   const zeilen = [
     'Direktanfrage FeWo Landglück', '',
     'Anreise: ' + daten.anreise, 'Abreise: ' + daten.abreise, 'Personen: ' + daten.personen,
-    'Name: ' + daten.name, 'E-Mail: ' + daten.email, '', daten.nachricht,
+    'Name: ' + daten.name, 'E-Mail: ' + daten.email,
+    ...(daten.telefon ? ['Telefon: ' + daten.telefon] : []), '', daten.nachricht,
   ];
   return 'mailto:' + EMPFAENGER + '?subject=' + encodeURIComponent(BETREFF) + '&body=' + encodeURIComponent(zeilen.join('\r\n'));
 }
