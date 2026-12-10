@@ -65,7 +65,8 @@ button{font:inherit;color:inherit}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:120px;padding:16px 10px;border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--sh);cursor:pointer;text-align:center;font-weight:600;font-size:15px;line-height:1.25;transition:transform .15s}
 .tile .ic{width:34px;height:34px;color:var(--green2)}
 .tile:hover{transform:translateY(-2px)}
-.tile.direkt-link{color:inherit;text-decoration:none}
+.tile.direkt-link{background:var(--green);color:#fff;text-decoration:none}
+.tile.direkt-link .ic{color:inherit}
 .foot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;padding:24px 18px 40px;color:var(--mute);font-size:13.5px}
 .foot a{color:inherit}
 

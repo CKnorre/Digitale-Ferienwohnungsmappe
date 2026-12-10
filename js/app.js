@@ -139,8 +139,8 @@ async function gast(u0, tok, wid) {
     <section><h2>${t('gast.alleInfos')}</h2>
       ${ws.length ? '' : `<p class="muted">${t('gast.leer')}</p>`}
       <div class="tiles">
-        ${ws.map(w => `<button class="tile" data-w="${w.id}"${w.daten?.farbe && w.typ === 'pdf' ? ` style="--ic:${esc(w.daten.farbe)}"` : ''}>${icon(widgetIcon(w))}<span>${esc(widgetTitel(w))}</span></button>`).join('')}
         <a class="tile direkt-link" href="#direktanfrage">${icon('calendar-days')}<span>${esc(t('direkt.titel'))}</span></a>
+        ${ws.map(w => `<button class="tile" data-w="${w.id}"${w.daten?.farbe && w.typ === 'pdf' ? ` style="--ic:${esc(w.daten.farbe)}"` : ''}>${icon(widgetIcon(w))}<span>${esc(widgetTitel(w))}</span></button>`).join('')}
       </div>
     </section>
   </main>
