@@ -16,7 +16,8 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 ## Dateien
 | Datei | Inhalt |
 |---|---|
-| `index.html` | lädt `lib/qrcode.js`, `js/icons.js`, `js/regeln.js`, `js/widgets.js`, `js/app.js`, `js/admin.js` (Reihenfolge wichtig) |
+| `index.html` | lädt `lib/qrcode.js`, `js/icons.js`, `js/regeln.js`, `js/widgets.js`, `js/direkt.js`, `js/app.js`, `js/admin.js` (Reihenfolge wichtig) |
+| `js/direkt.js`, `direktanfrage/worker.js`, `direktanfrage/ANLEITUNG.md` | Öffentliche Direktanfrage, Monatskalender und separater Cloudflare Worker für Booking-iCal und optionalen Mailversand |
 | `js/app.js` | Kern: Zustand `S`, Routing per Hash, Gästeansicht, i18n (`t`, `tx`), Verschlüsselung, Sprachwahl mit Flaggen (`flagge`), `bildUrl` |
 | `js/widgets.js` | `TYPEN`/`TYP` (28 Widget-Typen mit Feldern), `ICON_GRUPPEN`, HTML-Sanitizer `sauber`, Renderer `SPEZIAL`, `widgetIcon/-Titel/-Inhalt`, Wetter |
 | `js/admin.js` | Verwaltung: Dashboard, Unterkunft bearbeiten, Widget-Dialog `#wdlg`, Links-Dialog, Einstellungen, QR-Seite, Upload, Veröffentlichen, Auto-Übersetzung |
@@ -29,7 +30,7 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 | `dateien/` | hochgeladene Bilder/PDFs (per GitHub-API) |
 
 ## Routen (Hash)
-`#<id>` Gästeansicht · `#<id>--k<token>` sicherer Link · `#<id>--w-<widgetId>` direkt ein Widget (Geräte-QR) ·
+`#direktanfrage` (öffentlich, ohne Gast-Link) · `#<id>` Gästeansicht · `#<id>--k<token>` sicherer Link · `#<id>--w-<widgetId>` direkt ein Widget (Geräte-QR) ·
 `#verwaltung` · `#einstellungen` · `#bearbeiten-<id>` · `#qr-<id>[--w-<wid>]`. Aktuelle Unterkunft-ID: `unterkunft`.
 
 ## Konventionen
@@ -62,8 +63,10 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - Aufrufstatistik live: Peters Worker `gaestemappe-statistik.knorre34.workers.dev` (KV `ZAEHLER`) ist eingerichtet und in den Einstellungen eingetragen; `statUrl` ergänzt fehlendes `https://`.
 - Bewertungen: „Anregungen / Verbesserungsvorschläge“ öffnet direkt eine E-Mail mit Empfänger und Betreff.
 - Pferdekopf aus Lucide Lab unter „Natur & Umgebung“, mit Namen in allen sechs Sprachen.
+- Direktanfrage mit Monatskalender, teilbarem öffentlichem Link, sechs Sprachen und E-Mail an Landglück. Bei aktivem E-Mail-Versand im Worker sendet das Formular im Browser, sonst öffnet es einen Entwurf.
 
 ## Offene Punkte / Ideen
+- Peter richtet den separaten Direktanfrage-Worker ein, hinterlegt den Booking-iCal-Link geschützt und veröffentlicht die öffentliche Worker-Adresse. Eine Test-Sperre im Extranet und eine Testanfrage prüfen. Anleitung unter `direktanfrage/ANLEITUNG.md`.
 - Bei einer neuen E-Mail-Adresse der Ferienwohnung den Empfänger für Anregungen in `js/widgets.js` aktualisieren.
 - Deutscher Beschreibungstext der Unterkunft fehlt (nur `en` vorhanden) – Peter soll ihn auf DE eintragen.
 - Restaurants: Peters zwei Fotos hängen noch am Widget statt am Eintrag – er verschiebt sie selbst.

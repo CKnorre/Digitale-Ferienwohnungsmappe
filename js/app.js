@@ -141,6 +141,7 @@ async function gast(u0, tok, wid) {
     </section>
   </main>
   <footer class="foot">
+    <a class="direkt-link" href="#direktanfrage">${icon('calendar-days')}<span>${esc(t('direkt.titel'))}</span></a>
     ${e.impressumUrl ? `<a href="${esc(e.impressumUrl)}" target="_blank" rel="noopener">${t('gast.impressum')}</a>` : ''}
     ${e.datenschutzUrl ? `<a href="${esc(e.datenschutzUrl)}" target="_blank" rel="noopener">${t('gast.datenschutz')}</a>` : ''}
     <span>${esc(u.name)} · ${t('app.titel')}</span>
@@ -177,6 +178,7 @@ window.render = () => {
   const us = S.daten.unterkuenfte;
   if (!$('#sheet[open]') && !$('dialog[open]')) window.scrollTo(0, 0);
   document.body.className = '';
+  if (h === 'direktanfrage') return direktAnsicht(app, sprachWahl(), us[0] ? '#' + encodeURIComponent(us[0].id) : '#');
   if (h === 'verwaltung' || h === 'einstellungen' || h.startsWith('bearbeiten-') || h.startsWith('qr-')) { document.body.className = 'is-admin'; return admin(h); }
   const { id, tok, wid } = teileHash(h);
   const u = us.find(x => x.id === id) || (!h || us.length === 1 ? us[0] : null);

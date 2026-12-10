@@ -4,7 +4,7 @@ const app = $('#app');
 const A = { inhalt: null, wlanQr: false, edit: null, link: null, radius: 15 };
 const clone = o => structuredClone(o);
 const slug = s => String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/-{2,}/g, '-').replace(/^-|-$/g, '') || 'unterkunft';
-const RESERVIERT = ['verwaltung', 'einstellungen'];
+const RESERVIERT = ['verwaltung', 'einstellungen', 'direktanfrage'];
 const uid = () => Math.random().toString(36).slice(2, 9);
 const std = () => S.daten.einstellungen.standardSprache || 'de';
 const tr = (v, l) => v && typeof v === 'object' ? (v[l] || '') : (l === std() ? (v || '') : '');
@@ -305,6 +305,11 @@ function einstellungen() {
       <div class="fld"><label for="s-imp">${t('admin.impressumUrl')}</label><input id="s-imp" type="url" data-s="impressumUrl" value="${esc(e.impressumUrl)}"></div>
       <div class="fld"><label for="s-ds">${t('admin.datenschutzUrl')}</label><input id="s-ds" type="url" data-s="datenschutzUrl" value="${esc(e.datenschutzUrl)}"></div>
       <div class="fld full"><label for="s-stat">${t('admin.statistikUrl')}</label><input id="s-stat" type="url" data-s="statistikUrl" value="${esc(e.statistikUrl)}" placeholder="https://gaestemappe-statistik.NAME.workers.dev/"><small class="muted">${t('admin.statistikHinweis')} <a href="https://github.com/${esc(gh.owner || 'CKnorre')}/${esc(gh.repo || 'Digitale-Ferienwohnungsmappe')}/blob/main/statistik/ANLEITUNG.md" target="_blank" rel="noopener">${t('admin.anleitung')}</a></small></div>
+      <div class="fld full">
+        <label for="s-direkt">${t('direkt.workerTitel')}</label>
+        <input id="s-direkt" type="url" data-a="direkt-worker" value="${esc(direktWorkerUrl(e.direktWorkerUrl))}" placeholder="https://landglueck-direktanfrage.NAME.workers.dev">
+        <small class="muted">${t('direkt.workerHinweis')} <a href="https://github.com/CKnorre/Digitale-Ferienwohnungsmappe/blob/main/direktanfrage/ANLEITUNG.md" target="_blank" rel="noopener">${t('admin.anleitung')}</a></small>
+      </div>
     </div></section>
     <section class="panel"><h2>${t('admin.sprachen')}</h2><div class="grid">
       <div class="fld"><label for="s-std">${t('admin.standardSprache')}</label><select id="s-std" data-s="standardSprache">${sprachen().map(c => `<option value="${c}"${c === std() ? ' selected' : ''}>${esc(S.texte[c]._name)}</option>`).join('')}</select></div>
@@ -456,6 +461,16 @@ function binden() {
       if (o === aktU()) { geaendert(); if (el.dataset.k === 'name') $('.adm-bar h1').textContent = el.value; }
       if (el.type === 'color') el.nextElementSibling.value = el.value;
     }
+    if (el.dataset.a === 'direkt-worker') {
+      const url = direktWorkerUrl(el.value);
+      if (el.value.trim() && !url) {
+        el.setCustomValidity(t('direkt.workerUngueltig'));
+        return;
+      }
+      el.setCustomValidity('');
+      S.daten.einstellungen.direktWorkerUrl = url;
+      geaendert();
+    }
     if (el.dataset.s) { S.daten.einstellungen[el.dataset.s] = el.value.trim(); geaendert(); }
     if (el.dataset.g) { S.daten.einstellungen.github[el.dataset.g] = el.value.trim(); geaendert(); }
     if (el.dataset.a === 'token') ls.set('gm-gh-token', el.value.trim() || null);
@@ -464,6 +479,11 @@ function binden() {
   };
   app.onchange = async e => {
     const el = e.target, a = el.dataset.a, u = aktU();
+    if (a === 'direkt-worker') {
+      if (!el.reportValidity()) return;
+      el.value = direktWorkerUrl(el.value);
+      return;
+    }
     if (el.dataset.k && el.type === 'radio') { setP(ziel(el), el.dataset.k, el.value); A.icoOffen = !!el.closest('.ico-wahl'); return zeigeDialog(true); }
     if (el.dataset.k && el.type === 'checkbox') { setP(ziel(el), el.dataset.k, el.checked); return; }
     if (a === 'vis') { const w = A.edit.w; w.sichtbar = { ...sichtbar(w), [el.value]: el.checked }; delete w.aktiv; }

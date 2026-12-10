@@ -333,3 +333,37 @@ p.hint{margin:0 0 12px}
 .ustat-z{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px}
 .ustat-z b{display:block;font-size:22px;line-height:1.2}.ustat-z span{font-size:12.5px;color:var(--muted,#667)}
 .ustat-top{font-size:12.5px;margin:8px 0 0;min-height:1em}
+
+/* Öffentliche Direktanfrage */
+.foot .direkt-link{display:inline-flex;align-items:center;gap:6px;color:var(--green2);font-weight:650}
+.direkt-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;background:var(--green);color:#fff;padding:10px max(4vw,16px)}
+.direkt-kopf .langs{margin-inline-start:auto}
+.direkt-seite{max-width:1080px;margin:auto;padding:28px max(4vw,16px) 12px}
+.direkt-einleitung{margin-bottom:20px}
+.direkt-einleitung p{margin:0 0 6px}
+.direkt-einleitung h1{font-size:clamp(25px,5vw,41px)}
+.direkt-teilen{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:12px}
+.direkt-teilen input{flex-basis:100%}
+.direkt-spalten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}
+.direkt-panel{margin:0}
+.direkt-panel p{margin:10px 0 0}
+.direkt-panel [hidden]{display:none}
+.direkt-monat{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center}
+.direkt-monat h2{font-size:19px}
+.direkt-kalendertage{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:10px 0 12px}
+.direkt-wochentag{font-size:12px;color:var(--mute);padding:3px 0}
+.direkt-tag{display:grid;place-items:center;min-height:33px;border-radius:7px;font-size:14px}
+.direkt-tag.vergangen,.direkt-tag.unbekannt{color:var(--mute);background:var(--bg)}
+.direkt-kalender .frei{background:var(--tint);color:var(--green2)}
+.direkt-kalender .belegt{background:repeating-linear-gradient(135deg,var(--card) 0 3px,var(--line) 3px 5px);color:var(--ink);text-decoration:line-through}
+.direkt-legende{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}
+.direkt-legende span{padding:2px 6px;border-radius:5px}
+.direkt-legende .belegt{text-decoration:none}
+.direkt-form{display:grid;gap:10px;margin-top:12px}
+.direkt-felder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.direkt-form input,.direkt-form textarea{width:100%;min-width:0}
+.direkt-form .btns,.direkt-form p{margin:0}
+.direkt-form button{white-space:normal}
+.direkt-form button:disabled{opacity:.55;cursor:default}
+.direkt-formstatus:empty{display:none}
+@media(max-width:700px){.direkt-spalten{grid-template-columns:minmax(0,1fr);gap:14px}}
