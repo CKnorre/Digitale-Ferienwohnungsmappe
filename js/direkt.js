@@ -21,6 +21,7 @@ function formular() {
   const feld = (name, attribute) => `<label class="fld"><span>${text(name)}</span><input name="${name}" ${attribute} required></label>`;
   return `<section class="panel direkt-panel" aria-labelledby="direkt-formtitel">
     <h2 id="direkt-formtitel">${text('formTitel')}</h2>
+    <p><strong>${text('rabatt')}</strong></p>
     <p>${text('unverbindlich')}</p>
     <form class="direkt-form">
       <div class="direkt-felder">

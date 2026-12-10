@@ -230,6 +230,7 @@
   "direkt.offline": "Dane o dostępności są chwilowo niedostępne. Nadal możesz zapytać o wybrany termin.",
   "direkt.stand": "Ostatnie sprawdzenie: {zeit} (czas lokalny). Dostępność potwierdzimy osobiście.",
   "direkt.formTitel": "Zapytaj o pobyt",
+  "direkt.rabatt": "Rezerwując bezpośrednio, oszczędzasz 5% w porównaniu z ceną tego samego pobytu na Booking.com.",
   "direkt.unverbindlich": "Podaj preferowany termin. Odpowiemy osobiście, podając cenę i dostępność. Zapytanie jest niezobowiązujące.",
   "direkt.anreise": "Przyjazd",
   "direkt.abreise": "Wyjazd",

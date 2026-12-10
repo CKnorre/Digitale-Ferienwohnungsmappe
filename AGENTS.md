@@ -63,11 +63,11 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - Aufrufstatistik live: Peters Worker `gaestemappe-statistik.knorre34.workers.dev` (KV `ZAEHLER`) ist eingerichtet und in den Einstellungen eingetragen; `statUrl` ergänzt fehlendes `https://`.
 - Bewertungen: „Anregungen / Verbesserungsvorschläge“ öffnet direkt eine E-Mail mit Empfänger und Betreff.
 - Pferdekopf aus Lucide Lab unter „Natur & Umgebung“, mit Namen in allen sechs Sprachen.
-- Direktanfrage als erste, grün hervorgehobene Kachel unter „Alles für Ihren Aufenthalt“, mit Monatskalender, teilbarem öffentlichem Link, sechs Sprachen und E-Mail an Landglück. Bei aktivem E-Mail-Versand im Worker sendet das Formular im Browser, sonst öffnet es einen Entwurf.
+- Direktanfrage als erste, grün hervorgehobene Kachel unter „Alles für Ihren Aufenthalt“, mit Monatskalender, teilbarem öffentlichem Link, sechs Sprachen und E-Mail an Landglück. Das Formular nennt 5 % Rabatt gegenüber demselben Aufenthalt auf Booking.com. Bei aktivem E-Mail-Versand im Worker sendet das Formular im Browser, sonst öffnet es einen Entwurf.
 - Cloudflare-Worker für Direktanfragen eingerichtet und öffentliche Adresse über die Verwaltung veröffentlicht. Das Anfrageformular öffnet derzeit einen E-Mail-Entwurf.
 
 ## Offene Punkte / Ideen
-- Booking.com zeigt den Kalenderexport als „Wird aktiviert“. Sobald der Export aktiv ist, über die erste Kachel der Gästeansicht den Kalenderabruf und eine manuelle Sperre kontrollieren. Versand direkt im Browser kann bei Bedarf nach `direktanfrage/ANLEITUNG.md` eingerichtet werden.
+- Der Booking-Kalender liefert noch keine Belegung. Sobald der Export aktiv ist, über die erste Kachel der Gästeansicht den Kalenderabruf und eine manuelle Sperre kontrollieren. Versand direkt im Browser kann bei Bedarf nach `direktanfrage/ANLEITUNG.md` eingerichtet werden.
 - Bei einer neuen E-Mail-Adresse der Ferienwohnung den Empfänger für Anregungen in `js/widgets.js` aktualisieren.
 - Deutscher Beschreibungstext der Unterkunft fehlt (nur `en` vorhanden) – Peter soll ihn auf DE eintragen.
 - Restaurants: Peters zwei Fotos hängen noch am Widget statt am Eintrag – er verschiebt sie selbst.
