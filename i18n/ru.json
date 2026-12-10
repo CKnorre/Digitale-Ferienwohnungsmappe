@@ -196,6 +196,7 @@
   "opt.plattform.sonstiges": "Другое",
   "icons.haus": "Дом и оснащение",
   "icons.reise": "Проезд и транспорт",
+  "icon.horse-head": "Лошадь",
   "admin.iconStandard": "По умолчанию",
   "admin.iconAendern": "Изменить значок",
   "admin.bildFormat": "Браузер не может прочитать этот формат изображения (например, HEIC с iPhone). Сохраните его как JPG или PNG и загрузите снова.",

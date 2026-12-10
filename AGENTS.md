@@ -61,6 +61,7 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - Bus & Bahn (`oepnv`): beliebig viele Fahrplan-Links `daten.links [{name, url}]`; altes `daten.url` wird beim Öffnen im Dialog übernommen.
 - Aufrufstatistik live: Peters Worker `gaestemappe-statistik.knorre34.workers.dev` (KV `ZAEHLER`) ist eingerichtet und in den Einstellungen eingetragen; `statUrl` ergänzt fehlendes `https://`.
 - Bewertungen: „Anregungen / Verbesserungsvorschläge“ öffnet direkt eine E-Mail mit Empfänger und Betreff.
+- Pferdekopf aus Lucide Lab unter „Natur & Umgebung“, mit Namen in allen sechs Sprachen.
 
 ## Offene Punkte / Ideen
 - Bei einer neuen E-Mail-Adresse der Ferienwohnung den Empfänger für Anregungen in `js/widgets.js` aktualisieren.
@@ -68,7 +69,7 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - Restaurants: Peters zwei Fotos hängen noch am Widget statt am Eintrag – er verschiebt sie selbst.
 - QR-Code neu drucken, damit Scans als `qr` zählen (alte ohne `?src=qr` zählen als direkt).
 - Optional: echter serverseitiger Link-Ablauf im selben Cloudflare Worker – Peter entscheidet.
-- Optional: Icon-Suche; Fotos sortieren; Lightbox statt Öffnen im neuen Tab; Fallback-Übersetzung nach DE, wenn nur andere Sprachen vorhanden sind.
+- Optional: Symbolsuche über alle acht Gruppen; Fotos sortieren; Lightbox statt Öffnen im neuen Tab; Fallback-Übersetzung nach DE, wenn nur andere Sprachen vorhanden sind.
 
 ## Peters Wünsche (dauerhaft)
 - Pflege nur auf Deutsch, alle anderen Sprachen immer automatisch übersetzen.
