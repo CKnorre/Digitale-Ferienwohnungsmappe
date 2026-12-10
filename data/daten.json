@@ -30,16 +30,22 @@
       "lat": "51.82143",
       "lon": "6.80138",
       "beschreibung": {
-        "en": "Holiday flat in a red-brick house on the edge of Borken, with a garden and views over the Münsterland."
+        "en": "Holiday flat in a red-brick house on the edge of Borken, with a garden and views over the Münsterland.",
+        "de": "Willkommen in der Unterkunft \"Landglück\" . \nWir freuen uns sehr, Sie bei uns begrüßen zu dürfen. \n\nWir wünschen Ihnen einen wunderschönen Aufenthalt, \nerholsame Tage und viele schöne Momente auf dem Land. \nFühlen Sie sich wohl und genießen Sie Ihre Auszeit! ",
+        "pl": "Witamy w obiekcie noclegowym „Landglück”. \nJest nam bardzo miło Państwa gościć. \n\nŻyczymy wspaniałego pobytu, \nrelaksujące dni i wiele pięknych chwil w kraju. \nPoczuj się komfortowo i ciesz się wolnym czasem!",
+        "ru": "Добро пожаловать в отель «Ландглюк». \nМы очень рады приветствовать вас. \n\nЖелаем вам прекрасного отдыха, \nрасслабляющие дни и много прекрасных моментов в стране. \nЧувствуйте себя комфортно и наслаждайтесь отдыхом!",
+        "uk": "Ласкаво просимо до помешкання «Landglück». \nМи дуже раді вас вітати. \n\nБажаємо вам чудового відпочинку, \nспокійні дні та багато прекрасних моментів у країні. \nВідчуйте себе комфортно та насолоджуйтесь часом!",
+        "lt": "Sveiki atvykę į „Landglück“ būstą. \nMums labai malonu jus pasveikinti. \n\nLinkime nuostabios viešnagės, \natpalaiduojančių dienų ir daug gražių akimirkų šalyje. \nJauskitės patogiai ir mėgaukitės laisvalaikiu!",
+        "_q": "Willkommen in der Unterkunft \"Landglück\" . \nWir freuen uns sehr, Sie bei uns begrüßen zu dürfen. \n\nWir wünschen Ihnen einen wunderschönen Aufenthalt, \nerholsame Tage und viele schöne Momente auf dem Land. \nFühlen Sie sich wohl und genießen Sie Ihre Auszeit! "
       },
       "begruessung": {
-        "en": "Welcome to the “Landglück” accommodation. \nWe wish you a pleasant stay with us.",
-        "de": "Willkommen in der Unterkunft \"Landglück\" . \nWir wünschen Ihnen einen angenehmen Aufenthalt bei uns.",
-        "pl": "Witamy w obiekcie noclegowym „Landglück”. \nŻyczymy miłego pobytu u nas.",
-        "ru": "Добро пожаловать в отель «Ландглюк». \nЖелаем вам приятного пребывания у нас.",
-        "uk": "Ласкаво просимо до помешкання «Landglück». \nБажаємо Вам приємного відпочинку з нами.",
-        "lt": "Sveiki atvykę į „Landglück“ būstą. \nLinkime malonios viešnagės su mumis.",
-        "_q": "Willkommen in der Unterkunft \"Landglück\" . \nWir wünschen Ihnen einen angenehmen Aufenthalt bei uns."
+        "en": "Welcome to the “Landglück” accommodation. \nWe are very pleased to welcome you. \n\nWe wish you a wonderful stay, \nrelaxing days and many beautiful moments in the country. \nFeel comfortable and enjoy your time out!",
+        "de": "Willkommen in der Unterkunft \"Landglück\" . \nWir freuen uns sehr, Sie bei uns begrüßen zu dürfen. \n\nWir wünschen Ihnen einen wunderschönen Aufenthalt, \nerholsame Tage und viele schöne Momente auf dem Land. \nFühlen Sie sich wohl und genießen Sie Ihre Auszeit! ",
+        "pl": "Witamy w obiekcie noclegowym „Landglück”. \nJest nam bardzo miło Państwa gościć. \n\nŻyczymy wspaniałego pobytu, \nrelaksujące dni i wiele pięknych chwil w kraju. \nPoczuj się komfortowo i ciesz się wolnym czasem!",
+        "ru": "Добро пожаловать в отель «Ландглюк». \nМы очень рады приветствовать вас. \n\nЖелаем вам прекрасного отдыха, \nрасслабляющие дни и много прекрасных моментов в стране. \nЧувствуйте себя комфортно и наслаждайтесь отдыхом!",
+        "uk": "Ласкаво просимо до помешкання «Landglück». \nМи дуже раді вас вітати. \n\nБажаємо вам чудового відпочинку, \nспокійні дні та багато прекрасних моментів у країні. \nВідчуйте себе комфортно та насолоджуйтесь часом!",
+        "lt": "Sveiki atvykę į „Landglück“ būstą. \nMums labai malonu jus pasveikinti. \n\nLinkime nuostabios viešnagės, \natpalaiduojančių dienų ir daug gražių akimirkų šalyje. \nJauskitės patogiai ir mėgaukitės laisvalaikiu!",
+        "_q": "Willkommen in der Unterkunft \"Landglück\" . \nWir freuen uns sehr, Sie bei uns begrüßen zu dürfen. \n\nWir wünschen Ihnen einen wunderschönen Aufenthalt, \nerholsame Tage und viele schöne Momente auf dem Land. \nFühlen Sie sich wohl und genießen Sie Ihre Auszeit! "
       },
       "widgets": [
         {
