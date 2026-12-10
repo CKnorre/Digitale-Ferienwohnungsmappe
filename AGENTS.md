@@ -60,8 +60,10 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - Fotos: mehrere je Widget (`daten.fotos`) und je Listeneintrag (Feldtyp `fotos` in Restaurants, Sehenswürdigkeiten, Shopping, Events, Extras).
 - Bus & Bahn (`oepnv`): beliebig viele Fahrplan-Links `daten.links [{name, url}]`; altes `daten.url` wird beim Öffnen im Dialog übernommen.
 - Aufrufstatistik live: Peters Worker `gaestemappe-statistik.knorre34.workers.dev` (KV `ZAEHLER`) ist eingerichtet und in den Einstellungen eingetragen; `statUrl` ergänzt fehlendes `https://`.
+- Bewertungen: „Anregungen / Verbesserungsvorschläge“ öffnet direkt eine E-Mail mit Empfänger und Betreff.
 
 ## Offene Punkte / Ideen
+- Bei einer neuen E-Mail-Adresse der Ferienwohnung den Empfänger für Anregungen in `js/widgets.js` aktualisieren.
 - Deutscher Beschreibungstext der Unterkunft fehlt (nur `en` vorhanden) – Peter soll ihn auf DE eintragen.
 - Restaurants: Peters zwei Fotos hängen noch am Widget statt am Eintrag – er verschiebt sie selbst.
 - QR-Code neu drucken, damit Scans als `qr` zählen (alte ohne `?src=qr` zählen als direkt).

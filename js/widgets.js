@@ -177,14 +177,13 @@ const SPEZIAL = {
     ${txt(d.beschreibung)}${tx(d.preise) ? `<div class="kv"><span>${t('feld.preise')}</span><b>${esc(tx(d.preise))}</b></div>` : ''}${tx(d.verfuegbarkeit) ? `<div class="kv"><span>${t('feld.verfuegbarkeit')}</span><b>${esc(tx(d.verfuegbarkeit))}</b></div>` : ''}
     <div class="btns">${d.telefon ? btn(telHref(d.telefon), 'phone', t('ui.anrufen')) : ''}${d.email ? btn('mailto:' + d.email, 'mail', t('ui.mail'), 'ghost') : ''}</div>`,
   social: d => `<div class="btns">${(d.kanaele || []).filter(k => k.url).map(k => btn(k.url, k.plattform === 'website' ? 'globe' : 'share-2', t('opt.plattform.' + (k.plattform || 'sonstiges')), 'ghost')).join('')}</div>`,
-  bewertungen: (d, u) => {
+  bewertungen: d => {
     const links = [d.google && btn(d.google, 'star', 'Google'), d.tripadvisor && btn(d.tripadvisor, 'star', 'Tripadvisor', 'ghost'), ...(d.weitere || []).filter(x => x.url).map(x => btn(x.url, 'star', x.name || t('ui.oeffnen'), 'ghost'))].filter(Boolean).join('');
-    const kontakt = (u.widgets || []).find(w => w.typ === 'kontakt')?.daten?.email;
     const linksHtml = `${txt(d.text) || `<p>${t('gast.bewertenText')}</p>`}<div class="btns">${links}</div>`;
     if (!d.umfrage) return linksHtml;
-    return `<div class="umfrage"><p class="frage">${t('gast.wieWars')}</p><div class="btns"><button class="btn" data-umfrage="gut">${icon('thumbs-up')}<span>${t('gast.gut')}</span></button><button class="btn ghost" data-umfrage="schlecht">${icon('thumbs-down')}<span>${t('gast.schlecht')}</span></button></div></div>
-      <div class="u-gut" hidden>${linksHtml}</div>
-      <div class="u-schlecht" hidden><p>${t('gast.feedbackText')}</p>${kontakt ? `<div class="btns">${btn('mailto:' + kontakt + '?subject=' + encodeURIComponent('Feedback ' + u.name), 'mail', t('gast.feedbackSenden'))}</div>` : ''}</div>`;
+    const feedbackLink = 'mailto:fewolandglueck@gmx.de?subject=' + encodeURIComponent('Anregungen / Verbesserungsvorschläge FeWo Landglück');
+    return `<div class="umfrage"><p class="frage">${t('gast.wieWars')}</p><div class="btns"><button class="btn" data-umfrage="gut">${icon('thumbs-up')}<span>${t('gast.gut')}</span></button>${btn(feedbackLink, 'message-square', t('gast.anregungen'), 'ghost')}</div></div>
+      <div class="u-gut" hidden>${linksHtml}</div>`;
   },
   tresor: d => `${txt(d.ort)}${d.code ? `<details class="code"><summary>${icon('lock')}<span>${t('gast.codeZeigen')}</span></summary><b class="mono">${esc(d.code)}</b></details>` : ''}${txt(d.anleitung)}`,
   eigenes: d => `${bild(d.bild)}${tx(d.inhalt) ? `<div class="rich">${sauber(tx(d.inhalt))}</div>` : txt(d.text)}${d.url ? `<div class="btns">${btn(d.url, 'external-link', t('ui.oeffnen'))}</div>` : ''}`,

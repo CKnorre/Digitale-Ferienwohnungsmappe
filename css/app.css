@@ -31,6 +31,7 @@ button{font:inherit;color:inherit}
 .btn.wide{width:100%}
 .btn.danger{color:var(--brick)}.btn.armed{background:var(--brick);color:#fff;box-shadow:none}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.umfrage .btn.ghost{white-space:normal;text-align:left;overflow-wrap:anywhere}
 .icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:inherit;cursor:pointer;flex:none}
 .icon-btn:hover{background:var(--tint)}.icon-btn:disabled{opacity:.3;cursor:default;background:none}
 
