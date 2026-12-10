@@ -121,13 +121,13 @@
             },
             "code": "0000",
             "anleitung": {
-              "de": "Zahlen durch festes drücken der Tasten einstellen, Rad drehen (im Uhrzeigersinn) , Schlüssel entnehmen. \nDanach einfach das Zahlenfeld wieder hochklappen und einrasten lassen. ",
-              "en": "Set numbers by pressing the buttons firmly, turn the wheel (clockwise), remove the key. \nThen simply fold up the number field again and let it click into place.",
-              "pl": "Ustaw cyfry mocno naciskając przyciski, obróć pokrętło (zgodnie z ruchem wskazówek zegara), wyjmij klucz. \nNastępnie po prostu złóż ponownie pole liczbowe i zatrzaśnij je na swoim miejscu.",
-              "ru": "Установите цифры, плотно нажав кнопки, поверните колесо (по часовой стрелке), выньте ключ. \nЗатем просто снова сложите числовое поле и дайте ему защелкнуться на месте.",
-              "uk": "Встановіть цифри, сильно натиснувши на кнопки, поверніть колесо (за годинниковою стрілкою), вийміть ключ. \nПотім просто знову складіть числове поле та дайте йому стати на місце із клацанням.",
-              "lt": "Tvirtai paspausdami mygtukus nustatykite skaičius, pasukite ratuką (pagal laikrodžio rodyklę), ištraukite raktelį. \nTada tiesiog vėl sulenkite skaičių lauką ir leiskite jam užsifiksuoti.",
-              "_q": "Zahlen durch festes drücken der Tasten einstellen, Rad drehen (im Uhrzeigersinn) , Schlüssel entnehmen. \nDanach einfach das Zahlenfeld wieder hochklappen und einrasten lassen. "
+              "de": "Klappe vorsichtig nach unten aufmachen. \nZahlen durch festes drücken der Tasten einstellen, Rad drehen (im Uhrzeigersinn) , Schlüssel entnehmen.\n\nDanach einfach das Zahlenfeld wieder hochklappen , einrasten lassen Rad drehen (gegen den Uhrzeigersinn)\nKlappe vorsichtig wieder nach oben zumachen.",
+              "en": "Carefully open the flap downwards. \nSet numbers by pressing the buttons firmly, turn the wheel (clockwise), remove the key.\n\nThen simply fold up the number field again, let it click into place and turn the wheel (counterclockwise).\nCarefully close the flap back up.",
+              "pl": "Ostrożnie otwórz klapkę w dół. \nUstaw cyfry mocno naciskając przyciski, obróć pokrętło (zgodnie z ruchem wskazówek zegara), wyjmij klucz.\n\nNastępnie wystarczy ponownie złożyć pole liczbowe, zatrzasnąć się na swoim miejscu i obrócić koło (w kierunku przeciwnym do ruchu wskazówek zegara).\nOstrożnie zamknij klapkę z powrotem.",
+              "ru": "Осторожно откройте клапан вниз. \nУстановите цифры, плотно нажав кнопки, поверните колесо (по часовой стрелке), выньте ключ.\n\nЗатем просто снова сложите числовое поле, дайте ему защелкнуться и поверните колесо (против часовой стрелки).\nОсторожно закройте клапан обратно.",
+              "uk": "Обережно відкрийте клапан донизу. \nВстановіть цифри, сильно натиснувши на кнопки, поверніть колесо (за годинниковою стрілкою), вийміть ключ.\n\nПотім просто знову складіть числове поле, дайте йому клацнути на місці та поверніть колесо (проти годинникової стрілки).\nОбережно закрийте клапан назад.",
+              "lt": "Atsargiai atidarykite dangtelį žemyn. \nTvirtai paspausdami mygtukus nustatykite skaičius, pasukite ratuką (pagal laikrodžio rodyklę), ištraukite raktelį.\n\nTada tiesiog vėl sulenkite skaičių laukelį, leiskite jam užsifiksuoti ir pasukite ratuką (prieš laikrodžio rodyklę).\nAtsargiai uždarykite dangtelį atgal.",
+              "_q": "Klappe vorsichtig nach unten aufmachen. \nZahlen durch festes drücken der Tasten einstellen, Rad drehen (im Uhrzeigersinn) , Schlüssel entnehmen.\n\nDanach einfach das Zahlenfeld wieder hochklappen , einrasten lassen Rad drehen (gegen den Uhrzeigersinn)\nKlappe vorsichtig wieder nach oben zumachen."
             },
             "fotos": [
               "dateien/mxdcekn8-9.jpg"
@@ -432,11 +432,45 @@
           "id": "restaurants",
           "typ": "restaurants",
           "daten": {
-            "orte": []
+            "orte": [
+              {
+                "name": "Am Alten Rathaus",
+                "beschreibung": {
+                  "de": "Persönliche Empfehlung von uns. Ein immer sehr leckeres Restaurant.\n\nDas Restaurant Am Alten Rathaus liegt in der Heilig-Geist-Straße 14 und bietet Grillspezialitäten, Steaks, Fisch- und Lammgerichte sowie ein Salatbuffet.\n• Öffnungszeiten: Dienstag–Freitag und Sonntag 11:30–14:30 Uhr und 17:00–22:00 Uhr, Samstag 17:00–22:00 Uhr, Montag Ruhetag.\n• Telefon & Reservierung: 02861 / 605337",
+                  "en": "Personal recommendation from us. An always very tasty restaurant.\n\nThe Am Alten Rathaus restaurant is located at Heilig-Geist-Straße 14 and offers grilled specialties, steaks, fish and lamb dishes, and a salad buffet.\n• Opening times: Tuesday - Friday and Sunday 11:30 a.m. - 2:30 p.m. and 5:00 p.m. - 10:00 p.m., Saturday 5:00 p.m. - 10:00 p.m., Monday closed.\n• Telephone & reservation: 02861 / 605337",
+                  "pl": "Osobista rekomendacja od nas. Zawsze bardzo smaczna restauracja.\n\nRestauracja Am Alten Rathaus znajduje się pod adresem Heilig-Geist-Straße 14 i oferuje specjały z grilla, steki, dania z ryb i jagnięciny oraz bufet sałatkowy.\n• Godziny otwarcia: wtorek – piątek i niedziela 11:30 – 14:30. i 17:00 - 22:00, sobota 17:00 - 22:00, poniedziałek nieczynne.\n• Telefon i rezerwacja: 02861 / 605337",
+                  "ru": "Персональная рекомендация от нас. Всегда очень вкусный ресторан.\n\nРесторан Am Alten Rathaus расположен по адресу Heilig-Geist-Straße, 14. Здесь подают фирменные блюда, приготовленные на гриле, стейки, блюда из рыбы и баранины, а также салат-бар.\n• Время работы: вторник – пятница и воскресенье с 11:30 до 14:30. и 17:00. - 22:00, суббота 17:00. - 22:00, понедельник выходной.\n• Телефон и бронирование: 02861/605337.",
+                  "uk": "Персональні рекомендації від нас. Завжди дуже смачний ресторан.\n\nРесторан Am Alten Rathaus розташований за адресою Heilig-Geist-Straße, 14. Тут пропонують страви, приготовані на грилі, стейки, страви з риби та баранини, а також салат-бар.\n• Час роботи: вівторок - п'ятниця та неділя 11:30 - 14:30. та 17:00 год. - 22:00, субота 17:00. - 22:00, понеділок вихідний.\n• Телефон та бронювання: 02861 / 605337",
+                  "lt": "Asmeninė mūsų rekomendacija. Visada labai skanus restoranas.\n\n„Am Alten Rathaus“ restoranas, įsikūręs adresu Heilig-Geist-Straße 14, siūlo ant grotelių keptus patiekalus, kepsnius, žuvies ir avienos patiekalus bei savitarnos salotas.\n• Darbo laikas: antradienis – penktadienis ir sekmadienis 11.30 – 14.30 val. ir 17:00 val. – 22.00 val., šeštadienį 17.00 val. - 22:00, pirmadienis nedirba.\n• Telefonas ir rezervacija: 02861 / 605337",
+                  "_q": "Persönliche Empfehlung von uns. Ein immer sehr leckeres Restaurant.\n\nDas Restaurant Am Alten Rathaus liegt in der Heilig-Geist-Straße 14 und bietet Grillspezialitäten, Steaks, Fisch- und Lammgerichte sowie ein Salatbuffet.\n• Öffnungszeiten: Dienstag–Freitag und Sonntag 11:30–14:30 Uhr und 17:00–22:00 Uhr, Samstag 17:00–22:00 Uhr, Montag Ruhetag.\n• Telefon & Reservierung: 02861 / 605337"
+                },
+                "adresse": "Heilig-Geist-Straße 14",
+                "url": "https://www.restaurantamaltenrathaus.de/",
+                "telefon": "02861 605337"
+              },
+              {
+                "name": "Mezzomar Borken",
+                "beschreibung": {
+                  "de": "Das Mezzomar Borken ist ein Restaurant für moderne mediterrane und italienische Küche an der Weseler Straße 9 in 46325 Borken",
+                  "en": "The Mezzomar Borken is a restaurant for modern Mediterranean and Italian cuisine at Weseler Straße 9 in 46325 Borken",
+                  "pl": "Mezzomar Borken to restauracja serwująca nowoczesną kuchnię śródziemnomorską i włoską przy Weseler Straße 9 w 46325 Borken",
+                  "ru": "Mezzomar Borken — это ресторан современной средиземноморской и итальянской кухни, расположенный по адресу: Weseler Straße 9, 46325 Borken",
+                  "uk": "Mezzomar Borken — ресторан сучасної середземноморської та італійської кухні за адресою Weseler Straße 9 у 46325 Borken",
+                  "lt": "„Mezzomar Borken“ yra modernios Viduržemio jūros ir itališkos virtuvės restoranas, esantis Weseler Straße 9, 46325 Borken.",
+                  "_q": "Das Mezzomar Borken ist ein Restaurant für moderne mediterrane und italienische Küche an der Weseler Straße 9 in 46325 Borken"
+                },
+                "adresse": "Weseler Straße 9, 46325 Borke",
+                "url": "https://www.mezzomar.de/standorte/borken/"
+              }
+            ],
+            "fotos": [
+              "dateien/mxhbwb03-1.jpg",
+              "dateien/mxhc37io-1.jpg"
+            ]
           },
           "sichtbar": {
-            "qr": false,
-            "link": false
+            "qr": true,
+            "link": true
           }
         },
         {
