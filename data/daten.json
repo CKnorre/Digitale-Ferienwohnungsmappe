@@ -18,7 +18,8 @@
       "repo": "Digitale-Ferienwohnungsmappe",
       "branch": "main"
     },
-    "statistikUrl": "gaestemappe-statistik.knorre34.workers.dev"
+    "statistikUrl": "gaestemappe-statistik.knorre34.workers.dev",
+    "direktWorkerUrl": "https://landglueck-direktanfrage.knorre34.workers.dev"
   },
   "unterkuenfte": [
     {
