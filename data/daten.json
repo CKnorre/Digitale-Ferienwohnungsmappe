@@ -446,7 +446,10 @@
                 },
                 "adresse": "Heilig-Geist-Straße 14",
                 "url": "https://www.restaurantamaltenrathaus.de/",
-                "telefon": "02861 605337"
+                "telefon": "02861 605337",
+                "fotos": [
+                  "dateien/mxhcc70j-1.jpg"
+                ]
               },
               {
                 "name": "Mezzomar Borken",
@@ -460,13 +463,50 @@
                   "_q": "Das Mezzomar Borken ist ein Restaurant für moderne mediterrane und italienische Küche an der Weseler Straße 9 in 46325 Borken"
                 },
                 "adresse": "Weseler Straße 9, 46325 Borke",
-                "url": "https://www.mezzomar.de/standorte/borken/"
+                "url": "https://www.mezzomar.de/standorte/borken/",
+                "fotos": [
+                  "dateien/mxhcbc8b-1.jpg"
+                ],
+                "telefon": "2861 8130170"
+              },
+              {
+                "name": "Restaurant Taverna Toxotis",
+                "fotos": [
+                  "dateien/mxhcdpls-1.jpg"
+                ],
+                "adresse": "Remigiusstraße 12, 46325 Borken",
+                "url": "https://www.taverna-toxotis-borken.de/",
+                "beschreibung": {
+                  "de": "Die Taverna Toxotis in Borken ist ein griechisches Restaurant mit gemütlichem Ambiente, rund 85 Plätzen und einer Auswahl an griechischen sowie internationalen Spezialitäten",
+                  "en": "The Taverna Toxotis in Borken is a Greek restaurant with a cozy atmosphere, around 85 seats and a selection of Greek and international specialties",
+                  "pl": "Taverna Toxotis w Borken to grecka restauracja z przytulną atmosferą, około 85 miejsc i wyborem specjałów kuchni greckiej i międzynarodowej",
+                  "ru": "Таверна Токсотис в Боркене — греческий ресторан с уютной атмосферой, около 85 мест и выбором блюд греческой и интернациональной кухни.",
+                  "uk": "Taverna Toxotis у Боркені - це грецький ресторан із затишною атмосферою, близько 85 місць і вибором грецьких та міжнародних страв.",
+                  "lt": "Borkeno taverna Toxotis yra graikiškas restoranas su jaukia atmosfera, maždaug 85 sėdimomis vietomis ir graikiškų bei tarptautinių patiekalų pasirinkimu.",
+                  "_q": "Die Taverna Toxotis in Borken ist ein griechisches Restaurant mit gemütlichem Ambiente, rund 85 Plätzen und einer Auswahl an griechischen sowie internationalen Spezialitäten"
+                },
+                "telefon": "02861 9294222"
+              },
+              {
+                "name": "Estia Borken",
+                "beschreibung": {
+                  "de": "Das ESTIA Borken ist ein griechisches Restaurant in einem alten Landgasthaus mit Biergarten und Eventraum in Borken",
+                  "en": "The ESTIA Borken is a Greek restaurant in an old country inn with a beer garden and event room in Borken",
+                  "pl": "ESTIA Borken to grecka restauracja mieszcząca się w starej wiejskiej gospodzie z ogródkiem piwnym i salą bankietową w Borken",
+                  "ru": "ESTIA Borken — греческий ресторан в старинной деревенской гостинице с пивным садом и залом для проведения мероприятий в Боркене.",
+                  "uk": "ESTIA Borken – це грецький ресторан у старовинній сільській корчмі з пивним садом і залом для проведення заходів у Боркені",
+                  "lt": "ESTIA Borken yra graikų restoranas senoje užeigoje su alaus sodu ir renginių sale Borken mieste.",
+                  "_q": "Das ESTIA Borken ist ein griechisches Restaurant in einem alten Landgasthaus mit Biergarten und Eventraum in Borken"
+                },
+                "adresse": "Leetstegge 1, 46325 Borken",
+                "url": "https://estia-borken.de/",
+                "fotos": [
+                  "dateien/mxhchz27-1.jpg"
+                ],
+                "telefon": " 02861 8254507"
               }
             ],
-            "fotos": [
-              "dateien/mxhbwb03-1.jpg",
-              "dateien/mxhc37io-1.jpg"
-            ]
+            "fotos": []
           },
           "sichtbar": {
             "qr": true,
