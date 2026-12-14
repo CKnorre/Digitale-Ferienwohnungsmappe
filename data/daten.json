@@ -473,7 +473,22 @@
                 },
                 "nummer": "0228 19240"
               }
-            ]
+            ],
+            "krankenhaus": {
+              "name": "St. Marien-Hospital Borken",
+              "adresse": "Am Boltenhof 7, 46325 Borken",
+              "telefon": "02861 970"
+            },
+            "apotheke": {
+              "name": "Apotheke am Neutor",
+              "adresse": "Butenwall 24, 46325 Borken",
+              "telefon": "02861 94020"
+            },
+            "kinderarzt": {
+              "name": "Kinderarztpraxis am Nordring",
+              "adresse": "Nordring 10, 46325 Borken",
+              "telefon": "02861 63140"
+            }
           },
           "sichtbar": {
             "qr": true,
