@@ -16,7 +16,8 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 ## Dateien
 | Datei | Inhalt |
 |---|---|
-| `index.html` | lädt `lib/qrcode.js`, `js/icons.js`, `js/regeln.js`, `js/widgets.js`, `js/direkt.js`, `js/app.js`, `js/admin.js` (Reihenfolge wichtig) |
+| `index.html` | lädt `lib/qrcode.js`, `js/icons.js`, `js/regeln.js`, `js/widgets.js`, `js/direkt.js`, `js/app.js`, `js/admin.js`, `js/umsatz.js` (Reihenfolge wichtig) |
+| `js/umsatz.js` | Umsatzauswertung `#umsatz` (nur Verwaltung): Buchungen, Booking-Import (CSV/XLSX/HTML-XLS), Monate/Jahr/Gesamt, CSV-Export, verschlüsselte Sicherung `data/umsatz.json` |
 | `js/direkt.js`, `direktanfrage/worker.js`, `direktanfrage/ANLEITUNG.md` | Öffentliche Direktanfrage, Monatskalender und separater Cloudflare Worker für Booking-iCal und optionalen Mailversand |
 | `js/app.js` | Kern: Zustand `S`, Routing per Hash, Gästeansicht, i18n (`t`, `tx`), Verschlüsselung, Sprachwahl mit Flaggen (`flagge`), `bildUrl` |
 | `js/widgets.js` | `TYPEN`/`TYP` (28 Widget-Typen mit Feldern), `ICON_GRUPPEN`, HTML-Sanitizer `sauber`, Renderer `SPEZIAL`, `widgetIcon/-Titel/-Inhalt`, Wetter |
@@ -31,7 +32,7 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 
 ## Routen (Hash)
 `#direktanfrage` (öffentlich, ohne Gast-Link) · `#<id>` Gästeansicht · `#<id>--k<token>` sicherer Link · `#<id>--w-<widgetId>` direkt ein Widget (Geräte-QR) ·
-`#verwaltung` · `#einstellungen` · `#bearbeiten-<id>` · `#qr-<id>[--w-<wid>]`. Aktuelle Unterkunft-ID: `unterkunft`.
+`#verwaltung` · `#umsatz` · `#einstellungen` · `#bearbeiten-<id>` · `#qr-<id>[--w-<wid>]`. Aktuelle Unterkunft-ID: `unterkunft`.
 
 ## Konventionen
 - **Sprachen:** Inhaltstexte sind Objekte `{de, en, pl, ...}`. `_m` = Liste von Hand geänderter Sprachen (nie überschreiben), `_q` = deutscher Quelltext zum Zeitpunkt der Übersetzung (weicht er ab → neu übersetzen). Deutsch ist Quelle.
@@ -45,6 +46,7 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - **Fotos je Widget:** `w.daten.fotos = [pfad, ...]`, Upload mehrerer Bilder im Widget-Dialog, Galerie unter dem Widget-Inhalt (`widgetInhalt`). Bei Nur-Link-Widgets werden die Pfade mitverschlüsselt, die Bilddateien selbst liegen aber öffentlich (zufälliger Name).
 - **Uploads:** Bilder werden auf max. 1600 px (längste Seite) als JPG 80 % verkleinert (~200–400 KB; GitHub Pages: Repo max. 1 GB), HEIC wird mit Meldung abgelehnt; Sofortvorschau über `S.vorschau`/`bildUrl`.
 - **Statistik:** `einstellungen.statistikUrl` (Worker-Adresse). Gästeansicht zählt einmal je Besuch (sessionStorage) als `qr` (URL hat `?src=qr`, nur in QR-Codes aus der Verwaltung), `link` (sicherer Link) oder `direkt`, dazu jede Widget-Öffnung (`zaehle` in app.js). Nicht gezählt: Entwurfsvorschau und Browser mit GitHub-Token. Anzeige: Unterkunftskarte in der Übersicht (`ladeStatistik`, letzte 30 Tage). Worker erlaubt nur Origin `https://cknorre.github.io`.
+- **Umsatz:** Daten in `localStorage gm-umsatz` `{prozent, bezug: 'abreise'|'anreise', gebuehrProzent, buchungen:[{id, anreise, abreise, gast, kanal: booking|direkt|sonstig, brutto, kommission, gebuehr, nr, notiz}], stand, gesichert}`. Netto = Brutto − Kommission − Servicegebühr für Zahlungen. Monat einer Buchung nach Abreise (umschaltbar; so rechnet auch Bookings Monatsbericht). Getestet mit Peters Booking-Auszahlungs-CSV (Finanzen → Auszahlungen, `month_payouts-JJJJ-MM.csv`: Art, Buchungsnummer, Check-in/Checkout als „15. Nov. 2026“, Betrag, Kommission und Servicegebühr negativ, Netto); Zeilen mit Art ≠ Buchung werden übersprungen. Sicherung: Passwort (`localStorage gm-umsatz-pw`) → PBKDF2-SHA256 250 000 Runden → AES-GCM, Datei `data/umsatz.json` per `ghSchreiben` (automatisch 2,5 s nach Änderung, Commit „Umsatz gesichert (verschlüsselt)“); neuere Sicherung wird beim Öffnen übernommen. **Nie Umsätze im Klartext ins Repo** (Repo ist öffentlich). Texte der Umsatzseite nur auf Deutsch direkt in `umsatz.js` (reine Verwaltungsseite), nur der Menüpunkt `admin.umsatz` steht in allen i18n-Dateien. Booking-Spalten werden über `SPALTEN` erkannt (de/en); Stornos werden übersprungen, gleiche Buchungsnummer aktualisiert.
 - Externe Dienste: Open-Meteo (Wetter), Nominatim (Geokodierung), Overpass (Notfall-Suche).
 - Code-Stil: kompaktes Vanilla-JS, deutsche Bezeichner, keine Frameworks.
 
@@ -65,10 +67,12 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - Bewertungen: „Anregungen / Verbesserungsvorschläge“ öffnet direkt eine E-Mail mit Empfänger und Betreff.
 - Pferdekopf aus Lucide Lab unter „Natur & Umgebung“, mit Namen in allen sieben Sprachen.
 - Direktanfrage als erste, grün hervorgehobene Kachel unter „Alles für Ihren Aufenthalt“, mit Monatskalender, teilbarem öffentlichem Link, sieben Sprachen und E-Mail an Landglück. Das Formular nennt 5 % Rabatt gegenüber demselben Aufenthalt auf Booking.com und fragt optional nach der Telefonnummer. Bei aktivem E-Mail-Versand im Worker sendet das Formular im Browser, sonst öffnet es einen Entwurf.
+- Umsatzauswertung unter „Umsatz“ in der Verwaltung: Brutto, Kommission, Netto je Monat, Jahr und gesamt, Diagramm, Buchungsliste, Booking-Export einlesen, CSV-Download, verschlüsselte Sicherung mit eigenem Passwort.
 - Cloudflare-Worker für Direktanfragen eingerichtet und öffentliche Adresse über die Verwaltung veröffentlicht. Das Anfrageformular öffnet derzeit einen E-Mail-Entwurf.
 
 ## Offene Punkte / Ideen
 - Peter trägt die passenden Videolinks im Schlüsseltresor-Widget ein.
+- Umsatz: Optional: Endreinigung/Kurtaxe getrennt, Vorjahresvergleich.
 - Für vorhandene deutsche Unterkunftsinhalte bei Bedarf die niederländischen Übersetzungen in der Verwaltung erzeugen und veröffentlichen.
 - Der Booking-Kalender liefert noch keine Belegung. Sobald der Export aktiv ist, über die erste Kachel der Gästeansicht den Kalenderabruf und eine manuelle Sperre kontrollieren. Vor der Aktivierung des Versands direkt im Browser den aktuellen Worker mit Unterstützung für das optionale Telefonfeld übernehmen. Anleitung: `direktanfrage/ANLEITUNG.md`.
 - Bei einer neuen E-Mail-Adresse der Ferienwohnung den Empfänger für Anregungen in `js/widgets.js` aktualisieren.
