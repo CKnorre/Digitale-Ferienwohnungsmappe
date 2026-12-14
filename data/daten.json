@@ -46,7 +46,8 @@
         "ru": "Добро пожаловать в отель «Ландглюк». \nМы очень рады приветствовать вас. \n\nЖелаем вам прекрасного отдыха, \nрасслабляющие дни и много прекрасных моментов в стране. \nЧувствуйте себя комфортно и наслаждайтесь отдыхом!",
         "uk": "Ласкаво просимо до помешкання «Landglück». \nМи дуже раді вас вітати. \n\nБажаємо вам чудового відпочинку, \nспокійні дні та багато прекрасних моментів у країні. \nВідчуйте себе комфортно та насолоджуйтесь часом!",
         "lt": "Sveiki atvykę į „Landglück“ būstą. \nMums labai malonu jus pasveikinti. \n\nLinkime nuostabios viešnagės, \natpalaiduojančių dienų ir daug gražių akimirkų šalyje. \nJauskitės patogiai ir mėgaukitės laisvalaikiu!",
-        "_q": "Willkommen in der Unterkunft \"Landglück\" . \nWir freuen uns sehr, Sie bei uns begrüßen zu dürfen. \n\nWir wünschen Ihnen einen wunderschönen Aufenthalt, \nerholsame Tage und viele schöne Momente auf dem Land. \nFühlen Sie sich wohl und genießen Sie Ihre Auszeit! "
+        "_q": "Willkommen in der Unterkunft \"Landglück\" . \nWir freuen uns sehr, Sie bei uns begrüßen zu dürfen. \n\nWir wünschen Ihnen einen wunderschönen Aufenthalt, \nerholsame Tage und viele schöne Momente auf dem Land. \nFühlen Sie sich wohl und genießen Sie Ihre Auszeit! ",
+        "nl": "Welkom in de accommodatie “Landglück”. \nWij zijn erg blij u te mogen verwelkomen. \n\nWij wensen u een heerlijk verblijf, \nontspannende dagen en vele mooie momenten in het land. \nVoel je op je gemak en geniet van je vrije tijd!"
       },
       "widgets": [
         {
@@ -77,7 +78,8 @@
               "ru": "Уходя, пожалуйста, закройте окна, выключите свет и положите ключ обратно в сейф.",
               "uk": "Коли ви йдете, будь ласка, закрийте вікна, вимкніть світло та покладіть ключ назад у сейф для ключів.",
               "lt": "Išeidami uždarykite langus, išjunkite šviesą ir įdėkite raktą atgal į raktų seifą.",
-              "_q": "Bitte beim Abreisen die Fenster schließen, das Licht ausmachen und den Schlüssel zurück in den Schlüsseltresor legen. "
+              "_q": "Bitte beim Abreisen die Fenster schließen, das Licht ausmachen und den Schlüssel zurück in den Schlüsseltresor legen. ",
+              "nl": "Als u weggaat, sluit dan de ramen, doe de lichten uit en stop de sleutel terug in het sleutelkluisje."
             }
           },
           "sichtbar": {
@@ -96,7 +98,8 @@
               "ru": "The house is located at Westenborkener Straße 24 on the western outskirts of Borken. Вход справа от гаража.",
               "uk": "Будинок розташований за адресою Westenborkener Straße 24 на західній околиці Боркена. В'їзд праворуч від гаража.",
               "lt": "Namas yra Westenborkener Straße 24, vakariniame Borkeno pakraštyje. Įėjimas yra dešinėje nuo garažo.",
-              "_q": "Das Haus liegt an der Westenborkener Straße 24 am westlichen Stadtrand von Borken. Die Einfahrt ist rechts neben der Garage."
+              "_q": "Das Haus liegt an der Westenborkener Straße 24 am westlichen Stadtrand von Borken. Die Einfahrt ist rechts neben der Garage.",
+              "nl": "Het huis is gelegen aan de Westenborkener Straße 24 aan de westelijke rand van Borken. De ingang bevindt zich rechts van de garage."
             }
           },
           "sichtbar": {
@@ -124,7 +127,8 @@
               "ru": "Сейф для ключей висит слева от входной двери.\nМы уже отправили вам код в чате бронирования.",
               "uk": "Сейф для ключів висить ліворуч від вхідних дверей.\nМи вже передали вам код через чат бронювання.",
               "lt": "Raktų seifas kabo kairėje priekinių durų pusėje.\nMes jau suteikėme jums kodą per užsakymo pokalbį.",
-              "_q": "Der Schlüsseltresor hängt links neben der Haustür.\nDen Code haben wir Ihnen über die Booking im Chat bereits mitgeteilt. "
+              "_q": "Der Schlüsseltresor hängt links neben der Haustür.\nDen Code haben wir Ihnen über die Booking im Chat bereits mitgeteilt. ",
+              "nl": "Het sleutelkluisje hangt links van de voordeur.\nWe hebben je de code al gegeven via het reserveren in de chat."
             },
             "code": "0000",
             "anleitung": {
@@ -134,7 +138,8 @@
               "ru": "Осторожно откройте клапан вниз. \nУстановите цифры, плотно нажав кнопки, поверните колесо (по часовой стрелке), выньте ключ.\n\nЗатем просто снова сложите числовое поле, дайте ему защелкнуться и поверните колесо (против часовой стрелки).\nОсторожно закройте клапан обратно.\n\nПри выезде, пожалуйста, оставьте ключ обратно в сейфе.",
               "uk": "Обережно відкрийте клапан донизу. \nВстановіть цифри, сильно натиснувши на кнопки, поверніть колесо (за годинниковою стрілкою), вийміть ключ.\n\nПотім просто знову складіть числове поле, дайте йому клацнути на місці та поверніть колесо (проти годинникової стрілки).\nОбережно закрийте клапан назад.\n\nПід час виїзду залиште ключ у сейфі.",
               "lt": "Atsargiai atidarykite dangtelį žemyn. \nTvirtai paspausdami mygtukus nustatykite skaičius, pasukite ratuką (pagal laikrodžio rodyklę), ištraukite raktelį.\n\nTada tiesiog vėl sulenkite skaičių laukelį, leiskite jam užsifiksuoti ir pasukite ratuką (prieš laikrodžio rodyklę).\nAtsargiai uždarykite dangtelį atgal.\n\nIšsiregistruodami palikite raktą atgal į seifą.",
-              "_q": "Klappe vorsichtig nach unten aufmachen. \nZahlen durch festes drücken der Tasten einstellen, Rad drehen (im Uhrzeigersinn) , Schlüssel entnehmen.\n\nDanach einfach das Zahlenfeld wieder hochklappen , einrasten lassen Rad drehen (gegen den Uhrzeigersinn)\nKlappe vorsichtig wieder nach oben zumachen.\n\nBeim Ausschecken Schlüssel bitte wieder im Tresor hinterlegen. "
+              "_q": "Klappe vorsichtig nach unten aufmachen. \nZahlen durch festes drücken der Tasten einstellen, Rad drehen (im Uhrzeigersinn) , Schlüssel entnehmen.\n\nDanach einfach das Zahlenfeld wieder hochklappen , einrasten lassen Rad drehen (gegen den Uhrzeigersinn)\nKlappe vorsichtig wieder nach oben zumachen.\n\nBeim Ausschecken Schlüssel bitte wieder im Tresor hinterlegen. ",
+              "nl": "Open de klep voorzichtig naar beneden. \nStel cijfers in door de knoppen stevig in te drukken, draai het wiel (met de klok mee) en verwijder de sleutel.\n\nVervolgens klapt u het cijferveld eenvoudig weer omhoog, laat u het vastklikken en draait u het wieltje (tegen de klok in).\nSluit de klep voorzichtig weer.\n\nBij het uitchecken verzoeken wij u de sleutel in de kluis achter te laten."
             },
             "fotos": [
               "dateien/mxdcekn8-9.jpg",
@@ -164,7 +169,8 @@
               "ru": "Пожалуйста, не стесняйтесь обращаться ко мне с любыми вопросами или пожеланиями, или если вам что-то не хватает.\n\nЯ был бы рад помочь вам.\n\nЕсли вопросы действительно срочные, вы также можете связаться с нами в другое время.",
               "uk": "Будь ласка, не соромтеся звертатися до мене з будь-якими запитаннями чи проханнями або якщо вам чогось не вистачає.\n\nЯ був би радий вам допомогти.\n\nЯкщо справа дійсно термінова, ви можете зв’язатися з нами і в неробочий час.",
               "lt": "Nedvejodami susisiekite su manimi, jei turite klausimų ar pageidavimų arba ko nors trūksta.\n\nMielai jums padėsiu.\n\nJei reikalai tikrai skubūs, galite susisiekti su mumis ir ne nurodytu laiku.",
-              "_q": "Kontaktieren Sie mich gerne bei allen Fragen und Wünschen oder wenn Ihnen etwas fehlt.\n\nIch helfe Ihnen gerne weiter.\n\nBei wirklich dringenden Angelegenheiten, können Sie sich auch außerhalb der Angelegenheiten Uhrzeiten melden.\n"
+              "_q": "Kontaktieren Sie mich gerne bei allen Fragen und Wünschen oder wenn Ihnen etwas fehlt.\n\nIch helfe Ihnen gerne weiter.\n\nBei wirklich dringenden Angelegenheiten, können Sie sich auch außerhalb der Angelegenheiten Uhrzeiten melden.\n",
+              "nl": "Neem gerust contact met mij op als u vragen of verzoeken heeft of als u iets mist.\n\nIk help je graag verder.\n\nMocht het echt dringend zijn, dan kunt u ook buiten deze tijden contact met ons opnemen."
             }
           },
           "sichtbar": {
@@ -184,7 +190,8 @@
                 "ru": "Мы просим вас соблюдать тишину с 22:00. до 7 утра",
                 "uk": "Просимо зберігати тишу з 22:00. до 7 години ранку",
                 "lt": "Prašome tylėti nuo 22 val. iki 7 val.",
-                "_q": "Wir bitten um Nachtruhe von 22 bis 7 Uhr. "
+                "_q": "Wir bitten um Nachtruhe von 22 bis 7 Uhr. ",
+                "nl": "Wij vragen u vanaf 22.00 uur stil te blijven. tot 7.00 uur"
               },
               {
                 "de": "Haustiere bitte nur nach Absprache.",
@@ -193,7 +200,8 @@
                 "ru": "Домашние животные только по договоренности.",
                 "uk": "Домашні тварини тільки за домовленістю.",
                 "lt": "Gyvūnai tik susitarus.",
-                "_q": "Haustiere bitte nur nach Absprache."
+                "_q": "Haustiere bitte nur nach Absprache.",
+                "nl": "Huisdieren alleen op afspraak alstublieft."
               },
               {
                 "de": "Bitte Schuhe ausziehen. Der Flur bietet ausreichend Platz.",
@@ -202,7 +210,8 @@
                 "ru": "Пожалуйста, разуйтесь. В коридоре достаточно места.",
                 "uk": "Будь ласка, зніміть взуття. У коридорі достатньо місця.",
                 "lt": "Prašau nusiauti batus. Prieškambaryje yra pakankamai vietos.",
-                "_q": "Bitte Schuhe ausziehen. Der Flur bietet ausreichend Platz."
+                "_q": "Bitte Schuhe ausziehen. Der Flur bietet ausreichend Platz.",
+                "nl": "Trek alstublieft uw schoenen uit. De gang biedt voldoende ruimte."
               },
               {
                 "de": "Bitte behandeln Sie die Wohnung und das Inventar pfleglich.",
@@ -211,7 +220,8 @@
                 "ru": "Просим бережно относиться к квартире и инвентарю.",
                 "uk": "Прохання дбайливо ставитися до квартири та інвентарю.",
                 "lt": "Su butu ir inventoriumi elkitės atsargiai.",
-                "_q": "Bitte behandeln Sie die Wohnung und das Inventar pfleglich."
+                "_q": "Bitte behandeln Sie die Wohnung und das Inventar pfleglich.",
+                "nl": "Ga zorgvuldig om met het appartement en de inventaris."
               },
               {
                 "de": "Partys und Veranstaltungen sind nicht gestattet.",
@@ -220,7 +230,8 @@
                 "ru": "Вечеринки и мероприятия запрещены.",
                 "uk": "Вечірки та заходи заборонені.",
                 "lt": "Vakarėliai ir renginiai neleidžiami.",
-                "_q": "Partys und Veranstaltungen sind nicht gestattet."
+                "_q": "Partys und Veranstaltungen sind nicht gestattet.",
+                "nl": "Feesten en evenementen zijn niet toegestaan."
               },
               {
                 "de": "Absolutes Rauchverbot im innerhalb des Gebäudes.",
@@ -229,7 +240,8 @@
                 "ru": "Категорически запрещено курить внутри здания.",
                 "uk": "Категорично заборонено палити всередині будівлі.",
                 "lt": "Visiškai draudžiama rūkyti pastato viduje.",
-                "_q": "Absolutes Rauchverbot im innerhalb des Gebäudes."
+                "_q": "Absolutes Rauchverbot im innerhalb des Gebäudes.",
+                "nl": "Absoluut niet roken in het gebouw."
               }
             ]
           },
@@ -249,7 +261,8 @@
               "ru": "Курение запрещено во всей квартире. Вы можете курить на улице или на террасе.\nМы будем признательны, если вы выбросите окурки в мусор.",
               "uk": "Палити в усій квартирі заборонено. Ви можете палити надворі або на терасі.\nМи будемо вдячні, якщо ви викинете недопалки у смітник.",
               "lt": "Rūkyti visame bute draudžiama. Kviečiame parūkyti lauke arba terasoje.\nBūtume dėkingi, jei cigarečių nuorūkas išmestumėte į šiukšlių dėžę.",
-              "_q": "In der gesamten Wohnung gilt Rauchverbot. Draußen oder auf der Terrasse können Sie gerne rauchen.\nWir würden uns freuen, wenn Sie die Zigarettenkippen im Müll entsorgen würden."
+              "_q": "In der gesamten Wohnung gilt Rauchverbot. Draußen oder auf der Terrasse können Sie gerne rauchen.\nWir würden uns freuen, wenn Sie die Zigarettenkippen im Müll entsorgen würden.",
+              "nl": "Roken is in het gehele appartement verboden. U bent van harte welkom om buiten of op het terras te roken.\nWij zouden het op prijs stellen als u de sigarettenpeuken in de prullenbak gooit."
             },
             "fotos": [
               "dateien/mxdd0qxp-rauchverbot.jpg"
@@ -271,7 +284,8 @@
               "ru": "Припарковаться можно прямо перед домом на подъездной дороге. При необходимости вы также можете припарковаться перед правой дверью гаража.",
               "uk": "Паркуватися можна прямо перед будинком на під'їзді. Якщо необхідно, ви також можете припаркуватися перед правими дверима гаража.",
               "lt": "Automobilį galite pastatyti tiesiai priešais namą ant važiuojamosios dalies. Jei reikia, taip pat galite pastatyti automobilį priešais dešiniuosius garažo vartus.",
-              "_q": "Sie können direkt vor dem Haus auf der Einfahrt parken. Bei Bedarf können Sie auch vor dem rechten Garagentor zusätzlich parken. "
+              "_q": "Sie können direkt vor dem Haus auf der Einfahrt parken. Bei Bedarf können Sie auch vor dem rechten Garagentor zusätzlich parken. ",
+              "nl": "Parkeren kunt u direct voor de woning op de oprit. Indien nodig kunt u ook voor de rechter garagedeur parkeren."
             },
             "fotos": [
               "dateien/mxde1pkm-whatsapp-image-2026-12-04-at-13-15-21.jpg"
@@ -296,7 +310,8 @@
                   "ru": "остаточные отходы",
                   "uk": "залишкові відходи",
                   "lt": "likusių atliekų",
-                  "_q": "Restmüll"
+                  "_q": "Restmüll",
+                  "nl": "restafval"
                 },
                 "inhalt": {
                   "de": "Hygieneartikel, Windeln, Asche, Staubsaugerbeutel",
@@ -305,7 +320,8 @@
                   "ru": "Предметы гигиены, подгузники, пепел, мешки для пылесоса.",
                   "uk": "Предмети гігієни, пелюшки, попіл, мішки для пилососів",
                   "lt": "Higienos reikmenys, sauskelnės, pelenai, dulkių siurblių maišeliai",
-                  "_q": "Hygieneartikel, Windeln, Asche, Staubsaugerbeutel"
+                  "_q": "Hygieneartikel, Windeln, Asche, Staubsaugerbeutel",
+                  "nl": "Hygiëneartikelen, luiers, as, stofzuigerzakken"
                 },
                 "methode": "tonne"
               },
@@ -318,7 +334,8 @@
                   "ru": "Органические отходы",
                   "uk": "Органічні відходи",
                   "lt": "Organinės atliekos",
-                  "_q": "Biomüll"
+                  "_q": "Biomüll",
+                  "nl": "Organisch afval"
                 },
                 "inhalt": {
                   "de": "Bitte über den Restmüll mit entsorgen.\nObst- und Gemüsereste, Kaffeesatz, Teebeutel",
@@ -327,7 +344,8 @@
                   "ru": "Пожалуйста, утилизируйте вместе с остаточными отходами.\nОстатки фруктов и овощей, кофейная гуща, чайные пакетики.",
                   "uk": "Будь ласка, утилізуйте разом із залишками відходів.\nЗалишки фруктів і овочів, кавова гуща, чайні пакетики",
                   "lt": "Išmeskite kartu su likusiomis atliekomis.\nLikę vaisiai ir daržovės, kavos tirščiai, arbatos maišeliai",
-                  "_q": "Bitte über den Restmüll mit entsorgen.\nObst- und Gemüsereste, Kaffeesatz, Teebeutel"
+                  "_q": "Bitte über den Restmüll mit entsorgen.\nObst- und Gemüsereste, Kaffeesatz, Teebeutel",
+                  "nl": "Gelieve bij het restafval weg te gooien.\nRestjes groente en fruit, koffiedik, theezakjes"
                 },
                 "methode": "keine"
               },
@@ -340,7 +358,8 @@
                   "ru": "Упаковка",
                   "uk": "Упаковка",
                   "lt": "Pakuotė",
-                  "_q": "Verpackungen"
+                  "_q": "Verpackungen",
+                  "nl": "Verpakking"
                 },
                 "inhalt": {
                   "de": "Plastik, Dosen, Getränkekartons, Alufolie. Alles mit dem \"grünen Punkt\"\nVerpackungen aus Verbundstoffen — also etwa Getränkekartons, die im Inneren eine Kunststoffschicht haben — sind ebenfalls ein Fall für die Gelbe Tonne und den Gelben Sack",
@@ -349,7 +368,8 @@
                   "ru": "Пластик, банки, картонные коробки для напитков, алюминиевая фольга. Все с «зеленой точкой»\nУпаковка из композитных материалов, такая как картонные коробки для напитков с пластиковым слоем внутри, также может использоваться в качестве желтого контейнера и желтого пакета.",
                   "uk": "Пластик, банки, коробки від напоїв, алюмінієва фольга. Все із «зеленою крапкою»\nУпаковка з композитних матеріалів, як-от картонні коробки для напоїв із пластиковим шаром усередині, також є футляром для жовтого контейнера та жовтого пакета.",
                   "lt": "Plastikas, skardinės, gėrimų dėžutės, aliuminio folija. Viskas su „žaliu tašku“\nIš kompozicinių medžiagų pagamintos pakuotės, pvz., gėrimų dėžutės, kurių viduje yra plastikinis sluoksnis, taip pat yra geltonos dėžės ir geltono maišelio dėklas.",
-                  "_q": "Plastik, Dosen, Getränkekartons, Alufolie. Alles mit dem \"grünen Punkt\"\nVerpackungen aus Verbundstoffen — also etwa Getränkekartons, die im Inneren eine Kunststoffschicht haben — sind ebenfalls ein Fall für die Gelbe Tonne und den Gelben Sack"
+                  "_q": "Plastik, Dosen, Getränkekartons, Alufolie. Alles mit dem \"grünen Punkt\"\nVerpackungen aus Verbundstoffen — also etwa Getränkekartons, die im Inneren eine Kunststoffschicht haben — sind ebenfalls ein Fall für die Gelbe Tonne und den Gelben Sack",
+                  "nl": "Plastic, blikjes, drankkartons, aluminiumfolie. Alles met de “groene stip”\nOok verpakkingen van composietmaterialen – zoals drankkartons die aan de binnenkant een plastic laag hebben – zijn een pleidooi voor de gele bak en de gele zak"
                 },
                 "methode": "tonne"
               },
@@ -362,7 +382,8 @@
                   "ru": "Бумага",
                   "uk": "Папір",
                   "lt": "Popierius",
-                  "_q": "Papier"
+                  "_q": "Papier",
+                  "nl": "Papier"
                 },
                 "inhalt": {
                   "de": "Zeitungen, Kartons, Papiertüten",
@@ -371,7 +392,8 @@
                   "ru": "Газеты, картонные коробки, бумажные пакеты",
                   "uk": "Газети, картонні коробки, паперові пакети",
                   "lt": "Laikraščiai, kartoninės dėžės, popieriniai maišeliai",
-                  "_q": "Zeitungen, Kartons, Papiertüten"
+                  "_q": "Zeitungen, Kartons, Papiertüten",
+                  "nl": "Kranten, kartonnen dozen, papieren zakken"
                 },
                 "methode": "tonne"
               },
@@ -383,7 +405,8 @@
                   "ru": "Стекло",
                   "uk": "скло",
                   "lt": "Stiklas",
-                  "_q": "Glas"
+                  "_q": "Glas",
+                  "nl": "Glas"
                 },
                 "farbe": "#3bab4a",
                 "methode": "container",
@@ -394,7 +417,8 @@
                   "ru": "Если возможно, выбрасывайте бутылки и стаканы в стеклянный контейнер по вашему выбору.\n\nЕсли для вас это невозможно, смело ставьте бутылки рядом с мусорными контейнерами в вашей квартире. Мы будем рады утилизировать Ваше стекло.",
                   "uk": "Якщо можливо, будь ласка, викидайте пляшки та склянки у скляну ємність на ваш вибір.\n\nЯкщо у вас це неможливо, сміливо ставте пляшки поряд зі сміттєвими контейнерами у своїй квартирі. Ми з радістю утилізуємо ваше скло за вас.",
                   "lt": "Jei įmanoma, išmeskite butelius ir stiklines į pasirinktą stiklinį indą.\n\nJeigu jums tai nėra įmanoma, butelius drąsiai pastatykite prie savo bute esančių šiukšlių konteinerių. Mes mielai išmessime jūsų stiklinę.",
-                  "_q": "Flaschen und Gläser bitte wenn möglich an einem Glascontainer Ihrer Wahl entsorgen.\n\nWenn es Ihnen nicht möglich ist, stellen Sie die Flaschen gerne in der Wohnung neben die Müllbehälter. Wir entsorgen ihr Glas gerne für Sie."
+                  "_q": "Flaschen und Gläser bitte wenn möglich an einem Glascontainer Ihrer Wahl entsorgen.\n\nWenn es Ihnen nicht möglich ist, stellen Sie die Flaschen gerne in der Wohnung neben die Müllbehälter. Wir entsorgen ihr Glas gerne für Sie.",
+                  "nl": "Gooi flessen en glazen indien mogelijk weg in een glazen container naar keuze.\n\nAls dit voor u niet mogelijk is, kunt u de flessen gerust naast de afvalcontainers in uw appartement plaatsen. Wij voeren uw glas graag voor u af."
                 }
               }
             ],
@@ -405,7 +429,8 @@
               "ru": "Контейнеры стоят рядом с гаражом.",
               "uk": "Смітники поруч з гаражем.",
               "lt": "Šiukšliadėžės yra šalia garažo.",
-              "_q": "Die Tonnen stehen neben der Garage. "
+              "_q": "Die Tonnen stehen neben der Garage. ",
+              "nl": "De bakken staan ​​naast de garage."
             }
           },
           "sichtbar": {
@@ -430,7 +455,8 @@
                   "ru": "Медицинская служба по вызову",
                   "uk": "Медична чергова служба",
                   "lt": "Medicinos budėjimas",
-                  "_q": "Ärztlicher Bereitschaftsdienst"
+                  "_q": "Ärztlicher Bereitschaftsdienst",
+                  "nl": "Medische wachtdienst"
                 },
                 "nummer": "116117"
               },
@@ -442,7 +468,8 @@
                   "ru": "Вызов службы экстренной помощи при отравлении NRW",
                   "uk": "Екстрений виклик у зв’язку з отруєнням NRW",
                   "lt": "Apsinuodijimų pagalbos skambutis NRW",
-                  "_q": "Giftnotruf NRW"
+                  "_q": "Giftnotruf NRW",
+                  "nl": "Noodoproep voor gif NRW"
                 },
                 "nummer": "0228 19240"
               }
@@ -478,7 +505,8 @@
                   "ru": "Персональная рекомендация от нас. Всегда очень вкусный ресторан.\n\nРесторан Am Alten Rathaus расположен по адресу Heilig-Geist-Straße, 14. Здесь подают фирменные блюда, приготовленные на гриле, стейки, блюда из рыбы и баранины, а также салат-бар.\n• Время работы: вторник – пятница и воскресенье с 11:30 до 14:30. и 17:00. - 22:00, суббота 17:00. - 22:00, понедельник выходной.\n• Телефон и бронирование: 02861/605337.",
                   "uk": "Персональні рекомендації від нас. Завжди дуже смачний ресторан.\n\nРесторан Am Alten Rathaus розташований за адресою Heilig-Geist-Straße, 14. Тут пропонують страви, приготовані на грилі, стейки, страви з риби та баранини, а також салат-бар.\n• Час роботи: вівторок - п'ятниця та неділя 11:30 - 14:30. та 17:00 год. - 22:00, субота 17:00. - 22:00, понеділок вихідний.\n• Телефон та бронювання: 02861 / 605337",
                   "lt": "Asmeninė mūsų rekomendacija. Visada labai skanus restoranas.\n\n„Am Alten Rathaus“ restoranas, įsikūręs adresu Heilig-Geist-Straße 14, siūlo ant grotelių keptus patiekalus, kepsnius, žuvies ir avienos patiekalus bei savitarnos salotas.\n• Darbo laikas: antradienis – penktadienis ir sekmadienis 11.30 – 14.30 val. ir 17:00 val. – 22.00 val., šeštadienį 17.00 val. - 22:00, pirmadienis nedirba.\n• Telefonas ir rezervacija: 02861 / 605337",
-                  "_q": "Persönliche Empfehlung von uns. Ein immer sehr leckeres Restaurant.\n\nDas Restaurant Am Alten Rathaus liegt in der Heilig-Geist-Straße 14 und bietet Grillspezialitäten, Steaks, Fisch- und Lammgerichte sowie ein Salatbuffet.\n• Öffnungszeiten: Dienstag–Freitag und Sonntag 11:30–14:30 Uhr und 17:00–22:00 Uhr, Samstag 17:00–22:00 Uhr, Montag Ruhetag.\n• Telefon & Reservierung: 02861 / 605337"
+                  "_q": "Persönliche Empfehlung von uns. Ein immer sehr leckeres Restaurant.\n\nDas Restaurant Am Alten Rathaus liegt in der Heilig-Geist-Straße 14 und bietet Grillspezialitäten, Steaks, Fisch- und Lammgerichte sowie ein Salatbuffet.\n• Öffnungszeiten: Dienstag–Freitag und Sonntag 11:30–14:30 Uhr und 17:00–22:00 Uhr, Samstag 17:00–22:00 Uhr, Montag Ruhetag.\n• Telefon & Reservierung: 02861 / 605337",
+                  "nl": "Persoonlijk advies van ons. Een altijd erg lekker restaurant.\n\nHet restaurant Am Alten Rathaus bevindt zich aan Heilig-Geist-Straße 14 en biedt gegrilde specialiteiten, steaks, vis- en lamsgerechten en een saladebuffet.\n• Openingstijden: dinsdag t/m vrijdag en zondag 11.30 - 14.30 uur. en 17.00 uur - 22.00 uur, zaterdag 17.00 uur - 22.00 uur, maandag gesloten.\n• Telefoon & reserveren: 02861 / 605337"
                 },
                 "adresse": "Heilig-Geist-Straße 14",
                 "url": "https://www.restaurantamaltenrathaus.de/",
@@ -496,7 +524,8 @@
                   "ru": "Mezzomar Borken — это ресторан современной средиземноморской и итальянской кухни, расположенный по адресу: Weseler Straße 9, 46325 Borken",
                   "uk": "Mezzomar Borken — ресторан сучасної середземноморської та італійської кухні за адресою Weseler Straße 9 у 46325 Borken",
                   "lt": "„Mezzomar Borken“ yra modernios Viduržemio jūros ir itališkos virtuvės restoranas, esantis Weseler Straße 9, 46325 Borken.",
-                  "_q": "Das Mezzomar Borken ist ein Restaurant für moderne mediterrane und italienische Küche an der Weseler Straße 9 in 46325 Borken"
+                  "_q": "Das Mezzomar Borken ist ein Restaurant für moderne mediterrane und italienische Küche an der Weseler Straße 9 in 46325 Borken",
+                  "nl": "De Mezzomar Borken is een restaurant voor moderne mediterrane en Italiaanse gerechten aan de Weseler Straße 9 in 46325 Borken"
                 },
                 "adresse": "Weseler Straße 9, 46325 Borke",
                 "url": "https://www.mezzomar.de/standorte/borken/",
@@ -519,7 +548,8 @@
                   "ru": "Таверна Токсотис в Боркене — греческий ресторан с уютной атмосферой, около 85 мест и выбором блюд греческой и интернациональной кухни.",
                   "uk": "Taverna Toxotis у Боркені - це грецький ресторан із затишною атмосферою, близько 85 місць і вибором грецьких та міжнародних страв.",
                   "lt": "Borkeno taverna Toxotis yra graikiškas restoranas su jaukia atmosfera, maždaug 85 sėdimomis vietomis ir graikiškų bei tarptautinių patiekalų pasirinkimu.",
-                  "_q": "Die Taverna Toxotis in Borken ist ein griechisches Restaurant mit gemütlichem Ambiente, rund 85 Plätzen und einer Auswahl an griechischen sowie internationalen Spezialitäten"
+                  "_q": "Die Taverna Toxotis in Borken ist ein griechisches Restaurant mit gemütlichem Ambiente, rund 85 Plätzen und einer Auswahl an griechischen sowie internationalen Spezialitäten",
+                  "nl": "De Taverna Toxotis in Borken is een Grieks restaurant met een gezellige sfeer, ongeveer 85 zitplaatsen en een selectie Griekse en internationale specialiteiten"
                 },
                 "telefon": "02861 9294222"
               },
@@ -532,7 +562,8 @@
                   "ru": "ESTIA Borken — греческий ресторан в старинной деревенской гостинице с пивным садом и залом для проведения мероприятий в Боркене.",
                   "uk": "ESTIA Borken – це грецький ресторан у старовинній сільській корчмі з пивним садом і залом для проведення заходів у Боркені",
                   "lt": "ESTIA Borken yra graikų restoranas senoje užeigoje su alaus sodu ir renginių sale Borken mieste.",
-                  "_q": "Das ESTIA Borken ist ein griechisches Restaurant in einem alten Landgasthaus mit Biergarten und Eventraum in Borken"
+                  "_q": "Das ESTIA Borken ist ein griechisches Restaurant in einem alten Landgasthaus mit Biergarten und Eventraum in Borken",
+                  "nl": "De ESTIA Borken is een Grieks restaurant in een oude herberg met een biertuin en evenementenruimte in Borken"
                 },
                 "adresse": "Leetstegge 1, 46325 Borken",
                 "url": "https://estia-borken.de/",
@@ -585,7 +616,8 @@
                   "ru": "Предложения общественного транспорта в районе города Боркен",
                   "uk": "Пропозиції громадського транспорту в районі міста Боркен",
                   "lt": "Viešojo transporto pasiūlymai Borkeno miesto rajone",
-                  "_q": "ÖPNV-Angebote im Stadtgebiet Borken"
+                  "_q": "ÖPNV-Angebote im Stadtgebiet Borken",
+                  "nl": "Openbaar vervoersaanbod in het stadsgebied van Borken"
                 },
                 "url": "https://www.borken.de/de/leben-in-borken/Mobilitaet/OePNV-Angebote.php"
               },
@@ -598,7 +630,8 @@
                   "ru": "Другие автобусные маршруты",
                   "uk": "Інші автобусні сполучення",
                   "lt": "Kiti susisiekimai autobusais",
-                  "_q": "Weitere Busverbindungen"
+                  "_q": "Weitere Busverbindungen",
+                  "nl": "Overige busverbindingen"
                 }
               },
               {
@@ -609,7 +642,8 @@
                   "ru": "Deutsche Bahn (Старт Боркен (Вестф)",
                   "uk": "Deutsche Bahn (Початок Borken(Westf)",
                   "lt": "Deutsche Bahn (pradėti Borken (Westf)",
-                  "_q": "Deutsche Bahn (Start Borken(Westf)"
+                  "_q": "Deutsche Bahn (Start Borken(Westf)",
+                  "nl": "Deutsche Bahn (Start Borken(Westf)"
                 },
                 "url": "https://www.bahn.de/"
               }
@@ -639,7 +673,8 @@
               "ru": "Мы будем рады получить от вас хороший отзыв на Booking.\n\nЕсли у вас есть критика, мы будем признательны, если вы дадите нам возможность решить любые проблемы заранее.",
               "uk": "Ми будемо раді отримати хороший відгук від вас на Booking.\n\nЯкщо у вас є критика, ми будемо вдячні, якщо ви дасте нам можливість вирішити будь-які проблеми заздалегідь.",
               "lt": "Mums būtų malonu iš jūsų gauti gerą atsiliepimą apie „Booking“.\n\nJei turite kritikos, būtume dėkingi, jei suteiktumėte mums galimybę iš anksto išspręsti bet kokias problemas.",
-              "_q": "Gerne würden wir uns über eine gute Bewertung bei Booking von Ihnen freuen.\n\nBei Kritik würden wir es schön finden, wenn Sie uns vorab die Chance gegeben haben , eventuelle Probleme bereits im Vorfeld löse zu dürfen. "
+              "_q": "Gerne würden wir uns über eine gute Bewertung bei Booking von Ihnen freuen.\n\nBei Kritik würden wir es schön finden, wenn Sie uns vorab die Chance gegeben haben , eventuelle Probleme bereits im Vorfeld löse zu dürfen. ",
+              "nl": "Wij ontvangen graag een goede beoordeling van u op Booking.com.\n\nAls u kritiek heeft, stellen wij het op prijs als u ons de kans geeft om eventuele problemen vooraf op te lossen."
             },
             "umfrage": true
           }
@@ -659,7 +694,8 @@
               "ru": "Такси Отлив: 02861 1414\nТакси Менхен: 02861 8970 (также для такси AST)\nТакси Иммель (трансфер из аэропорта + групповые поездки) 02861 605 443",
               "uk": "Таксі Еббінг: 02861 1414\nТаксі Менчен: 02861 8970 (також для таксі AST)\nТаксі Іммель (трансфер з аеропорту + групові поїздки) 02861 605 443",
               "lt": "Taksi Ebingas: 02861 1414\nTaxi Menchen: 02861 8970 (taip pat ir AST taksi)\nTaxi Immel (pervežimas į oro uostą + grupinės kelionės) 02861 605 443",
-              "_q": "Taxi Ebbing: 02861 1414\nTaxi Menchen: 02861 8970  ( Auch für AST Taxis)\nTaxi Immel ( Flughafentransfer + Gruppenfahrten) 02861 605 443"
+              "_q": "Taxi Ebbing: 02861 1414\nTaxi Menchen: 02861 8970  ( Auch für AST Taxis)\nTaxi Immel ( Flughafentransfer + Gruppenfahrten) 02861 605 443",
+              "nl": "Taxi Ebbing: 02861 1414\nTaxi Menchen: 02861 8970 (ook voor AST-taxi's)\nTaxi Immel (luchthaventransfer + groepsreizen) 02861 605 443"
             },
             "telefon": "0000"
           }
@@ -680,7 +716,8 @@
               "ru": "<p>Важное замечание о\nлошади на ферме </p>\n\n<p>Лошади на\nна нашей ферме не являются членами принимающей семьи, </p>\n\n<p>но есть\nСобственность отдельных монтажников. </p><p><br></p>\n\n<p>Поэтому мы просим вас\nтепло, лошадям тоже </p>\n\n<p>все еще поглаживаю\nкормить. </p>\n\n<p>Неправильный\nКормление может вызвать у лошадей серьезные заболевания и недуги. </p>\n\n<p>здоровье\nнанести ущерб. Для защиты и благополучия животных </p>\n\n<p>мы просим вас,\nОбязательно соблюдайте это правило. </p><p><br></p>\n\n<p>Спасибо за ваше\nВаше понимание и внимание! </p>\n\n<p>Мы желаем вам\nприятного и спокойного времяпрепровождения! </p>\n\n<p>Ваши хозяева -&nbsp;<span>Семья Кнорре -</span><span>&nbsp;</span></p>",
               "uk": "<p>Важлива примітка про\nконі на фермі </p>\n\n<p>Коні далі\nна нашій фермі не є частиною приймаючої родини, </p>\n\n<p>але є\nВластивість окремих наладників. </p><p><br></p>\n\n<p>Тому просимо вас\nтепло, коні також </p>\n\n<p>все ще гладить\nгодувати. </p>\n\n<p>Невірний\nГодування може спричинити серйозні захворювання та захворювання коней </p>\n\n<p>здоров'я\nзаподіяти шкоду. Для захисту та благополуччя тварин </p>\n\n<p>ми просимо вас,\nОбов'язково дотримуйтесь цього правила. </p><p><br></p>\n\n<p>Дякуємо за ваші\nВаше розуміння та увага! </p>\n\n<p>Бажаємо тобі\nприємного та спокійного проведення часу! </p>\n\n<p>Ваші господарі -&nbsp;<span>Сім'я Кнорре -</span><span>&nbsp;</span></p>",
               "lt": "<p>Svarbi pastaba apie\narkliai ūkyje </p>\n\n<p>Arkliai ant\nmūsų ūkyje nėra priimančios šeimos nariai, </p>\n\n<p>bet yra\nAtskirų reguliatorių savybė. </p><p><br></p>\n\n<p>Todėl prašome jūsų\nšiltai, arkliai irgi ne </p>\n\n<p>vis dar glostydamas\npašarų. </p>\n\n<p>Neteisingas\nŠėrimas gali sukelti sunkias arklio ligas ir ligas </p>\n\n<p>sveikatos\nsukelti žalą. Gyvūnų apsaugai ir gerovei </p>\n\n<p>mes tavęs klausiame,\nBūtinai laikykitės šios taisyklės. </p><p><br></p>\n\n<p>Ačiū už jūsų\nJūsų supratimas ir dėmesys! </p>\n\n<p>Linkime jums\ngero ir ramaus laiko! </p>\n\n<p>Jūsų šeimininkai -&nbsp;<span>Knorre šeima -</span><span>&nbsp;</span></p>",
-              "_q": "<p>Wichtiger Hinweis zu\nden Pferden auf dem Hof </p>\n\n<p>Die Pferde auf\nunserem Hof gehören nicht zur Gastgeberfamilie, </p>\n\n<p>sondern Sind\nEigentum separater Einsteller. </p><p><br></p>\n\n<p>Wir bitten Sie daher\nherzlich, die Pferde weder zu </p>\n\n<p>streicheln noch zu\nfüttern. </p>\n\n<p>Eine falsche\nFütterung kann bei Pferden schwere Erkrankungen und </p>\n\n<p>gesundheitliche\nSchäden verursachen. Zum Schutz und Wohl der Tiere </p>\n\n<p>bitten wir Sie,\ndiese Regel unbedingt zu beachten. </p><p><br></p>\n\n<p>Vielen Dank für Ihr\nVerständnis und Ihre Rücksichtnahme! </p>\n\n<p>Wir wünschen Ihnen\neine schöne und erholsame Zeit! </p>\n\n<p>Ihre Gastgeber -&nbsp;<span>Familie Knorre -</span><span>&nbsp;</span></p>"
+              "_q": "<p>Wichtiger Hinweis zu\nden Pferden auf dem Hof </p>\n\n<p>Die Pferde auf\nunserem Hof gehören nicht zur Gastgeberfamilie, </p>\n\n<p>sondern Sind\nEigentum separater Einsteller. </p><p><br></p>\n\n<p>Wir bitten Sie daher\nherzlich, die Pferde weder zu </p>\n\n<p>streicheln noch zu\nfüttern. </p>\n\n<p>Eine falsche\nFütterung kann bei Pferden schwere Erkrankungen und </p>\n\n<p>gesundheitliche\nSchäden verursachen. Zum Schutz und Wohl der Tiere </p>\n\n<p>bitten wir Sie,\ndiese Regel unbedingt zu beachten. </p><p><br></p>\n\n<p>Vielen Dank für Ihr\nVerständnis und Ihre Rücksichtnahme! </p>\n\n<p>Wir wünschen Ihnen\neine schöne und erholsame Zeit! </p>\n\n<p>Ihre Gastgeber -&nbsp;<span>Familie Knorre -</span><span>&nbsp;</span></p>",
+              "nl": "<p>Belangrijke opmerking over\nde paarden op de boerderij </p>\n\n<p>De paarden aan\nop onze boerderij maken geen deel uit van het gastgezin, </p>\n\n<p>maar zijn\nEigendom van afzonderlijke afstellers. </p><p><br></p>\n\n<p>Daarom vragen wij u\nhartelijk, de paarden ook niet </p>\n\n<p>nog steeds aan het strelen\nvoeden. </p>\n\n<p>Een verkeerde\nVoeren kan bij paarden ernstige ziekten en kwalen veroorzaken </p>\n\n<p>gezondheid\nschade veroorzaken. Voor de bescherming en het welzijn van dieren </p>\n\n<p>wij vragen je,\nZorg ervoor dat u deze regel volgt. </p><p><br></p>\n\n<p>Dank u voor uw\nUw begrip en aandacht! </p>\n\n<p>Wij wensen jou\neen fijne en ontspannende tijd gewenst! </p>\n\n<p>Uw gastheren -&nbsp;<span>Familie Knorre -</span><span>&nbsp;</span></p>"
             },
             "fotos": [
               "dateien/mxhjo2nf-1.jpg"
@@ -693,17 +730,8 @@
             "ru": "Важная информация о лошадях",
             "uk": "Важлива інформація про коней",
             "lt": "Svarbi informacija apie arklius",
-            "_q": "Wichtige Infos zu den Pferden"
-          }
-        }
-      ],
-      "links": [
-        {
-          "id": "sksujco",
-          "bis": "2026-12-10",
-          "k": {
-            "iv": "crmJi5+mNXPR5nN8",
-            "ct": "6VNras2p52B2uogiuXcyKOncQd+vjJx9V6hprsoKR328SljZYQ/epwbM"
+            "_q": "Wichtige Infos zu den Pferden",
+            "nl": "Belangrijke informatie over de paarden"
           }
         }
       ]
