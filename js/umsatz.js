@@ -92,7 +92,7 @@ async function syncJetzt(manuell) {
     await ghSchreiben(DATEI, b64e(new TextEncoder().encode(await verpacken(passwort(), { ...D, gesichert: undefined }))), 'Umsatz gesichert (verschlüsselt)');
     D.gesichert = stand; ls.set('gm-umsatz', JSON.stringify(D)); Z.sync = '';
     if (manuell) toast('Umsätze verschlüsselt gesichert.');
-  } catch (e) { Z.sync = 'fehler'; toast('Sicherung fehlgeschlagen: ' + e.message); }
+  } catch (e) { Z.sync = 'fehler'; toast(/^40[13]/.test(e.message) ? 'Sicherung fehlgeschlagen: Der GitHub-Token in den Einstellungen darf nicht schreiben. Bitte einen Token mit „Contents: Read and write“ für dieses Repo eintragen. Deine Umsätze bleiben auf diesem Gerät gespeichert.' : 'Sicherung fehlgeschlagen: ' + e.message); }
   zeichneStatus();
 }
 function statusText() {
