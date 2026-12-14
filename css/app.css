@@ -369,3 +369,35 @@ p.hint{margin:0 0 12px}
 .direkt-form button:disabled{opacity:.55;cursor:default}
 .direkt-formstatus:empty{display:none}
 @media(max-width:700px){.direkt-spalten{grid-template-columns:minmax(0,1fr);gap:14px}}
+
+/* Umsatz (Verwaltung) */
+.umsatz{--z-netto:light-dark(#1f8050,#278552);--z-kom:light-dark(#c98a1a,#c69224)}
+.z-kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.z-jahr{display:flex;align-items:center;gap:4px}.z-jahr select{width:auto;font-weight:700;font-size:18px}
+.z-status{font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--tint);color:var(--green2)}
+.z-status:empty{display:none}.z-status.warn{background:light-dark(#f7e9e4,#3a231d);color:var(--brick)}
+.z-hl{box-shadow:inset 0 0 0 2px var(--z-netto),var(--sh)}.z-hl .ic{background:var(--z-netto);color:#fff}
+.z-leg{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px}
+.z-leg span{display:inline-flex;align-items:center;gap:6px}.z-leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.z-leg i.z-netto{background:var(--z-netto)}.z-leg i.z-kom{background:var(--z-kom)}
+.z-chart{width:100%;height:auto;display:block;margin:6px 0 10px}
+.z-chart .z-grid{stroke:var(--line);stroke-width:1}
+.z-chart .z-ax{fill:var(--mute);font-size:12px}.z-chart .z-ax.on{fill:var(--ink);font-weight:700}
+.z-chart .z-netto{fill:var(--z-netto)}.z-chart .z-kom{fill:var(--z-kom)}
+.z-chart .z-hit{fill:transparent}.z-bar{cursor:pointer;outline:none}
+.z-bar:hover .z-hit,.z-bar:focus-visible .z-hit,.z-bar.on .z-hit{fill:var(--tint)}
+.z-tab{overflow-x:auto;margin:0 -4px}
+.z-tab table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.z-tab th,.z-tab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.z-tab th:first-child{text-align:left}.z-tab thead th{color:var(--mute);font-weight:600;font-size:13px}
+.z-tab tbody tr{cursor:pointer}.z-tab tbody tr:hover,.z-tab tbody tr.on{background:var(--tint)}
+.z-tab tfoot th,.z-tab tfoot td{font-weight:700;border-bottom:0}.z-tab tfoot tr:first-child>*{border-top:2px solid var(--line)}
+.z-tab tr.z-ges>*{color:var(--green2)}
+.z-inl select{width:auto;min-height:32px;padding:2px 8px;font-size:14px;display:inline-block}
+.z-liste{display:grid;gap:8px}
+.z-b{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 4px 10px 12px;border-radius:12px;background:var(--bg)}
+.z-b>div{display:grid}.z-b-zahl{text-align:right;font-variant-numeric:tabular-nums}
+.z-hilfe{margin-top:14px;font-size:14.5px}.z-hilfe summary{cursor:pointer;color:var(--green2);font-weight:600}.z-hilfe p{margin:8px 0 0}
+.z-tab tr.leer>*{color:var(--mute);font-weight:400}.z-tab tr.leer b{font-weight:400}
+@media(max-width:600px){.z-tab th:nth-child(n+5),.z-tab td:nth-child(n+5){display:none}.z-tab table{font-size:13.5px}.z-tab th,.z-tab td{padding:8px 3px}
+  .z-b{grid-template-columns:1fr auto}.z-b>div:first-child{grid-column:1/-1}.z-b-zahl{text-align:left}}

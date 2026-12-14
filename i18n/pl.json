@@ -258,5 +258,6 @@
   "direkt.kopieren": "Skopiuj link",
   "direkt.lesezeichen": "Zapisz link w zakładkach przeglądarki, aby wrócić do niego później.",
   "direkt.kopiert": "Link skopiowany.",
-  "direkt.oeffentlicherLink": "Link do bezpośredniego zapytania"
+  "direkt.oeffentlicherLink": "Link do bezpośredniego zapytania",
+  "admin.umsatz": "Przychód"
 }

@@ -182,7 +182,7 @@ window.render = () => {
   if (!$('#sheet[open]') && !$('dialog[open]')) window.scrollTo(0, 0);
   document.body.className = '';
   if (h === 'direktanfrage') return direktAnsicht(app, sprachWahl(), us[0] ? '#' + encodeURIComponent(us[0].id) : '#');
-  if (h === 'verwaltung' || h === 'einstellungen' || h.startsWith('bearbeiten-') || h.startsWith('qr-')) { document.body.className = 'is-admin'; return admin(h); }
+  if (h === 'verwaltung' || h === 'einstellungen' || h === 'umsatz' || h.startsWith('bearbeiten-') || h.startsWith('qr-')) { document.body.className = 'is-admin'; return admin(h); }
   const { id, tok, wid } = teileHash(h);
   const u = us.find(x => x.id === id) || (!h || us.length === 1 ? us[0] : null);
   if (!u) { app.innerHTML = `<div class="msg"><p>${t('gast.nichtGefunden')}</p></div>`; return; }

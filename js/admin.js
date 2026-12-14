@@ -4,7 +4,7 @@ const app = $('#app');
 const A = { inhalt: null, wlanQr: false, edit: null, link: null, radius: 15 };
 const clone = o => structuredClone(o);
 const slug = s => String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/-{2,}/g, '-').replace(/^-|-$/g, '') || 'unterkunft';
-const RESERVIERT = ['verwaltung', 'einstellungen', 'direktanfrage'];
+const RESERVIERT = ['verwaltung', 'einstellungen', 'direktanfrage', 'umsatz'];
 const uid = () => Math.random().toString(36).slice(2, 9);
 const std = () => S.daten.einstellungen.standardSprache || 'de';
 const tr = (v, l) => v && typeof v === 'object' ? (v[l] || '') : (l === std() ? (v || '') : '');
@@ -64,7 +64,7 @@ function kopf(titel, zurueck) {
     <div class="adm-bar">
       ${zurueck ? `<a class="icon-btn" href="#verwaltung" aria-label="${t('admin.zurueck')}">${icon('arrow-left')}</a>` : `<span class="brand">${icon('house')}</span>`}
       <h1>${esc(titel)}</h1>
-      <nav class="adm-nav"><a href="#verwaltung">${t('admin.unterkuenfte')}</a><a href="#einstellungen">${t('admin.einstellungen')}</a>
+      <nav class="adm-nav"><a href="#verwaltung">${t('admin.unterkuenfte')}</a><a href="#umsatz">${t('admin.umsatz')}</a><a href="#einstellungen">${t('admin.einstellungen')}</a>
       ${sprachen().length > 1 ? `<select class="ui-lang" aria-label="${t('ui.sprache')}">${sprachen().map(c => `<option value="${c}"${c === S.sprache ? ' selected' : ''}>${esc(S.texte[c]._name)}</option>`).join('')}</select>` : ''}</nav>
     </div>
     <div class="pub">
@@ -388,6 +388,7 @@ async function ghSchreiben(pfad, inhaltB64, nachricht) {
   const r = await fetch(ghApi(pfad), { method: 'PUT', headers: h, body: JSON.stringify({ message: nachricht, content: inhaltB64, sha, branch: br }) });
   if (!r.ok) throw new Error(r.status + ' ' + ((await r.json().catch(() => ({}))).message || ''));
 }
+window.ghSchreiben = ghSchreiben; window.ghApi = ghApi; window.ghBereit = ghBereit;
 const b64 = s => { const by = typeof s === 'string' ? new TextEncoder().encode(s) : s; let bin = ''; for (let i = 0; i < by.length; i += 0x8000) bin += String.fromCharCode(...by.subarray(i, i + 0x8000)); return btoa(bin); };
 async function veroeffentlichen(leise) {
   if (!ghBereit()) { toast(t('admin.ghFehlt')); if (!leise) location.hash = 'einstellungen'; return false; }
@@ -604,10 +605,12 @@ window.admin = h => {
   const { id, wid } = teileHash(h.replace(/^(bearbeiten|qr)-/, '')), u = S.daten.unterkuenfte.find(x => x.id === id);
   document.title = t('admin.titel') + ' · ' + t('app.titel');
   if (h === 'einstellungen') app.innerHTML = einstellungen();
+  else if (h === 'umsatz') { document.title = t('admin.umsatz') + ' · ' + t('app.titel'); app.innerHTML = kopf(t('admin.umsatz'), true) + umsatzSeite(); }
   else if (h.startsWith('bearbeiten-') && u) app.innerHTML = bearbeiten(u);
   else if (h.startsWith('qr-') && u) app.innerHTML = qrSeite(u, wid);
   else app.innerHTML = uebersicht();
   status(); binden();
+  if (h === 'umsatz') umsatzStart();
   app.querySelector('.more')?.addEventListener('click', e => { if (e.target.closest('.menu button')) e.currentTarget.open = false; });
   $('#wdlg')?.addEventListener('close', () => { A.edit = null; A.icoOffen = false; });
 };
