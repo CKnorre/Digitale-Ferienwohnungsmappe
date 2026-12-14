@@ -372,6 +372,7 @@ p.hint{margin:0 0 12px}
 
 /* Umsatz (Verwaltung) */
 .umsatz{--z-netto:light-dark(#1f8050,#278552);--z-kom:light-dark(#c98a1a,#c69224)}
+.umsatz .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .z-kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .z-jahr{display:flex;align-items:center;gap:4px}.z-jahr select{width:auto;font-weight:700;font-size:18px}
 .z-status{font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--tint);color:var(--green2)}
@@ -399,5 +400,5 @@ p.hint{margin:0 0 12px}
 .z-b>div{display:grid}.z-b-zahl{text-align:right;font-variant-numeric:tabular-nums}
 .z-hilfe{margin-top:14px;font-size:14.5px}.z-hilfe summary{cursor:pointer;color:var(--green2);font-weight:600}.z-hilfe p{margin:8px 0 0}
 .z-tab tr.leer>*{color:var(--mute);font-weight:400}.z-tab tr.leer b{font-weight:400}
-@media(max-width:600px){.z-tab th:nth-child(n+5),.z-tab td:nth-child(n+5){display:none}.z-tab table{font-size:13.5px}.z-tab th,.z-tab td{padding:8px 3px}
+@media(max-width:600px){.z-tab th:nth-child(n+5),.z-tab td:nth-child(n+5){display:none}.z-tab th:nth-child(5),.z-tab td:nth-child(5){display:table-cell}.z-tab th:nth-child(4),.z-tab td:nth-child(4){display:none}.z-tab table{font-size:13.5px}.z-tab th,.z-tab td{padding:8px 3px}
   .z-b{grid-template-columns:1fr auto}.z-b>div:first-child{grid-column:1/-1}.z-b-zahl{text-align:left}}

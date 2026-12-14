@@ -9,7 +9,7 @@ const DATEI = 'data/umsatz.json';
 const Z = { jahr: new Date().getFullYear(), monat: null, edit: null, sync: 'aus', remote: null, geladen: false, timer: 0 };
 
 /* ---------- Daten ---------- */
-const leer = () => ({ v: 1, prozent: 12, bezug: 'abreise', buchungen: [], stand: '', gesichert: '' });
+const leer = () => ({ v: 1, prozent: 12, gebuehrProzent: 1.4, bezug: 'abreise', buchungen: [], stand: '', gesichert: '' });
 let D = (() => { try { return { ...leer(), ...JSON.parse(ls.get('gm-umsatz')) }; } catch { return leer(); } })();
 const passwort = () => ls.get('gm-umsatz-pw') || '';
 const r2 = n => Math.round((+n || 0) * 100) / 100;
@@ -17,7 +17,9 @@ const eur = n => (+n || 0).toLocaleString('de-DE', { style: 'currency', currency
 const eur0 = n => (+n || 0).toLocaleString('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 const tag = iso => iso ? new Date(iso + 'T12:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
 const naechte = b => b.anreise && b.abreise ? Math.max(0, Math.round((new Date(b.abreise + 'T12:00') - new Date(b.anreise + 'T12:00')) / 864e5)) : 0;
-const netto = b => r2(b.brutto - b.kommission);
+const abzug = b => r2((+b.kommission || 0) + (+b.gebuehr || 0));
+const netto = b => r2(b.brutto - abzug(b));
+const MONATSKURZ = { jan: 1, feb: 2, mär: 3, mae: 3, mar: 3, apr: 4, mai: 5, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, okt: 10, oct: 10, nov: 11, dez: 12, dec: 12 };
 const bezugDatum = b => (D.bezug === 'anreise' ? b.anreise : b.abreise) || b.anreise || b.abreise || '';
 const uid = () => Math.random().toString(36).slice(2, 9);
 
@@ -27,9 +29,9 @@ function sichern(ohneSync) {
   if (!ohneSync) planeSync();
 }
 function summe(liste) {
-  const s = { brutto: 0, kommission: 0, netto: 0, naechte: 0, n: 0 };
-  for (const b of liste) { s.brutto += +b.brutto || 0; s.kommission += +b.kommission || 0; s.naechte += naechte(b); s.n++; }
-  s.brutto = r2(s.brutto); s.kommission = r2(s.kommission); s.netto = r2(s.brutto - s.kommission);
+  const s = { brutto: 0, kommission: 0, gebuehr: 0, netto: 0, naechte: 0, n: 0 };
+  for (const b of liste) { s.brutto += +b.brutto || 0; s.kommission += +b.kommission || 0; s.gebuehr += +b.gebuehr || 0; s.naechte += naechte(b); s.n++; }
+  s.brutto = r2(s.brutto); s.kommission = r2(s.kommission); s.gebuehr = r2(s.gebuehr); s.abzug = r2(s.kommission + s.gebuehr); s.netto = r2(s.brutto - s.abzug);
   return s;
 }
 const imJahr = j => D.buchungen.filter(b => bezugDatum(b).startsWith(j + '-'));
@@ -175,17 +177,20 @@ function isoDatum(v) {
   if (/^\d{5}(\.\d+)?$/.test(s)) { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(+s) * 864e5); return d.toISOString().slice(0, 10); } /* Excel-Seriennummer */
   if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})/))) return `${m[1]}-${m[2]}-${m[3]}`;
   if ((m = s.match(/^(\d{1,2})[./](\d{1,2})[./](\d{2,4})/))) return `${m[3].length === 2 ? '20' + m[3] : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  if ((m = s.match(/^(\d{1,2})\.?\s+([A-Za-zÄÖÜäöü]+)\.?\s+(\d{4})/)) && MONATSKURZ[m[2].slice(0, 3).toLowerCase()]) return `${m[3]}-${String(MONATSKURZ[m[2].slice(0, 3).toLowerCase()]).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
   const d = new Date(s); return isNaN(d) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 const SPALTEN = {
   nr: ['buchungsnummer', 'reservierungsnummer', 'book number', 'booking number', 'reservation number', 'bestätigungsnummer'],
   anreise: ['anreise', 'check-in', 'check in', 'arrival'],
-  abreise: ['abreise', 'check-out', 'check out', 'departure'],
+  abreise: ['abreise', 'checkout', 'check-out', 'check out', 'departure'],
   gast: ['name des gastes', 'gastname', 'guest name', 'gast', 'gebucht von', 'booked by'],
   preis: ['preis', 'price', 'gesamtpreis', 'total price', 'betrag'],
   kommission: ['provisionsbetrag', 'kommissionsbetrag', 'commission amount', 'provision', 'kommission', 'commission'],
   prozent: ['provision %', 'kommission %', 'commission %', 'provisionssatz'],
-  status: ['status']
+  gebuehr: ['servicegebühr', 'payments service fee', 'payment service fee', 'payment charge', 'zahlungsgebühr'],
+  art: ['art', 'type'],
+  status: ['buchungsstatus', 'reservation status', 'status']
 };
 function ordneSpalten(kopf) {
   const k = kopf.map(x => String(x).trim().toLowerCase()), m = {};
@@ -201,29 +206,31 @@ async function importiere(file) {
   const ki = zeilen.findIndex(z => { const m = ordneSpalten(z); return m.anreise != null && m.preis != null; });
   if (ki < 0) throw new Error('In der Datei habe ich keine Spalten „Anreise“ und „Preis“ gefunden.');
   const m = ordneSpalten(zeilen[ki]), wert = (z, f) => m[f] != null ? z[m[f]] : '';
-  let neu = 0, akt = 0, storno = 0;
+  let neu = 0, akt = 0, storno = 0, andere = 0;
   for (const z of zeilen.slice(ki + 1)) {
     const anreise = isoDatum(wert(z, 'anreise')); if (!anreise) continue;
     if (/storn|cancel/i.test(wert(z, 'status'))) { storno++; continue; }
+    if (m.art != null && wert(z, 'art') && !/^(buchung|reservation|booking)/i.test(wert(z, 'art'))) { andere++; continue; }
     const brutto = r2(zahl(wert(z, 'preis')));
-    let kommission = m.kommission != null ? r2(zahl(wert(z, 'kommission'))) : 0;
+    let kommission = m.kommission != null ? r2(Math.abs(zahl(wert(z, 'kommission')))) : 0;
+    const gebuehr = m.gebuehr != null ? r2(Math.abs(zahl(wert(z, 'gebuehr')))) : 0;
     if (m.kommission == null) kommission = r2(brutto * (m.prozent != null ? zahl(wert(z, 'prozent')) : D.prozent) / 100);
-    const nr = String(wert(z, 'nr')).trim(), b = { anreise, abreise: isoDatum(wert(z, 'abreise')), gast: String(wert(z, 'gast')).trim(), kanal: 'booking', brutto, kommission, nr };
+    const nr = String(wert(z, 'nr')).trim(), b = { anreise, abreise: isoDatum(wert(z, 'abreise')), gast: String(wert(z, 'gast')).trim(), kanal: 'booking', brutto, kommission, gebuehr, nr };
     const da = D.buchungen.find(x => (nr && x.nr === nr) || (!nr && x.kanal === 'booking' && x.anreise === b.anreise && x.gast === b.gast));
     if (da) { Object.assign(da, { ...b, notiz: da.notiz }); akt++; } else { D.buchungen.push({ id: uid(), ...b }); neu++; }
   }
   sichern();
   const jahre = D.buchungen.map(b => +bezugDatum(b).slice(0, 4)).filter(Boolean);
   if (neu && !jahre.includes(Z.jahr)) Z.jahr = Math.max(...jahre);
-  return { neu, akt, storno };
+  return { neu, akt, storno, andere };
 }
 
 /* ---------- Export ---------- */
 function csvExport() {
-  const z = [['Anreise', 'Abreise', 'Nächte', 'Gast', 'Kanal', 'Buchungsnummer', 'Brutto', 'Kommission', 'Netto', 'Notiz']];
+  const z = [['Anreise', 'Abreise', 'Nächte', 'Gast', 'Kanal', 'Buchungsnummer', 'Brutto', 'Kommission', 'Servicegebühr', 'Netto', 'Notiz']];
   const zf = n => (+n || 0).toFixed(2).replace('.', ',');
   for (const b of [...D.buchungen].sort((a, c) => a.anreise.localeCompare(c.anreise)))
-    z.push([tag(b.anreise), tag(b.abreise), naechte(b), b.gast || '', KANAL[b.kanal] || b.kanal, b.nr || '', zf(b.brutto), zf(b.kommission), zf(netto(b)), b.notiz || '']);
+    z.push([tag(b.anreise), tag(b.abreise), naechte(b), b.gast || '', KANAL[b.kanal] || b.kanal, b.nr || '', zf(b.brutto), zf(b.kommission), zf(b.gebuehr), zf(netto(b)), b.notiz || '']);
   const text = '﻿' + z.map(r => r.map(x => /[;"\n]/.test(String(x)) ? `"${String(x).replace(/"/g, '""')}"` : x).join(';')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = `umsatz-${heute()}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
@@ -237,11 +244,11 @@ function diagramm(j) {
   for (let v = 0; v <= oben; v += schritt) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="z-grid"/><text x="${L - 8}" y="${y(v) + 4}" class="z-ax" text-anchor="end">${eur0(v)}</text>`;
   const balken = ms.map((s, m) => {
     const x = L + m * bw + bw * 0.18, w = bw * 0.64, yn = y(s.netto), yb = y(s.brutto), y0 = y(0), sel = Z.monat === m ? ' on' : '';
-    const titel = `${MONATE_LANG[m]} ${j}: Brutto ${eur(s.brutto)}, Kommission ${eur(s.kommission)}, Netto ${eur(s.netto)}`;
+    const titel = `${MONATE_LANG[m]} ${j}: Brutto ${eur(s.brutto)}, Kommission ${eur(s.kommission)}, Servicegebühr ${eur(s.gebuehr)}, Netto ${eur(s.netto)}`;
     return `<g class="z-bar${sel}" data-z="monat" data-m="${m}" tabindex="0" role="button" aria-label="${esc(titel)}"><title>${esc(titel)}</title>
       <rect x="${L + m * bw}" y="${T}" width="${bw}" height="${H - T - B}" class="z-hit"/>
       ${s.netto > 0 ? `<path d="M${x},${y0} V${yn + 4} q0,-4 4,-4 h${w - 8} q4,0 4,4 V${y0} Z" class="z-netto"/>` : ''}
-      ${s.kommission > 0 ? `<rect x="${x}" y="${yb}" width="${w}" height="${Math.max(0, yn - yb - 2)}" rx="3" class="z-kom"/>` : ''}
+      ${s.abzug > 0 ? `<rect x="${x}" y="${yb}" width="${w}" height="${Math.max(0, yn - yb - 2)}" rx="3" class="z-kom"/>` : ''}
       <text x="${L + m * bw + bw / 2}" y="${H - 8}" class="z-ax${sel}" text-anchor="middle">${W < 500 ? MONATE[m][0] : MONATE[m]}</text></g>`;
   }).join('');
   return `<svg class="z-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Umsatz ${j} nach Monaten">${g}${balken}</svg>`;
@@ -251,7 +258,7 @@ function liste() {
   if (!bs.length) return `<p class="muted">Keine Buchungen ${Z.monat == null ? 'in ' + Z.jahr : 'im ' + MONATE_LANG[Z.monat] + ' ' + Z.jahr}.</p>`;
   return `<div class="z-liste">${bs.map(b => `<div class="z-b">
     <div><b>${esc(b.gast || 'Ohne Namen')}</b><span class="muted small">${tag(b.anreise)} – ${tag(b.abreise)} · ${naechte(b)} ${naechte(b) === 1 ? 'Nacht' : 'Nächte'} · ${esc(KANAL[b.kanal] || b.kanal)}${b.notiz ? ' · ' + esc(b.notiz) : ''}</span></div>
-    <div class="z-b-zahl"><b>${eur(netto(b))}</b><span class="muted small">${eur(b.brutto)}${b.kommission ? ' − ' + eur(b.kommission) : ''}</span></div>
+    <div class="z-b-zahl"><b>${eur(netto(b))}</b><span class="muted small">${eur(b.brutto)}${b.kommission ? ' − ' + eur(b.kommission) : ''}${b.gebuehr ? ' − ' + eur(b.gebuehr) : ''}</span></div>
     <button class="icon-btn" data-z="edit" data-id="${esc(b.id)}" aria-label="Bearbeiten">${icon('pencil')}</button>
   </div>`).join('')}</div>`;
 }
@@ -259,7 +266,7 @@ function seite() {
   const j = Z.jahr, sj = summe(imJahr(j)), alle = summe(D.buchungen);
   const jahre = [...new Set([new Date().getFullYear(), j, ...D.buchungen.map(b => +bezugDatum(b).slice(0, 4)).filter(Boolean)])].sort();
   const tage = (j % 4 === 0 && (j % 100 !== 0 || j % 400 === 0)) ? 366 : 365;
-  const zeilen = MONATE_LANG.map((n, m) => { const s = summe(imMonat(j, m)); return `<tr class="${Z.monat === m ? 'on' : ''}${s.n ? '' : ' leer'}" data-z="monat" data-m="${m}"><th scope="row">${n}</th><td>${eur(s.brutto)}</td><td>${eur(s.kommission)}</td><td><b>${eur(s.netto)}</b></td><td>${s.naechte}</td><td>${s.n}</td></tr>`; }).join('');
+  const zeilen = MONATE_LANG.map((n, m) => { const s = summe(imMonat(j, m)); return `<tr class="${Z.monat === m ? 'on' : ''}${s.n ? '' : ' leer'}" data-z="monat" data-m="${m}"><th scope="row">${n}</th><td>${eur(s.brutto)}</td><td>${eur(s.kommission)}</td><td>${eur(s.gebuehr)}</td><td><b>${eur(s.netto)}</b></td><td>${s.naechte}</td><td>${s.n}</td></tr>`; }).join('');
   return `<main class="adm umsatz" id="umsatz">
     <div class="z-kopf">
       <div class="z-jahr"><button class="icon-btn" data-z="jahr" data-d="-1" aria-label="Vorheriges Jahr"${j <= jahre[0] ? ' disabled' : ''}>${icon('chevron-left')}</button>
@@ -270,18 +277,19 @@ function seite() {
     <div class="stats">
       <div class="stat">${icon('banknote')}<span>Bruttoumsatz ${j}</span><b>${eur(sj.brutto)}</b></div>
       <div class="stat">${icon('percent')}<span>Kommission ${j}</span><b>${eur(sj.kommission)}</b></div>
+      <div class="stat">${icon('credit-card')}<span>Servicegebühr ${j}</span><b>${eur(sj.gebuehr)}</b></div>
       <div class="stat z-hl">${icon('wallet')}<span>Nettoumsatz ${j}</span><b>${eur(sj.netto)}</b></div>
       <div class="stat">${icon('moon')}<span>Übernachtungen · Auslastung</span><b>${sj.naechte} · ${Math.round(sj.naechte / tage * 100)} %</b></div>
     </div>
     <section class="panel">
       <div class="panel-h"><h2>Umsatz ${j} nach Monaten</h2>
-        <div class="z-leg"><span><i class="z-netto"></i>Netto</span><span><i class="z-kom"></i>Kommission</span><span class="muted small">Brutto = ganze Säule</span></div></div>
+        <div class="z-leg"><span><i class="z-netto"></i>Netto</span><span><i class="z-kom"></i>Kommission + Servicegebühr</span><span class="muted small">Brutto = ganze Säule</span></div></div>
       ${diagramm(j)}
       <div class="z-tab"><table>
-        <thead><tr><th scope="col">Monat</th><th scope="col">Brutto</th><th scope="col">Kommission</th><th scope="col">Netto</th><th scope="col">Nächte</th><th scope="col">Buchungen</th></tr></thead>
+        <thead><tr><th scope="col">Monat</th><th scope="col">Brutto</th><th scope="col">Kommission</th><th scope="col">Servicegebühr</th><th scope="col">Netto</th><th scope="col">Nächte</th><th scope="col">Buchungen</th></tr></thead>
         <tbody>${zeilen}</tbody>
-        <tfoot><tr><th scope="row">Summe ${j}</th><td>${eur(sj.brutto)}</td><td>${eur(sj.kommission)}</td><td><b>${eur(sj.netto)}</b></td><td>${sj.naechte}</td><td>${sj.n}</td></tr>
-        <tr class="z-ges"><th scope="row">Gesamt (alle Jahre)</th><td>${eur(alle.brutto)}</td><td>${eur(alle.kommission)}</td><td><b>${eur(alle.netto)}</b></td><td>${alle.naechte}</td><td>${alle.n}</td></tr></tfoot>
+        <tfoot><tr><th scope="row">Summe ${j}</th><td>${eur(sj.brutto)}</td><td>${eur(sj.kommission)}</td><td>${eur(sj.gebuehr)}</td><td><b>${eur(sj.netto)}</b></td><td>${sj.naechte}</td><td>${sj.n}</td></tr>
+        <tr class="z-ges"><th scope="row">Gesamt (alle Jahre)</th><td>${eur(alle.brutto)}</td><td>${eur(alle.kommission)}</td><td>${eur(alle.gebuehr)}</td><td><b>${eur(alle.netto)}</b></td><td>${alle.naechte}</td><td>${alle.n}</td></tr></tfoot>
       </table></div>
       <p class="muted small">Eine Buchung zählt im Monat der <label class="z-inl"><select data-z="bezug"><option value="abreise"${D.bezug !== 'anreise' ? ' selected' : ''}>Abreise</option><option value="anreise"${D.bezug === 'anreise' ? ' selected' : ''}>Anreise</option></select></label>. Auf einen Monat tippen, um nur dessen Buchungen zu sehen.</p>
     </section>
@@ -294,13 +302,14 @@ function seite() {
       </div>
       ${liste()}
       <details class="z-hilfe"><summary>So bekomme ich den Booking-Export</summary>
-        <p>Im Booking.com-Extranet unter <b>Reservierungen</b> den Zeitraum wählen und auf <b>Herunterladen</b> tippen. Die Datei (Excel oder CSV) hier über „Booking-Export einlesen“ auswählen. Gleiche Buchungsnummern werden aktualisiert statt doppelt angelegt, stornierte Buchungen werden übersprungen. Fehlt in der Datei die Kommission, rechne ich mit ${String(D.prozent).replace('.', ',')} %.</p>
+        <p>Im Booking.com-Extranet unter <b>Finanzen → Auszahlungen</b> die Monatsübersicht als CSV herunterladen (oder unter <b>Reservierungen</b> die Liste). Die Datei hier über „Booking-Export einlesen“ auswählen. Gleiche Buchungsnummern werden aktualisiert statt doppelt angelegt, stornierte Buchungen werden übersprungen. Fehlt in der Datei die Kommission, rechne ich mit ${String(D.prozent).replace('.', ',')} %.</p>
       </details>
     </section>
     <section class="panel">
       <h2>Einstellungen & Sicherung</h2>
       <div class="grid">
         <div class="fld"><label for="z-proz">Booking-Kommission in %</label><input id="z-proz" type="number" step="0.1" min="0" max="50" inputmode="decimal" data-z="prozent" value="${esc(D.prozent)}"><small class="muted">Vorschlag für neue Booking-Buchungen ohne eigenen Betrag.</small></div>
+        <div class="fld"><label for="z-gproz">Servicegebühr für Zahlungen in %</label><input id="z-gproz" type="number" step="0.1" min="0" max="10" inputmode="decimal" data-z="gprozent" value="${esc(D.gebuehrProzent ?? 1.4)}"><small class="muted">Booking berechnet sie, wenn Gäste über Booking bezahlen (bei dir etwa 1,4 %).</small></div>
         <div class="fld"><label for="z-pw">Passwort für die Sicherung</label><input id="z-pw" type="password" data-z="pw" value="${esc(passwort())}" autocomplete="new-password"><small class="muted">Die Umsätze werden damit verschlüsselt im GitHub-Repo gesichert. So siehst du sie auf jedem Gerät, auf dem du dasselbe Passwort einträgst. Gut merken: Ohne Passwort lässt sich die Sicherung nicht öffnen.</small></div>
       </div>
       <div class="row-btns end"><button class="btn ghost sm" data-z="sync">${icon('refresh-cw')}<span>Jetzt sichern</span></button></div>
@@ -317,7 +326,8 @@ function dialog() {
     <div class="fld"><label for="zb-g">Gast</label><input id="zb-g" data-b="gast" value="${esc(b.gast)}" autocomplete="off"></div>
     <div class="fld"><label for="zb-k">Kanal</label><select id="zb-k" data-b="kanal">${Object.entries(KANAL).map(([k, v]) => `<option value="${k}"${b.kanal === k ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
     <div class="fld"><label for="zb-br">Bruttobetrag (€)</label><input id="zb-br" type="number" step="0.01" min="0" inputmode="decimal" data-b="brutto" value="${b.brutto || ''}"></div>
-    <div class="fld"><label for="zb-ko">Kommission / Gebühren (€)</label><input id="zb-ko" type="number" step="0.01" min="0" inputmode="decimal" data-b="kommission" value="${b.kommission || ''}"><small class="muted" id="zb-net">Netto: ${eur(netto(b))}</small></div>
+    <div class="fld"><label for="zb-ko">Kommission (€)</label><input id="zb-ko" type="number" step="0.01" min="0" inputmode="decimal" data-b="kommission" value="${b.kommission || ''}"></div>
+    <div class="fld"><label for="zb-ge">Servicegebühr für Zahlungen (€)</label><input id="zb-ge" type="number" step="0.01" min="0" inputmode="decimal" data-b="gebuehr" value="${b.gebuehr || ''}"><small class="muted" id="zb-net">Netto: ${eur(netto(b))}</small></div>
     <div class="fld full"><label for="zb-no">Notiz</label><input id="zb-no" data-b="notiz" value="${esc(b.notiz)}" placeholder="z. B. Buchungsnummer, Endreinigung …"></div>
   </div>
   <div class="row-btns end">${b.id ? `<button class="btn ghost sm danger" data-z="del">${icon('trash-2')}<span>Löschen</span></button>` : ''}<button class="btn" data-z="ok">${icon('check')}<span>Speichern</span></button></div></div>`;
@@ -330,7 +340,7 @@ function zeichne() {
   scrollTo(0, y);
 }
 function oeffneDialog(b) {
-  Z.edit = b; Z.kommAuto = !b.id || (b.kanal === 'booking' && r2(b.brutto * D.prozent / 100) === r2(b.kommission));
+  Z.edit = b; Z.kommAuto = !b.id || (b.kanal === 'booking' && r2(b.brutto * D.prozent / 100) === r2(b.kommission) && r2(b.brutto * D.gebuehrProzent / 100) === r2(b.gebuehr || 0));
   $('#zdlg .sheet-in').innerHTML = dialog(); $('#zdlg').showModal();
 }
 
@@ -344,13 +354,13 @@ function binde() {
       case 'jahr': Z.jahr += +b.dataset.d; Z.monat = null; return zeichne();
       case 'monat': Z.monat = Z.monat === +b.dataset.m ? null : +b.dataset.m; zeichne(); return $('.z-liste, #umsatz .panel:nth-of-type(2) .muted')?.closest('.panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       case 'alle': Z.monat = null; return zeichne();
-      case 'neu': { const an = Z.monat != null ? `${Z.jahr}-${String(Z.monat + 1).padStart(2, '0')}-01` : heute(); return oeffneDialog({ anreise: an, abreise: '', gast: '', kanal: 'booking', brutto: 0, kommission: 0, notiz: '' }); }
+      case 'neu': { const an = Z.monat != null ? `${Z.jahr}-${String(Z.monat + 1).padStart(2, '0')}-01` : heute(); return oeffneDialog({ anreise: an, abreise: '', gast: '', kanal: 'booking', brutto: 0, kommission: 0, gebuehr: 0, notiz: '' }); }
       case 'edit': return oeffneDialog(structuredClone(D.buchungen.find(x => x.id === b.dataset.id)));
       case 'zu': return dlg.close();
       case 'ok': {
         const x = Z.edit; if (!x.anreise) return toast('Bitte das Anreisedatum eintragen.');
         if (x.abreise && x.abreise < x.anreise) return toast('Die Abreise liegt vor der Anreise.');
-        x.brutto = r2(x.brutto); x.kommission = r2(x.kommission);
+        x.brutto = r2(x.brutto); x.kommission = r2(x.kommission); x.gebuehr = r2(x.gebuehr);
         if (x.id) Object.assign(D.buchungen.find(y => y.id === x.id), x); else D.buchungen.push({ ...x, id: uid() });
         const j = +bezugDatum(x).slice(0, 4); if (j && j !== Z.jahr) { Z.jahr = j; Z.monat = null; }
         dlg.close(); sichern(); return zeichne();
@@ -367,11 +377,12 @@ function binde() {
     if (f && Z.edit) {
       const x = Z.edit;
       x[f] = el.type === 'number' ? +el.value || 0 : el.value;
-      if (f === 'kommission') Z.kommAuto = false;
-      if ((f === 'brutto' || f === 'kanal') && Z.kommAuto) { x.kommission = x.kanal === 'booking' ? r2(x.brutto * D.prozent / 100) : 0; $('#zb-ko').value = x.kommission || ''; }
+      if (f === 'kommission' || f === 'gebuehr') Z.kommAuto = false;
+      if ((f === 'brutto' || f === 'kanal') && Z.kommAuto) { const bk = x.kanal === 'booking'; x.kommission = bk ? r2(x.brutto * D.prozent / 100) : 0; x.gebuehr = bk ? r2(x.brutto * D.gebuehrProzent / 100) : 0; $('#zb-ko').value = x.kommission || ''; $('#zb-ge').value = x.gebuehr || ''; }
       const n = naechte(x); $('#zb-n').textContent = n ? n + (n === 1 ? ' Nacht' : ' Nächte') : ''; $('#zb-net').textContent = 'Netto: ' + eur(netto(x));
     }
     if (el.dataset.z === 'prozent') { D.prozent = Math.max(0, Math.min(50, zahl(el.value))); sichern(); }
+    if (el.dataset.z === 'gprozent') { D.gebuehrProzent = Math.max(0, Math.min(10, zahl(el.value))); sichern(); }
   });
   m.addEventListener('change', async e => {
     const el = e.target, z = el.dataset.z;
@@ -384,7 +395,7 @@ function binde() {
       return zeichneStatus();
     }
     if (z === 'import' && el.files[0]) {
-      try { const r = await importiere(el.files[0]); Z.monat = null; zeichne(); toast(`${r.neu} neu, ${r.akt} aktualisiert${r.storno ? `, ${r.storno} storniert übersprungen` : ''}.`); }
+      try { const r = await importiere(el.files[0]); Z.monat = null; zeichne(); toast(`${r.neu} neu, ${r.akt} schon vorhanden und aktualisiert${r.storno ? `, ${r.storno} storniert übersprungen` : ''}${r.andere ? `, ${r.andere} sonstige Zeilen übersprungen` : ''}.`); }
       catch (err) { console.error(err); toast(err.message || 'Die Datei ließ sich nicht lesen.'); }
       finally { el.value = ''; }
     }
