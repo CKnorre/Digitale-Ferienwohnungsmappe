@@ -65,7 +65,8 @@ window.TYPEN = [
   { typ: 'sehenswuerdigkeiten', icon: 'landmark', felder: [F('beschreibung', 'tarea'), F('orte', 'list', { felder: ORT })] },
   { typ: 'shopping', icon: 'shopping-cart', felder: [F('beschreibung', 'tarea'), F('orte', 'list', { felder: ORT })] },
   { typ: 'events', icon: 'calendar', felder: [F('beschreibung', 'tarea'), F('termine', 'list', { felder: [F('titel', 'ttext'), F('datum', 'text'), F('ort', 'text'), F('beschreibung', 'tarea'), F('url', 'url'), F('fotos', 'fotos')] })] },
-  { typ: 'tresor', icon: 'key-round', felder: [F('ort', 'tarea'), F('code', 'text'), F('anleitung', 'tarea')], sichtbar: { qr: false, link: true } },
+  { typ: 'tresor', icon: 'key-round', felder: [F('ort', 'tarea'), F('code', 'text'), F('anleitung', 'tarea'),
+    F('anleitungslinks', 'list', { felder: [F('titel', 'ttext'), F('url', 'url'), F('beschreibung', 'tarea')] })], sichtbar: { qr: false, link: true } },
   { typ: 'rauchverbot', icon: 'cigarette-off', felder: [F('text', 'tarea')] },
   { typ: 'eigenes', icon: 'user', felder: [F('icon', 'icon'), F('inhalt', 'rich', { pflicht: 1 }), F('bild', 'file', { accept: 'image/*' }), F('url', 'url')], vorlage: { icon: 'file-text' } },
   { typ: 'link', icon: 'link', felder: [F('url', 'url', { pflicht: 1 }), F('beschreibung', 'tarea')] },
@@ -185,7 +186,13 @@ const SPEZIAL = {
     return `<div class="umfrage"><p class="frage">${t('gast.wieWars')}</p><div class="btns"><button class="btn" data-umfrage="gut">${icon('thumbs-up')}<span>${t('gast.gut')}</span></button>${btn(feedbackLink, 'message-square', t('gast.anregungen'), 'ghost')}</div></div>
       <div class="u-gut" hidden>${linksHtml}</div>`;
   },
-  tresor: d => `${txt(d.ort)}${d.code ? `<details class="code"><summary>${icon('lock')}<span>${t('gast.codeZeigen')}</span></summary><b class="mono">${esc(d.code)}</b></details>` : ''}${txt(d.anleitung)}`,
+  tresor: d => {
+    const links = (d.anleitungslinks || []).filter(l => /^https?:\/\/[^\s]+$/i.test(l?.url?.trim() || ''));
+    return `${txt(d.ort)}${d.code ? `<details class="code"><summary>${icon('lock')}<span>${t('gast.codeZeigen')}</span></summary><b class="mono">${esc(d.code)}</b></details>` : ''}${txt(d.anleitung)}
+      ${links.length ? `<div class="items tresor-links">${links.map(l => `<div class="item">
+        ${btn(l.url.trim(), 'external-link', tx(l.titel) || t('gast.videoAnsehen'))}${txt(l.beschreibung)}
+      </div>`).join('')}</div>` : ''}`;
+  },
   eigenes: d => `${bild(d.bild)}${tx(d.inhalt) ? `<div class="rich">${sauber(tx(d.inhalt))}</div>` : txt(d.text)}${d.url ? `<div class="btns">${btn(d.url, 'external-link', t('ui.oeffnen'))}</div>` : ''}`,
 };
 window.widgetTitel = w => tx(w.titel) || t('typ.' + w.typ);

@@ -61,12 +61,14 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - Fotos: mehrere je Widget (`daten.fotos`) und je Listeneintrag (Feldtyp `fotos` in Restaurants, Sehenswürdigkeiten, Shopping, Events, Extras).
 - Bus & Bahn (`oepnv`): beliebig viele Fahrplan-Links `daten.links [{name, url}]`; altes `daten.url` wird beim Öffnen im Dialog übernommen.
 - Aufrufstatistik live: Peters Worker `gaestemappe-statistik.knorre34.workers.dev` (KV `ZAEHLER`) ist eingerichtet und in den Einstellungen eingetragen; `statUrl` ergänzt fehlendes `https://`.
+- Schlüsseltresor: mehrere Anleitungsvideos als Weblinks mit übersetzbarem Titel und optionaler Beschreibung (`daten.anleitungslinks`).
 - Bewertungen: „Anregungen / Verbesserungsvorschläge“ öffnet direkt eine E-Mail mit Empfänger und Betreff.
 - Pferdekopf aus Lucide Lab unter „Natur & Umgebung“, mit Namen in allen sieben Sprachen.
 - Direktanfrage als erste, grün hervorgehobene Kachel unter „Alles für Ihren Aufenthalt“, mit Monatskalender, teilbarem öffentlichem Link, sieben Sprachen und E-Mail an Landglück. Das Formular nennt 5 % Rabatt gegenüber demselben Aufenthalt auf Booking.com und fragt optional nach der Telefonnummer. Bei aktivem E-Mail-Versand im Worker sendet das Formular im Browser, sonst öffnet es einen Entwurf.
 - Cloudflare-Worker für Direktanfragen eingerichtet und öffentliche Adresse über die Verwaltung veröffentlicht. Das Anfrageformular öffnet derzeit einen E-Mail-Entwurf.
 
 ## Offene Punkte / Ideen
+- Peter trägt die passenden Videolinks im Schlüsseltresor-Widget ein.
 - Für vorhandene deutsche Unterkunftsinhalte bei Bedarf die niederländischen Übersetzungen in der Verwaltung erzeugen und veröffentlichen.
 - Der Booking-Kalender liefert noch keine Belegung. Sobald der Export aktiv ist, über die erste Kachel der Gästeansicht den Kalenderabruf und eine manuelle Sperre kontrollieren. Vor der Aktivierung des Versands direkt im Browser den aktuellen Worker mit Unterstützung für das optionale Telefonfeld übernehmen. Anleitung: `direktanfrage/ANLEITUNG.md`.
 - Bei einer neuen E-Mail-Adresse der Ferienwohnung den Empfänger für Anregungen in `js/widgets.js` aktualisieren.
