@@ -24,7 +24,7 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 | `js/regeln.js` | Katalog vorgefertigter Hausregeln |
 | `js/icons.js` | Lucide-Icons (ISC) als `window.ICONS` (nur SVG-Inhalt). Neue Icons aus dem npm-Paket `lucide-static` (`icons/<name>.svg`, Inhalt zwischen `<svg>` und `</svg>`) einfügen |
 | `css/app.css` | eigenes Design (Grün #1f3d2c, Ziegelrot #b0472f, Weizen #e6b84a), Systemschriften (DSGVO) |
-| `i18n/<code>.json` | UI-Texte je Sprache: de, en, pl, ru, uk, lt; Metadaten `_name`, `_locale`, `_flagge {vb, svg}` |
+| `i18n/<code>.json` | UI-Texte je Sprache: de, en, pl, ru, uk, lt, nl; Metadaten `_name`, `_locale`, `_flagge {vb, svg}` |
 | `data/daten.json` | **Alle Inhalte.** Wird von Peter über die Verwaltung geschrieben |
 | `statistik/worker.js`, `statistik/ANLEITUNG.md` | optionaler Cloudflare Worker (KV-Binding `ZAEHLER`) für die Aufrufstatistik + Einrichtungsanleitung und Datenschutz-Textbaustein für Peter |
 | `dateien/` | hochgeladene Bilder/PDFs (per GitHub-API) |
@@ -37,7 +37,7 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 - **Sprachen:** Inhaltstexte sind Objekte `{de, en, pl, ...}`. `_m` = Liste von Hand geänderter Sprachen (nie überschreiben), `_q` = deutscher Quelltext zum Zeitpunkt der Übersetzung (weicht er ab → neu übersetzen). Deutsch ist Quelle.
 - **Auto-Übersetzung** (`autoUebersetzen` in admin.js): läuft im Browser nach Widget-Speichern, beim Veröffentlichen, bei Feldänderung auf Deutsch, Button „Alles übersetzen“. Dienst: `translate.googleapis.com/translate_a/single?client=gtx` (inoffiziell, kostenlos), Fallback MyMemory. DeepL scheitert an CORS. Abschaltbar über `einstellungen.autoUebersetzen === false`.
 - **Neue UI-Sprache:** `i18n/en.json` kopieren, übersetzen (Platzhalter wie `{zeit}` exakt behalten), `_name/_locale/_flagge` setzen, Code in `daten.json → einstellungen.sprachen`.
-- **Neue UI-Texte:** Schlüssel in **allen** sechs i18n-Dateien ergänzen.
+- **Neue UI-Texte:** Schlüssel in **allen** sieben i18n-Dateien ergänzen.
 - **Widgets:** Feldtypen text, ttext, tarea, rich (übersetzbar: ttext/tarea/rich), url, tel, email, time, hex, icon, select, check, file, geo, group, list, rules, hint. Symbol pro Widget: `w.daten.icon` (leer = Standard des Typs).
 - **Sichtbarkeit:** `w.sichtbar {qr, link}`. Nur-Link-Widgets werden beim Veröffentlichen AES-GCM-verschlüsselt (`u.geheim`), im JSON stehen Platzhalter `{id, typ, sichtbar, gesperrt:true}`. Hauptschlüssel nur in Peters Browser (`localStorage gm-tokens`). Gast-Links `u.links [{id, bis, k}]`, 1–30 Tage, neuer Link ersetzt alten, abgelaufene fliegen beim Veröffentlichen raus. Ablauf wird nur clientseitig geprüft.
 - **Veröffentlichen:** Entwurf in `localStorage gm-entwurf`; `ghSchreiben` schreibt per GitHub Contents API (PUT mit sha) mit Peters Fine-grained-Token (`localStorage gm-gh-token`). **Niemals einen Token erfragen, speichern oder committen.**
@@ -54,19 +54,20 @@ Ein QR-Code in der Wohnung ersetzt die Papiermappe. Funktional angelehnt an gast
 3. Echte Zugangsdaten (WLAN, Tresorcode) gehören Peter; nicht in Commits/Antworten wiederholen.
 4. Nach jeder Änderung diese Datei aktualisieren (Stand/Offene Punkte) und mit committen.
 
-## Stand (10.12.2026)
+## Stand (14.12.2026)
 - Alle 28 Widget-Typen, Gästeansicht, Verwaltung, QR-Codes (PNG/SVG), sichere Links mit Ablauf, Verschlüsselung: fertig und live.
-- Sprachen de, en, pl, ru, uk, lt mit Flaggen; Inhalte werden automatisch aus dem Deutschen übersetzt.
+- Sprachen de, en, pl, ru, uk, lt und nl mit Flaggen; Inhalte werden automatisch aus dem Deutschen übersetzt.
 - Bild-Upload repariert (Sofortvorschau, HEIC-Meldung, max. 1600 px). Symbol je Widget änderbar, ~220 Icons in 8 Gruppen.
 - Fotos: mehrere je Widget (`daten.fotos`) und je Listeneintrag (Feldtyp `fotos` in Restaurants, Sehenswürdigkeiten, Shopping, Events, Extras).
 - Bus & Bahn (`oepnv`): beliebig viele Fahrplan-Links `daten.links [{name, url}]`; altes `daten.url` wird beim Öffnen im Dialog übernommen.
 - Aufrufstatistik live: Peters Worker `gaestemappe-statistik.knorre34.workers.dev` (KV `ZAEHLER`) ist eingerichtet und in den Einstellungen eingetragen; `statUrl` ergänzt fehlendes `https://`.
 - Bewertungen: „Anregungen / Verbesserungsvorschläge“ öffnet direkt eine E-Mail mit Empfänger und Betreff.
-- Pferdekopf aus Lucide Lab unter „Natur & Umgebung“, mit Namen in allen sechs Sprachen.
-- Direktanfrage als erste, grün hervorgehobene Kachel unter „Alles für Ihren Aufenthalt“, mit Monatskalender, teilbarem öffentlichem Link, sechs Sprachen und E-Mail an Landglück. Das Formular nennt 5 % Rabatt gegenüber demselben Aufenthalt auf Booking.com und fragt optional nach der Telefonnummer. Bei aktivem E-Mail-Versand im Worker sendet das Formular im Browser, sonst öffnet es einen Entwurf.
+- Pferdekopf aus Lucide Lab unter „Natur & Umgebung“, mit Namen in allen sieben Sprachen.
+- Direktanfrage als erste, grün hervorgehobene Kachel unter „Alles für Ihren Aufenthalt“, mit Monatskalender, teilbarem öffentlichem Link, sieben Sprachen und E-Mail an Landglück. Das Formular nennt 5 % Rabatt gegenüber demselben Aufenthalt auf Booking.com und fragt optional nach der Telefonnummer. Bei aktivem E-Mail-Versand im Worker sendet das Formular im Browser, sonst öffnet es einen Entwurf.
 - Cloudflare-Worker für Direktanfragen eingerichtet und öffentliche Adresse über die Verwaltung veröffentlicht. Das Anfrageformular öffnet derzeit einen E-Mail-Entwurf.
 
 ## Offene Punkte / Ideen
+- Für vorhandene deutsche Unterkunftsinhalte bei Bedarf die niederländischen Übersetzungen in der Verwaltung erzeugen und veröffentlichen.
 - Der Booking-Kalender liefert noch keine Belegung. Sobald der Export aktiv ist, über die erste Kachel der Gästeansicht den Kalenderabruf und eine manuelle Sperre kontrollieren. Vor der Aktivierung des Versands direkt im Browser den aktuellen Worker mit Unterstützung für das optionale Telefonfeld übernehmen. Anleitung: `direktanfrage/ANLEITUNG.md`.
 - Bei einer neuen E-Mail-Adresse der Ferienwohnung den Empfänger für Anregungen in `js/widgets.js` aktualisieren.
 - Deutscher Beschreibungstext der Unterkunft fehlt (nur `en` vorhanden) – Peter soll ihn auf DE eintragen.
