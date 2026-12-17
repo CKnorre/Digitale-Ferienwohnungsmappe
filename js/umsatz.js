@@ -30,7 +30,10 @@ function sichern(ohneSync) {
 }
 function summe(liste) {
   const s = { brutto: 0, kommission: 0, gebuehr: 0, netto: 0, naechte: 0, n: 0 };
-  for (const b of liste) { s.brutto += +b.brutto || 0; s.kommission += +b.kommission || 0; s.gebuehr += +b.gebuehr || 0; s.naechte += naechte(b); s.n++; }
+  for (const b of liste) {
+    if (b.storniert) continue;
+    s.brutto += +b.brutto || 0; s.kommission += +b.kommission || 0; s.gebuehr += +b.gebuehr || 0; s.naechte += naechte(b); s.n++;
+  }
   s.brutto = r2(s.brutto); s.kommission = r2(s.kommission); s.gebuehr = r2(s.gebuehr); s.abzug = r2(s.kommission + s.gebuehr); s.netto = r2(s.brutto - s.abzug);
   return s;
 }
@@ -201,35 +204,65 @@ function ordneSpalten(kopf) {
   }
   return m;
 }
+// Fehlende oder unlesbare Beträge sind keine bestätigte Null.
+function importBetrag(wert) {
+  const s = String(wert ?? '').trim();
+  return /^-?\s*(?:€|EUR)?\s*-?\s*\d+(?:(?:[.,\s]\d+))*\s*(?:€|EUR)?$/i.test(s)
+    ? r2(zahl(s)) : null;
+}
 async function importiere(file) {
   const zeilen = (await dateiZeilen(file)).filter(z => z.some(x => String(x).trim()));
   const ki = zeilen.findIndex(z => { const m = ordneSpalten(z); return m.anreise != null && m.preis != null; });
   if (ki < 0) throw new Error('In der Datei habe ich keine Spalten „Anreise“ und „Preis“ gefunden.');
   const m = ordneSpalten(zeilen[ki]), wert = (z, f) => m[f] != null ? z[m[f]] : '';
-  let neu = 0, akt = 0, storno = 0, andere = 0;
+  let neu = 0, akt = 0, storno = 0, stornoOffen = 0, andere = 0;
   for (const z of zeilen.slice(ki + 1)) {
-    const anreise = isoDatum(wert(z, 'anreise')); if (!anreise) continue;
-    if (/storn|cancel/i.test(wert(z, 'status'))) { storno++; continue; }
+    const anreise = isoDatum(wert(z, 'anreise')), abreise = isoDatum(wert(z, 'abreise'));
+    const nr = String(wert(z, 'nr') ?? '').trim(), gast = String(wert(z, 'gast') ?? '').trim();
+    const status = String(wert(z, 'status') ?? '').trim();
+    const istStorno = /^(storniert|storno|stornierung|cancelled|canceled|cancellation)(?:$|[\s:(\-])/i.test(status);
+    const kandidaten = D.buchungen.filter(x => x.kanal === 'booking' && (nr ? x.nr === nr : anreise && gast && x.anreise === anreise && x.gast === gast));
+    const da = kandidaten.length === 1 ? kandidaten[0] : null;
+    if (istStorno) {
+      if (da) { da.storniert = true; storno++; }
+      else if (nr && kandidaten.length === 0) {
+        // Auch vor dem ersten Reservierungsimport merken, sonst reaktiviert eine ältere Datei die Buchung.
+        D.buchungen.push({ id: uid(), nr, anreise, abreise, gast, kanal: 'booking', storniert: true });
+        storno++;
+      } else stornoOffen++;
+      continue;
+    }
     if (m.art != null && wert(z, 'art') && !/^(buchung|reservation|booking)/i.test(wert(z, 'art'))) { andere++; continue; }
-    const brutto = r2(zahl(wert(z, 'preis')));
-    let kommission = m.kommission != null ? r2(Math.abs(zahl(wert(z, 'kommission')))) : 0;
-    const gebuehr = m.gebuehr != null ? r2(Math.abs(zahl(wert(z, 'gebuehr')))) : 0;
-    if (m.kommission == null) kommission = r2(brutto * (m.prozent != null ? zahl(wert(z, 'prozent')) : D.prozent) / 100);
-    const nr = String(wert(z, 'nr')).trim(), b = { anreise, abreise: isoDatum(wert(z, 'abreise')), gast: String(wert(z, 'gast')).trim(), kanal: 'booking', brutto, kommission, gebuehr, nr };
-    const da = D.buchungen.find(x => (nr && x.nr === nr) || (!nr && x.kanal === 'booking' && x.anreise === b.anreise && x.gast === b.gast));
-    if (da) { Object.assign(da, { ...b, notiz: da.notiz }); akt++; } else { D.buchungen.push({ id: uid(), ...b }); neu++; }
+    if (!anreise || kandidaten.length > 1) { andere++; continue; }
+    const b = { ...(da || { id: uid(), kanal: 'booking' }), anreise };
+    if (nr) b.nr = nr;
+    if (gast) b.gast = gast;
+    if (abreise) b.abreise = abreise;
+    const preis = importBetrag(wert(z, 'preis'));
+    const kommission = importBetrag(wert(z, 'kommission')), gebuehr = importBetrag(wert(z, 'gebuehr'));
+    if (preis !== null) b.brutto = preis;
+    if (kommission !== null) {
+      b.kommission = Math.abs(kommission); b.kommissionGeschaetzt = false;
+    } else if (b.kommission == null || b.kommissionGeschaetzt) {
+      const prozent = String(wert(z, 'prozent') ?? '').trim();
+      const satz = importBetrag(prozent.replace(/%$/, ''));
+      b.kommission = r2((b.brutto ?? 0) * (satz ?? D.prozent) / 100);
+      b.kommissionGeschaetzt = true;
+    }
+    if (gebuehr !== null) b.gebuehr = Math.abs(gebuehr);
+    if (da) { Object.assign(da, b); akt++; } else { D.buchungen.push(b); neu++; }
   }
   sichern();
   const jahre = D.buchungen.map(b => +bezugDatum(b).slice(0, 4)).filter(Boolean);
   if (neu && !jahre.includes(Z.jahr)) Z.jahr = Math.max(...jahre);
-  return { neu, akt, storno, andere };
+  return { neu, akt, storno, stornoOffen, andere };
 }
 
 /* ---------- Export ---------- */
 function csvExport() {
   const z = [['Anreise', 'Abreise', 'Nächte', 'Gast', 'Kanal', 'Buchungsnummer', 'Brutto', 'Kommission', 'Servicegebühr', 'Netto', 'Notiz']];
   const zf = n => (+n || 0).toFixed(2).replace('.', ',');
-  for (const b of [...D.buchungen].sort((a, c) => a.anreise.localeCompare(c.anreise)))
+  for (const b of D.buchungen.filter(b => !b.storniert).sort((a, c) => a.anreise.localeCompare(c.anreise)))
     z.push([tag(b.anreise), tag(b.abreise), naechte(b), b.gast || '', KANAL[b.kanal] || b.kanal, b.nr || '', zf(b.brutto), zf(b.kommission), zf(b.gebuehr), zf(netto(b)), b.notiz || '']);
   const text = '﻿' + z.map(r => r.map(x => /[;"\n]/.test(String(x)) ? `"${String(x).replace(/"/g, '""')}"` : x).join(';')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = `umsatz-${heute()}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -258,7 +291,9 @@ function liste() {
   if (!bs.length) return `<p class="muted">Keine Buchungen ${Z.monat == null ? 'in ' + Z.jahr : 'im ' + MONATE_LANG[Z.monat] + ' ' + Z.jahr}.</p>`;
   return `<div class="z-liste">${bs.map(b => `<div class="z-b">
     <div><b>${esc(b.gast || 'Ohne Namen')}</b><span class="muted small">${tag(b.anreise)} – ${tag(b.abreise)} · ${naechte(b)} ${naechte(b) === 1 ? 'Nacht' : 'Nächte'} · ${esc(KANAL[b.kanal] || b.kanal)}${b.notiz ? ' · ' + esc(b.notiz) : ''}</span></div>
-    <div class="z-b-zahl"><b>${eur(netto(b))}</b><span class="muted small">${eur(b.brutto)}${b.kommission ? ' − ' + eur(b.kommission) : ''}${b.gebuehr ? ' − ' + eur(b.gebuehr) : ''}</span></div>
+    <div class="z-b-zahl">${b.storniert
+      ? '<b>Storniert</b><span class="muted small">Nicht im Umsatz. Gebühren und Erstattungen laut Abrechnung prüfen.</span>'
+      : `<b>${eur(netto(b))}</b><span class="muted small">${eur(b.brutto)}${b.kommission ? ' − ' + eur(b.kommission) : ''}${b.gebuehr ? ' − ' + eur(b.gebuehr) : ''}</span>`}</div>
     <button class="icon-btn" data-z="edit" data-id="${esc(b.id)}" aria-label="Bearbeiten">${icon('pencil')}</button>
   </div>`).join('')}</div>`;
 }
@@ -302,7 +337,7 @@ function seite() {
       </div>
       ${liste()}
       <details class="z-hilfe"><summary>So bekomme ich den Booking-Export</summary>
-        <p>Im Booking.com-Extranet unter <b>Finanzen → Auszahlungen</b> die Monatsübersicht als CSV herunterladen (oder unter <b>Reservierungen</b> die Liste). Die Datei hier über „Booking-Export einlesen“ auswählen. Gleiche Buchungsnummern werden aktualisiert statt doppelt angelegt, stornierte Buchungen werden übersprungen. Fehlt in der Datei die Kommission, rechne ich mit ${String(D.prozent).replace('.', ',')} %.</p>
+        <p>Im Booking.com-Extranet unter <b>Finanzen → Auszahlungen</b> die Monatsübersicht als CSV herunterladen (oder unter <b>Reservierungen</b> die Liste). Die Datei hier über „Booking-Export einlesen“ auswählen. Bekannte Buchungsnummern werden aktualisiert. Stornos bleiben in der Liste, zählen aber nicht zum Umsatz und fehlen im Umsatz-CSV. Fehlen Gebühren in der Datei, bleiben bereits erfasste Beträge erhalten. Stornogebühren und Erstattungen bitte mit der Booking-Abrechnung prüfen.</p>
       </details>
     </section>
     <section class="panel">
@@ -378,6 +413,7 @@ function binde() {
       const x = Z.edit;
       x[f] = el.type === 'number' ? +el.value || 0 : el.value;
       if (f === 'kommission' || f === 'gebuehr') Z.kommAuto = false;
+      if (f === 'kommission') x.kommissionGeschaetzt = false;
       if ((f === 'brutto' || f === 'kanal') && Z.kommAuto) { const bk = x.kanal === 'booking'; x.kommission = bk ? r2(x.brutto * D.prozent / 100) : 0; x.gebuehr = bk ? r2(x.brutto * D.gebuehrProzent / 100) : 0; $('#zb-ko').value = x.kommission || ''; $('#zb-ge').value = x.gebuehr || ''; }
       const n = naechte(x); $('#zb-n').textContent = n ? n + (n === 1 ? ' Nacht' : ' Nächte') : ''; $('#zb-net').textContent = 'Netto: ' + eur(netto(x));
     }
@@ -395,7 +431,7 @@ function binde() {
       return zeichneStatus();
     }
     if (z === 'import' && el.files[0]) {
-      try { const r = await importiere(el.files[0]); Z.monat = null; zeichne(); toast(`${r.neu} neu, ${r.akt} schon vorhanden und aktualisiert${r.storno ? `, ${r.storno} storniert übersprungen` : ''}${r.andere ? `, ${r.andere} sonstige Zeilen übersprungen` : ''}.`); }
+      try { const r = await importiere(el.files[0]); Z.monat = null; zeichne(); toast(`${r.neu} neu, ${r.akt} aktualisiert${r.storno ? `, ${r.storno} als storniert erfasst` : ''}${r.stornoOffen ? `, ${r.stornoOffen} Stornos bitte manuell zuordnen` : ''}${r.andere ? `, ${r.andere} sonstige Zeilen übersprungen` : ''}.`); }
       catch (err) { console.error(err); toast(err.message || 'Die Datei ließ sich nicht lesen.'); }
       finally { el.value = ''; }
     }
